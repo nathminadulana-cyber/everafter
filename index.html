@@ -417,16 +417,16 @@
               </div>
             </form>
             <section class="result" id="result" aria-live="polite" hidden>
-              <h3>Send payment to get your invitation link</h3>
-              <p>Send the LKR 750 payment receipt on WhatsApp. After confirming your payment, we’ll send your personalized invitation link.</p>
+              <h3>Send us a message to get your invitation PIN</h3>
+              <p>Send your invitation details and LKR 750 payment receipt on WhatsApp. Once your payment is confirmed, we’ll send you a PIN. Enter it here to unlock your personalized link and downloadable copy.</p>
               <div class="result-actions">
-                <a class="button" id="payment-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Send payment slip on WhatsApp</a>
+                <a class="button" id="payment-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
               </div>
               <form class="pin-form" id="pin-form">
-                <label for="pin-code">Have you received your PIN?</label>
+                <label for="pin-code">Enter the PIN we sent you</label>
                 <div class="pin-entry">
                   <input id="pin-code" name="pin" type="password" autocomplete="one-time-code" placeholder="Enter your PIN" required>
-                  <button class="button" type="submit">Unlock my link</button>
+                  <button class="button" type="submit">Unlock my invitation</button>
                 </div>
                 <p class="pin-error" id="pin-error" role="alert" hidden>That PIN doesn’t match. Please check the PIN we sent and try again.</p>
               </form>
@@ -963,7 +963,8 @@
         }
 
         const documentCopy = previewDocument.documentElement.cloneNode(true);
-        const dataElement = documentCopy.querySelector("#invitation-data");
+        const dataElement = documentCopy.querySelector("#invitation-data") ||
+          documentCopy.querySelector("#invitation-generated-data");
         if (!dataElement) {
           console.error("The invitation data element is missing from the template.");
           window.alert("The invitation file could not be prepared. Please contact the site owner.");
@@ -1128,11 +1129,12 @@
           values[id] = document.getElementById(id).value.trim();
         });
         const eventName = values.type.replace(/\s+Invitation$/i, "").toLowerCase();
-        const paymentMessage = "Hi! I want my " + eventName +
-          " invitation link. Name/title: " + values.names +
+        const paymentMessage = "Hi! I’ve created my " + eventName + " invitation using the " +
+          designNames[selectedDesign] + " design. " +
+          "Name/title: " + values.names +
           ". Event date: " + values.date +
           ". Venue: " + values.venue +
-          ". I will send the LKR 750 payment receipt here. Please confirm and send my personalized link.";
+          ". Please confirm my LKR 750 payment receipt and send me the PIN to unlock my personalized link and downloadable copy.";
         paymentWhatsapp.href = "https://wa.me/" + whatsappNumber +
           "?text=" + encodeURIComponent(paymentMessage);
         downloadNote.textContent = selectedDesign === "kandyan"

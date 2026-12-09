@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="A scroll-controlled watercolor film.">
+  <title>Watercolor Film</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --gold: #ead9b5;
+      --letter-white: #fffaf0;
+      --ink: #11100f;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      min-width: 320px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--ink);
+      scroll-behavior: smooth;
+      scroll-snap-type: none;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    .finale-info::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+      display: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      color: #fffaf0;
+      background: var(--ink);
+      font-family: var(--sans);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .film {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 40%, #554b3d, transparent 62%),
+        linear-gradient(145deg, #39352f, #171513 75%);
+    }
+
+    .film video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 1;
+      transform: translate3d(var(--pan-x, 0%), var(--pan-y, 0%), 0) scale(var(--zoom, 1));
+      will-change: transform;
+    }
+
+    .film::after {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(12, 11, 10, .32), transparent 34%, rgba(12, 11, 10, .3)),
+        radial-gradient(ellipse at center, transparent 28%, rgba(12, 11, 10, .32));
+      content: "";
+      pointer-events: none;
+    }
+
+    main { position: relative; z-index: 1; }
+
+    .falling-leaves {
+      position: fixed;
+      z-index: 2;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .falling-leaf {
+      position: absolute;
+      top: -16vh;
+      left: var(--leaf-left);
+      display: block;
+      width: var(--leaf-width);
+      height: auto;
+      opacity: 0;
+      animation: leaf-fall var(--fall-duration) linear var(--fall-delay) infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes leaf-fall {
+      0% { opacity: 0; transform: translate3d(0, -4vh, 0) rotate(0deg); }
+      8%, 88% { opacity: var(--leaf-opacity); }
+      35% { transform: translate3d(var(--leaf-sway), 40vh, 0) rotate(55deg); }
+      65% { transform: translate3d(var(--leaf-drift), 90vh, 0) rotate(115deg); }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--leaf-drift), 140vh, 0) rotate(var(--leaf-rotation));
+      }
+    }
+
+    .falling-leaf:nth-child(1) { --leaf-left: 4%; --leaf-width: 54px; --fall-duration: 58s; --fall-delay: -6s; --leaf-sway: 4vw; --leaf-drift: -2vw; --leaf-rotation: 190deg; --leaf-opacity: .38; }
+    .falling-leaf:nth-child(2) { --leaf-left: 16%; --leaf-width: 52px; --fall-duration: 68s; --fall-delay: -21s; --leaf-sway: -3vw; --leaf-drift: 2vw; --leaf-rotation: -170deg; --leaf-opacity: .38; }
+    .falling-leaf:nth-child(3) { --leaf-left: 29%; --leaf-width: 60px; --fall-duration: 61s; --fall-delay: -36s; --leaf-sway: 5vw; --leaf-drift: -4vw; --leaf-rotation: 200deg; --leaf-opacity: .38; }
+    .falling-leaf:nth-child(4) { --leaf-left: 43%; --leaf-width: 50px; --fall-duration: 72s; --fall-delay: -52s; --leaf-sway: -4vw; --leaf-drift: 3vw; --leaf-rotation: -190deg; --leaf-opacity: .38; }
+    .falling-leaf:nth-child(5) { --leaf-left: 58%; --leaf-width: 56px; --fall-duration: 64s; --fall-delay: -12s; --leaf-sway: 4vw; --leaf-drift: -3vw; --leaf-rotation: 180deg; --leaf-opacity: .38; }
+    .falling-leaf:nth-child(6) { --leaf-left: 72%; --leaf-width: 51px; --fall-duration: 75s; --fall-delay: -28s; --leaf-sway: -5vw; --leaf-drift: 4vw; --leaf-rotation: -200deg; --leaf-opacity: .38; }
+    .falling-leaf:nth-child(7) { --leaf-left: 85%; --leaf-width: 54px; --fall-duration: 56s; --fall-delay: -43s; --leaf-sway: 3vw; --leaf-drift: -2vw; --leaf-rotation: 210deg; --leaf-opacity: .38; }
+    .falling-leaf:nth-child(8) { --leaf-left: 95%; --leaf-width: 52px; --fall-duration: 70s; --fall-delay: -61s; --leaf-sway: -3vw; --leaf-drift: 4vw; --leaf-rotation: -180deg; --leaf-opacity: .38; }
+    .falling-leaf:nth-child(9) { --leaf-left: 10%; --leaf-width: 56px; --fall-duration: 66s; --fall-delay: -30s; --leaf-sway: 3vw; --leaf-drift: -3vw; --leaf-rotation: -190deg; --leaf-opacity: .38; }
+    .falling-leaf:nth-child(10) { --leaf-left: 36%; --leaf-width: 50px; --fall-duration: 59s; --fall-delay: -48s; --leaf-sway: -4vw; --leaf-drift: 2vw; --leaf-rotation: 200deg; --leaf-opacity: .38; }
+    .falling-leaf:nth-child(11) { --leaf-left: 66%; --leaf-width: 58px; --fall-duration: 73s; --fall-delay: -18s; --leaf-sway: 4vw; --leaf-drift: -2vw; --leaf-rotation: -180deg; --leaf-opacity: .38; }
+    .falling-leaf:nth-child(12) { --leaf-left: 90%; --leaf-width: 52px; --fall-duration: 63s; --fall-delay: -56s; --leaf-sway: -3vw; --leaf-drift: 3vw; --leaf-rotation: 190deg; --leaf-opacity: .38; }
+
+    .clip {
+      position: relative;
+      height: 150vh;
+      height: 150svh;
+      height: 150dvh;
+      scroll-snap-align: start;
+    }
+
+    .clip:last-child { height: 250vh; height: 250svh; height: 250dvh; }
+
+    .clip-frame {
+      position: sticky;
+      top: 0;
+      display: grid;
+      height: 100vh;
+      height: 100svh;
+      height: 100dvh;
+      place-items: center;
+      padding: 28px clamp(24px, 8vw, 112px);
+    }
+
+    .clip-label {
+      display: grid;
+      gap: 12px;
+      justify-items: center;
+      max-width: 100%;
+      color: var(--letter-white);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: none;
+      will-change: opacity, transform;
+    }
+
+    .clip.is-active .clip-label { opacity: 1; transform: translateY(0); }
+
+    .clip-number {
+      color: var(--letter-white);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+
+    .clip-caption {
+      font-family: var(--serif);
+      font-size: clamp(32px, 6vw, 68px);
+      font-weight: 400;
+      letter-spacing: -.04em;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
+    }
+
+    .wedding-info {
+      gap: 22px;
+      width: min(760px, 92vw);
+      padding: clamp(18px, 4vw, 36px);
+      backdrop-filter: blur(8px);
+    }
+
+    .event-plan {
+      gap: 18px;
+      width: min(680px, 88vw);
+      padding: clamp(18px, 4vw, 36px);
+      backdrop-filter: blur(8px);
+    }
+
+    .event-list {
+      display: grid;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid rgba(234, 217, 181, .45);
+      border-bottom: 1px solid rgba(234, 217, 181, .45);
+      list-style: none;
+    }
+
+    .event-item {
+      display: grid;
+      grid-template-columns: minmax(120px, .8fr) minmax(0, 1.2fr);
+      gap: 18px;
+      align-items: center;
+      padding: 14px 10px;
+      border-bottom: 1px solid rgba(234, 217, 181, .24);
+    }
+
+    .event-item:last-child { border-bottom: 0; }
+
+    .event-name {
+      color: var(--letter-white);
+      font-family: var(--serif);
+      font-size: clamp(16px, 2.4vw, 21px);
+    }
+
+    .event-time {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .finale-info {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(20px, 4vw, 48px);
+      justify-items: stretch;
+      width: min(820px, 100%);
+      padding: clamp(20px, 4vw, 40px);
+      backdrop-filter: blur(8px);
+    }
+
+    .finale-panel {
+      display: grid;
+      align-content: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .finale-heading {
+      margin: 0;
+      color: var(--letter-white);
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 400;
+    }
+
+    .dress-note {
+      margin: 0;
+      color: rgba(255, 250, 240, .82);
+      font-size: 11px;
+      letter-spacing: .12em;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    .dress-palette {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .dress-color {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      color: var(--letter-white);
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+
+    .dress-swatch {
+      width: 28px;
+      height: 28px;
+      border: 1px solid rgba(255, 250, 240, .55);
+      border-radius: 50%;
+      background: var(--swatch-color);
+    }
+
+    .outfit-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: center;
+    }
+
+    .outfit-image {
+      display: block;
+      width: 100%;
+      height: clamp(180px, 28vh, 260px);
+      object-fit: contain;
+    }
+
+    .location-info {
+      width: min(940px, 94vw);
+    }
+
+    .venue-map-card {
+      --venue-primary: #4a6e55;
+      --venue-primary-dark: #2f4836;
+      --venue-accent: #d4a373;
+      --venue-paper: #faf6f0;
+      width: min(850px, 100%);
+      padding: clamp(18px, 3.5vw, 30px);
+      border: 10px solid #fff;
+      border-radius: 24px;
+      color: #3d3d3d;
+      background-color: rgba(250, 246, 240, .82);
+      background-image: radial-gradient(rgba(239, 231, 220, .65) 1px, transparent 1px);
+      background-size: 20px 20px;
+      box-shadow: 0 15px 35px rgba(112, 92, 70, .2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-family: Poppins, var(--sans);
+    }
+
+    .venue-map-header {
+      display: grid;
+      justify-items: center;
+      gap: 6px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .venue-map-header h2 {
+      color: var(--venue-primary-dark);
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(34px, 5vw, 46px);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .venue-map-header p {
+      color: var(--venue-accent);
+      font-family: "Playfair Display", var(--serif);
+      font-size: 13px;
+      font-style: italic;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .venue-map-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--venue-accent);
+      font-size: 12px;
+    }
+
+    .venue-map-divider span {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--venue-accent), transparent);
+    }
+
+    .venue-map-wrapper {
+      position: relative;
+      height: clamp(250px, 42vh, 420px);
+      overflow: hidden;
+      border: 2px dashed rgba(114, 137, 118, .35);
+      border-radius: 18px;
+      background: #fbf8f2;
+      box-shadow: inset 0 0 20px rgba(181, 163, 142, .15);
+    }
+
+    .venue-map-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .venue-map-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 18px;
+    }
+
+    .venue-map-card .directions-link {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 11px 22px;
+      border: 1px solid var(--venue-primary);
+      border-radius: 999px;
+      color: #fff;
+      background: var(--venue-primary);
+      font-family: Poppins, var(--sans);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .venue-map-card .directions-link:hover {
+      background: var(--venue-primary-dark);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .directions-link {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .directions-link:hover { text-decoration: underline; }
+
+    .wedding-date {
+      display: grid;
+      gap: 8px;
+      justify-items: center;
+    }
+
+    .wedding-date strong {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(42px, 8vw, 82px);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .wedding-date span {
+      color: var(--letter-white);
+      font-size: 11px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(64px, 1fr));
+      width: min(560px, 86vw);
+      margin-top: 4px;
+      border-top: 1px solid rgba(234, 217, 181, .45);
+      border-bottom: 1px solid rgba(234, 217, 181, .45);
+    }
+
+    .countdown-unit {
+      display: grid;
+      gap: 5px;
+      justify-items: center;
+      padding: 14px 8px 12px;
+      border-right: 1px solid rgba(234, 217, 181, .28);
+    }
+
+    .countdown-unit:last-child { border-right: 0; }
+
+    .countdown-value {
+      color: var(--letter-white);
+      font-family: var(--serif);
+      font-size: clamp(24px, 5vw, 42px);
+      line-height: 1;
+    }
+
+    .countdown-label {
+      font-size: 8px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--letter-white);
+    }
+
+    .couple-intro { gap: 16px; transition: none; }
+
+    .invite-kicker {
+      color: var(--letter-white);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
+
+    .couple-names {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0 .22em;
+      margin: 0;
+      color: var(--letter-white);
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(42px, 8.5vw, 110px);
+      font-weight: 400;
+      letter-spacing: 0;
+      line-height: 1.08;
+      text-align: center;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, .45);
+      max-width: 100%;
+      clip-path: inset(0 100% 0 0);
+    }
+
+    .couple-names span { color: var(--letter-white); }
+
+    .couple-names.is-drawing {
+      animation:
+        write-name 4s linear .15s both,
+        name-float 3.6s ease-in-out 4.15s infinite;
+    }
+
+    @keyframes write-name {
+      to { clip-path: inset(0); }
+    }
+
+    @keyframes name-float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(var(--name-float-y, -10px)) scale(var(--name-float-scale, 1.045)); }
+    }
+
+    .clip-nav {
+      position: fixed;
+      z-index: 3;
+      top: 50%;
+      right: clamp(16px, 3vw, 42px);
+      display: grid;
+      gap: 12px;
+      transform: translateY(-50%);
+    }
+
+    .clip-nav button {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      padding: 0;
+      border: 1px solid rgba(255, 250, 240, .38);
+      border-radius: 50%;
+      color: var(--letter-white);
+      background: rgba(20, 19, 17, .28);
+      cursor: pointer;
+      font: 10px var(--sans);
+      transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s ease;
+      backdrop-filter: blur(6px);
+    }
+
+    .clip-nav button:hover,
+    .clip-nav button[aria-current="step"] {
+      border-color: var(--gold);
+      color: var(--ink);
+      background: var(--gold);
+      transform: scale(1.08);
+    }
+
+    .scroll-hint {
+      position: fixed;
+      z-index: 3;
+      bottom: 24px;
+      left: 50%;
+      display: flex;
+      width: max-content;
+      max-width: calc(100vw - 24px);
+      align-items: center;
+      gap: 10px;
+      color: var(--letter-white);
+      font-size: 9px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .scroll-hint::after {
+      width: 26px;
+      height: 1px;
+      background: var(--gold);
+      content: "";
+    }
+
+    .film-status {
+      position: fixed;
+      z-index: 4;
+      right: 16px;
+      bottom: 16px;
+      left: 16px;
+      color: var(--letter-white);
+      font-size: 12px;
+      text-align: center;
+      text-shadow: 0 1px 5px #000;
+      pointer-events: none;
+    }
+
+    #clip-5 .clip-frame {
+      background:
+        linear-gradient(rgba(17, 16, 15, .38), rgba(17, 16, 15, .38)),
+        url("venue-map-artwork.jpg") center / cover no-repeat;
+    }
+
+    @media (max-width: 600px) {
+      .film video {
+        object-position: center center;
+      }
+      .clip-nav {
+        top: calc(env(safe-area-inset-top, 0px) + 12px);
+        right: 50%;
+        grid-auto-flow: column;
+        gap: 8px;
+        transform: translateX(50%);
+      }
+      .clip-nav button { width: 30px; height: 30px; }
+      .clip-frame { padding: 64px 16px 36px; }
+      .clip-caption { font-size: clamp(30px, 8vw, 50px); }
+      .couple-intro { gap: 12px; }
+      .finale-info {
+        max-height: calc(100dvh - 120px);
+        overflow-y: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .finale-panel { gap: 12px; }
+      .couple-names {
+        --name-float-y: -6px;
+        --name-float-scale: 1.035;
+        font-size: clamp(40px, 11vw, 64px);
+      }
+      .wedding-info { gap: 16px; }
+      .wedding-date strong { font-size: clamp(38px, 11vw, 58px); }
+      .wedding-date span { font-size: 9px; }
+      .countdown { width: min(440px, 90vw); }
+      .countdown-unit { min-width: 0; padding-inline: 4px; }
+      .countdown-value { font-size: clamp(22px, 8vw, 34px); }
+      .venue-map-card { padding: 16px; border-width: 8px; border-radius: 20px; }
+      .venue-map-header { margin-bottom: 12px; }
+      .venue-map-header h2 { font-size: clamp(32px, 9vw, 40px); }
+      .venue-map-wrapper { height: clamp(180px, 42vw, 240px); border-radius: 14px; }
+      .venue-map-actions { margin-top: 12px; }
+      .invite-kicker { font-size: 8px; letter-spacing: .18em; }
+      .falling-leaf { width: clamp(28px, 9vw, 38px); --leaf-opacity: .28 !important; }
+      .scroll-hint {
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+        gap: 7px;
+        font-size: 7px;
+        letter-spacing: .16em;
+      }
+    }
+
+    @media (max-height: 500px) {
+      .clip-nav {
+        top: calc(env(safe-area-inset-top, 0px) + 10px);
+        right: 50%;
+        grid-auto-flow: column;
+        transform: translateX(50%);
+      }
+      .clip-frame { padding-top: 60px; padding-bottom: 24px; }
+      .venue-map-card { padding: 14px; border-width: 6px; }
+      .venue-map-header { margin-bottom: 10px; }
+      .venue-map-wrapper { height: 180px; }
+      .venue-map-actions { margin-top: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .clip-label, .clip-nav button { transition: none; }
+      .couple-names { clip-path: none; animation: none; }
+      .falling-leaf {
+        --leaf-sway: 0vw !important;
+        --leaf-drift: 0vw !important;
+        --leaf-rotation: 0deg !important;
+        animation-duration: 150s !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="film" aria-hidden="true">
+    <video id="filmVideo" muted playsinline preload="auto">
+      <source src="Sri%20Lankan%20Watercolor%20Wedding.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="falling-leaves" aria-hidden="true">
+    <img class="falling-leaf" src="falling-leaf-01.png" alt="">
+    <img class="falling-leaf" src="falling-leaf-02.png" alt="">
+    <img class="falling-leaf" src="falling-leaf-03.png" alt="">
+    <img class="falling-leaf" src="falling-leaf-04.png" alt="">
+    <img class="falling-leaf" src="falling-leaf-05.png" alt="">
+    <img class="falling-leaf" src="falling-leaf-06.png" alt="">
+    <img class="falling-leaf" src="falling-leaf-07.png" alt="">
+    <img class="falling-leaf" src="falling-leaf-08.png" alt="">
+    <img class="falling-leaf" src="falling-leaf-03.png" alt="">
+    <img class="falling-leaf" src="falling-leaf-05.png" alt="">
+    <img class="falling-leaf" src="falling-leaf-01.png" alt="">
+    <img class="falling-leaf" src="falling-leaf-06.png" alt="">
+  </div>
+
+  <main id="filmTimeline">
+    <section class="clip is-active" id="clip-1" aria-label="Clip 1 of 5">
+      <div class="clip-frame">
+        <div class="clip-label couple-intro">
+          <span class="invite-kicker">We are getting married</span>
+          <h1 class="couple-names">Nimal <span>&amp;</span> Sanduni</h1>
+        </div>
+      </div>
+    </section>
+    <section class="clip" id="clip-2" aria-label="Clip 2 of 5">
+      <div class="clip-frame">
+        <div class="clip-label wedding-info" id="weddingInfo" data-wedding-date="">
+          <span class="clip-number">Wedding Date</span>
+          <div class="wedding-date">
+            <strong id="weddingDate">To be announced</strong>
+            <span id="weddingTime">Date &amp; time to be confirmed</span>
+          </div>
+          <div class="countdown" aria-label="Countdown to the wedding">
+            <div class="countdown-unit"><span class="countdown-value" data-countdown="days">--</span><span class="countdown-label">Days</span></div>
+            <div class="countdown-unit"><span class="countdown-value" data-countdown="hours">--</span><span class="countdown-label">Hours</span></div>
+            <div class="countdown-unit"><span class="countdown-value" data-countdown="minutes">--</span><span class="countdown-label">Minutes</span></div>
+            <div class="countdown-unit"><span class="countdown-value" data-countdown="seconds">--</span><span class="countdown-label">Seconds</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="clip" id="clip-3" aria-label="Wedding events plan">
+      <div class="clip-frame">
+        <div class="clip-label event-plan">
+          <span class="clip-number">Wedding Events Plan</span>
+          <span class="clip-caption">The Celebration</span>
+          <ol class="event-list" aria-label="Wedding day events">
+            <li class="event-item"><span class="event-name">Wedding Ceremony</span><span class="event-time">Time to be announced</span></li>
+            <li class="event-item"><span class="event-name">Celebration &amp; Photos</span><span class="event-time">Time to be announced</span></li>
+            <li class="event-item"><span class="event-name">Reception &amp; Dinner</span><span class="event-time">Time to be announced</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section class="clip" id="clip-4" aria-label="Wedding dress code">
+      <div class="clip-frame">
+        <div class="clip-label finale-info">
+          <section class="finale-panel" aria-labelledby="dressCodeHeading">
+            <span class="clip-number">For Our Guests</span>
+            <h2 class="finale-heading" id="dressCodeHeading">Dress Code</h2>
+            <p class="dress-note">Suggested colors from these outfit examples</p>
+            <ul class="dress-palette" aria-label="Suggested dress-code colors">
+              <li class="dress-color"><span class="dress-swatch" style="--swatch-color: #293b5a"></span><span>Navy</span></li>
+              <li class="dress-color"><span class="dress-swatch" style="--swatch-color: #ead9b5"></span><span>Champagne</span></li>
+              <li class="dress-color"><span class="dress-swatch" style="--swatch-color: #15563c"></span><span>Emerald</span></li>
+              <li class="dress-color"><span class="dress-swatch" style="--swatch-color: #e6b9c4"></span><span>Blush Pink</span></li>
+            </ul>
+            <div class="outfit-gallery" aria-label="Dress-code outfit examples">
+              <img
+                class="outfit-image"
+                src="dress-code-outfit-1.png"
+                alt="Navy and champagne traditional menswear examples"
+                loading="lazy">
+              <img
+                class="outfit-image"
+                src="dress-code-outfit-2.png"
+                alt="Emerald sari and blush pink lehenga examples"
+                loading="lazy">
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+    <section class="clip" id="clip-5" aria-label="Wedding location">
+      <div class="clip-frame">
+        <div class="clip-label location-info">
+          <article
+            class="venue-map-card"
+            id="venueMapCard"
+            data-location="Grand Ballroom &amp; Garden, Mount Lavinia, Sri Lanka"
+            aria-labelledby="venueMapHeading">
+            <header class="venue-map-header">
+              <h2 id="venueMapHeading">Our Wedding Venue Map</h2>
+              <p id="venueLocationText">Grand Ballroom &amp; Garden, Mount Lavinia, Sri Lanka</p>
+              <div class="venue-map-divider" aria-hidden="true"><span></span>✦<span></span></div>
+            </header>
+            <div class="venue-map-wrapper">
+              <iframe
+                class="venue-map-frame"
+                id="venueMapFrame"
+                title="Interactive Google Map of Grand Ballroom and Garden, Mount Lavinia"
+                src="https://maps.google.com/maps?q=Grand+Ballroom+%26+Garden%2C+Mount+Lavinia%2C+Sri+Lanka&amp;z=15&amp;output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+            </div>
+            <div class="venue-map-actions">
+              <a
+                class="directions-link"
+                id="venueDirections"
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Grand+Ballroom+%26+Garden%2C+Mount+Lavinia%2C+Sri+Lanka"
+                target="_blank"
+                rel="noopener noreferrer">Open directions in Google Maps</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="clip-nav" aria-label="Choose a section">
+    <button type="button" aria-label="Go to clip 1" aria-current="step" data-clip="0">01</button>
+    <button type="button" aria-label="Go to clip 2" data-clip="1">02</button>
+    <button type="button" aria-label="Go to clip 3" data-clip="2">03</button>
+    <button type="button" aria-label="Go to clip 4" data-clip="3">04</button>
+    <button type="button" aria-label="Go to wedding location" data-clip="4">05</button>
+  </nav>
+  <p class="scroll-hint" id="scrollHint">Scroll to move through the film</p>
+  <p class="film-status" id="filmStatus" role="status" aria-live="polite"></p>
+
+  <script type="application/json" id="invitation-data"></script>
+  <script>
+    const video = document.getElementById("filmVideo");
+    const film = document.querySelector(".film");
+    const clips = Array.from(document.querySelectorAll(".clip"));
+    const introLabel = clips[0].querySelector(".couple-intro");
+    const coupleNames = introLabel.querySelector(".couple-names");
+    const buttons = Array.from(document.querySelectorAll(".clip-nav button"));
+    const hint = document.getElementById("scrollHint");
+    const status = document.getElementById("filmStatus");
+    const weddingInfo = document.getElementById("weddingInfo");
+    const weddingDate = document.getElementById("weddingDate");
+    const weddingTime = document.getElementById("weddingTime");
+    const venueMapCard = document.getElementById("venueMapCard");
+    const venueLocationText = document.getElementById("venueLocationText");
+    const venueMapFrame = document.getElementById("venueMapFrame");
+    const venueDirections = document.getElementById("venueDirections");
+    const countdownValues = {
+      days: document.querySelector('[data-countdown="days"]'),
+      hours: document.querySelector('[data-countdown="hours"]'),
+      minutes: document.querySelector('[data-countdown="minutes"]'),
+      seconds: document.querySelector('[data-countdown="seconds"]')
+    };
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const cameras = [
+      { x: -1.5, y: 1, zoom: 1 },
+      { x: 2, y: -1.5, zoom: 1 },
+      { x: -2, y: 1.5, zoom: 1 },
+      { x: 1, y: -1, zoom: 1 },
+      { x: 1, y: -1, zoom: 1 }
+    ];
+    const videoClipCount = clips.length - 1;
+    let activeClip = 0;
+    let frameRequest = 0;
+    let duration = 0;
+    let targetTime = 0;
+    let scrollScrubbing = false;
+    let lastScrollY = window.scrollY;
+
+    function readInvitationData() {
+      const params = new URLSearchParams(window.location.search);
+      const data = {
+        names: params.get("names") || "",
+        date: params.get("date") || "",
+        venue: params.get("venue") || "",
+        schedule: []
+      };
+      try {
+        data.schedule = JSON.parse(params.get("schedule") || "[]");
+      } catch (error) {
+        data.schedule = [];
+      }
+      try {
+        const colors = params.get("dressColors");
+        if (colors) data.dressColors = JSON.parse(colors);
+      } catch (error) {
+        data.dressColors = [];
+      }
+
+      const dataElement = document.getElementById("invitation-data");
+      if (dataElement && dataElement.textContent.trim()) {
+        try {
+          const embedded = JSON.parse(dataElement.textContent);
+          Object.assign(data, embedded);
+        } catch (error) {
+          console.warn("Could not read embedded invitation data.");
+        }
+      }
+      return data;
+    }
+
+    function formatTimeValue(timeValue) {
+      if (!timeValue) return "Time to be announced";
+      const match = /^([01]\d|2[0-3]):([0-5]\d)/.exec(timeValue);
+      if (!match) return timeValue;
+      const hour = Number(match[1]);
+      const minute = match[2];
+      const suffix = hour >= 12 ? "PM" : "AM";
+      const displayHour = hour % 12 || 12;
+      return displayHour + ":" + minute + " " + suffix;
+    }
+
+    function parseDressColor(value) {
+      if (!/^#[\da-f]{6}$/i.test(value || "")) return null;
+      const red = parseInt(value.slice(1, 3), 16) / 255;
+      const green = parseInt(value.slice(3, 5), 16) / 255;
+      const blue = parseInt(value.slice(5, 7), 16) / 255;
+      const max = Math.max(red, green, blue);
+      const min = Math.min(red, green, blue);
+      const delta = max - min;
+      let hue = 0;
+      const lightness = (max + min) / 2;
+      let saturation = 0;
+
+      if (delta) {
+        saturation = delta / (1 - Math.abs(2 * lightness - 1));
+        if (max === red) hue = ((green - blue) / delta) % 6;
+        else if (max === green) hue = (blue - red) / delta + 2;
+        else hue = (red - green) / delta + 4;
+        hue *= 60;
+        if (hue < 0) hue += 360;
+      }
+      return { hue: hue, saturation: saturation, lightness: lightness };
+    }
+
+    function rgbToHsl(red, green, blue) {
+      red /= 255;
+      green /= 255;
+      blue /= 255;
+      const max = Math.max(red, green, blue);
+      const min = Math.min(red, green, blue);
+      const delta = max - min;
+      let hue = 0;
+      const lightness = (max + min) / 2;
+      let saturation = 0;
+
+      if (delta) {
+        saturation = delta / (1 - Math.abs(2 * lightness - 1));
+        if (max === red) hue = ((green - blue) / delta) % 6;
+        else if (max === green) hue = (blue - red) / delta + 2;
+        else hue = (red - green) / delta + 4;
+        hue *= 60;
+        if (hue < 0) hue += 360;
+      }
+      return { hue: hue, saturation: saturation, lightness: lightness };
+    }
+
+    function hslToRgb(hue, saturation, lightness) {
+      const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation;
+      const section = hue / 60;
+      const second = chroma * (1 - Math.abs(section % 2 - 1));
+      let red = 0;
+      let green = 0;
+      let blue = 0;
+
+      if (section < 1) { red = chroma; green = second; }
+      else if (section < 2) { red = second; green = chroma; }
+      else if (section < 3) { green = chroma; blue = second; }
+      else if (section < 4) { green = second; blue = chroma; }
+      else if (section < 5) { red = second; blue = chroma; }
+      else { red = chroma; blue = second; }
+      const offset = lightness - chroma / 2;
+      return [
+        Math.round((red + offset) * 255),
+        Math.round((green + offset) * 255),
+        Math.round((blue + offset) * 255)
+      ];
+    }
+
+    function recolorOutfitImage(image, imageIndex, colors) {
+      const sourceUrl = image.dataset.originalSrc || image.src;
+      const version = Number(image.dataset.recolorVersion || 0) + 1;
+      image.dataset.originalSrc = sourceUrl;
+      image.dataset.recolorVersion = String(version);
+      const start = imageIndex === 0 ? 0 : 2;
+      const outfitColors = colors.slice(start, start + 2).filter(function (color) {
+        return color && color.name;
+      }).map(function (color) { return color.name; });
+      if (outfitColors.length) image.alt = outfitColors.join(" and ") + " outfit examples";
+      const sourceImage = new Image();
+      sourceImage.onload = function () {
+        if (image.dataset.recolorVersion !== String(version)) return;
+        const canvas = document.createElement("canvas");
+        canvas.width = sourceImage.naturalWidth;
+        canvas.height = sourceImage.naturalHeight;
+        const context = canvas.getContext("2d", { willReadFrequently: true });
+        if (!context) {
+          console.error("Dress-code outfit image could not be recolored.");
+          return;
+        }
+        context.drawImage(sourceImage, 0, 0);
+        const imageData = context.getImageData(0, 0, canvas.width, canvas.height);
+        const pixels = imageData.data;
+        const regions = imageIndex === 0
+          ? [
+              { colorIndex: 0, source: "#293b5a", hueMin: 185, hueMax: 250, saturationMin: .16, xMin: 0, xMax: .52, yMax: .9 },
+              { colorIndex: 1, source: "#ead9b5", hueMin: 18, hueMax: 58, saturationMin: .16, xMin: .48, xMax: 1, yMax: .88 }
+            ]
+          : [
+              { colorIndex: 2, source: "#15563c", hueMin: 85, hueMax: 175, saturationMin: .14, xMin: 0, xMax: .52, yMax: .96 },
+              { colorIndex: 3, source: "#e6b9c4", hueMin: 300, hueMax: 20, saturationMin: .12, xMin: .42, xMax: 1, yMax: .96 }
+            ];
+
+        regions.forEach(function (region) {
+          const color = colors[region.colorIndex];
+          const target = color && parseDressColor(color.color);
+          const source = parseDressColor(region.source);
+          if (!target || !source) return;
+
+          for (let y = 0; y < canvas.height * region.yMax; y += 1) {
+            for (let x = Math.floor(canvas.width * region.xMin); x < canvas.width * region.xMax; x += 1) {
+              const pixelIndex = (y * canvas.width + x) * 4;
+              if (pixels[pixelIndex + 3] === 0) continue;
+              const hsl = rgbToHsl(pixels[pixelIndex], pixels[pixelIndex + 1], pixels[pixelIndex + 2]);
+              const inHueRange = region.hueMin <= region.hueMax
+                ? hsl.hue >= region.hueMin && hsl.hue <= region.hueMax
+                : hsl.hue >= region.hueMin || hsl.hue <= region.hueMax;
+              if (!inHueRange || hsl.saturation < region.saturationMin) continue;
+
+              const lightness = Math.max(0.06, Math.min(0.94,
+                target.lightness + (hsl.lightness - source.lightness) * .65));
+              const saturation = target.saturation * Math.min(1, hsl.saturation / source.saturation);
+              const rgb = hslToRgb(target.hue, saturation, lightness);
+              pixels[pixelIndex] = rgb[0];
+              pixels[pixelIndex + 1] = rgb[1];
+              pixels[pixelIndex + 2] = rgb[2];
+            }
+          }
+        });
+
+        context.putImageData(imageData, 0, 0);
+        image.src = canvas.toDataURL("image/png");
+      };
+      sourceImage.onerror = function () {
+        console.error("Dress-code outfit image could not be loaded for recoloring.");
+      };
+      sourceImage.src = sourceUrl;
+    }
+
+    function updateDressCodeColors(colors) {
+      if (!Array.isArray(colors)) return;
+      const palette = document.querySelector(".dress-palette");
+      palette.replaceChildren();
+      colors.forEach(function (color) {
+        const parsedColor = color && parseDressColor(color.color);
+        if (!parsedColor) return;
+        const item = document.createElement("li");
+        item.className = "dress-color";
+        const swatch = document.createElement("span");
+        swatch.className = "dress-swatch";
+        swatch.style.setProperty("--swatch-color", color.color);
+        const name = document.createElement("span");
+        name.textContent = color.name || color.color.toUpperCase();
+        item.append(swatch, name);
+        palette.append(item);
+      });
+      document.querySelectorAll(".outfit-image").forEach(function (image, index) {
+        recolorOutfitImage(image, index, colors);
+      });
+    }
+    window.updateDressCodeColors = updateDressCodeColors;
+
+    function applyInvitationData() {
+      const data = readInvitationData();
+      if (data.names) {
+        const parts = data.names.split(/\s*&\s*|\s+and\s+/i);
+        const left = parts[0] || data.names;
+        const right = parts.slice(1).join(" & ");
+        coupleNames.innerHTML = left + (right ? ' <span>&amp;</span> ' + right : "");
+      }
+      if (data.date) {
+        weddingInfo.dataset.weddingDate = data.date;
+        const date = new Date(data.date);
+        if (!Number.isNaN(date.getTime())) {
+          weddingDate.textContent = new Intl.DateTimeFormat(undefined, {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+          }).format(date);
+          weddingTime.textContent = new Intl.DateTimeFormat(undefined, {
+            hour: "numeric",
+            minute: "2-digit"
+          }).format(date);
+        }
+      }
+      if (Array.isArray(data.schedule) && data.schedule.length) {
+        const eventList = clips[2].querySelector(".event-list");
+        eventList.replaceChildren();
+        data.schedule.forEach(function (event) {
+          if (!event.title) return;
+          const item = document.createElement("li");
+          item.className = "event-item";
+          const name = document.createElement("span");
+          name.className = "event-name";
+          name.textContent = event.title;
+          const time = document.createElement("span");
+          time.className = "event-time";
+          time.textContent = formatTimeValue(event.time);
+          item.append(name, time);
+          eventList.append(item);
+        });
+      }
+      if (Array.isArray(data.dressColors)) updateDressCodeColors(data.dressColors);
+      if (data.venue) {
+        venueMapCard.dataset.location = data.venue;
+      }
+      updateVenueMap();
+      updateCountdown();
+    }
+
+    if (!reducedMotion) {
+      const startNameDraw = () => coupleNames.classList.add("is-drawing");
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(startNameDraw);
+      else startNameDraw();
+    }
+
+    function syncVideoTime() {
+      if (!scrollScrubbing || duration <= 0 || video.seeking) return;
+      if (Math.abs(video.currentTime - targetTime) > 1 / 30) {
+        video.currentTime = targetTime;
+      }
+    }
+
+    function smoothProgress(value) {
+      const progress = Math.max(0, Math.min(1, value));
+      return progress * progress * (3 - 2 * progress);
+    }
+
+    function updateVenueMap() {
+      const location = venueMapCard.dataset.location.trim();
+      const encodedLocation = encodeURIComponent(location);
+
+      venueLocationText.textContent = location;
+      venueMapFrame.title = "Interactive Google Map of " + location;
+      venueMapFrame.src = "https://maps.google.com/maps?q=" + encodedLocation + "&z=15&output=embed";
+      venueDirections.href = "https://www.google.com/maps/dir/?api=1&destination=" + encodedLocation;
+    }
+
+    function renderScroll() {
+      frameRequest = 0;
+      const viewport = window.innerHeight || 1;
+      const scrollSegment = clips[0].offsetHeight || viewport;
+      const position = Math.max(0, Math.min(clips.length, window.scrollY / scrollSegment));
+      const introProgress = Math.max(0, Math.min(1, position / .8));
+      const index = Math.min(clips.length - 1, Math.floor(position));
+      const progress = index === clips.length - 1 && position === clips.length
+        ? 1
+        : Math.max(0, Math.min(1, position - index));
+
+      introLabel.style.opacity = String(1 - introProgress);
+      if (!reducedMotion) {
+        introLabel.style.transform = "translateY(" + (-14 * introProgress) + "px)";
+      } else {
+        introLabel.style.transform = "none";
+      }
+
+      clips.slice(1).forEach((clip, clipIndex) => {
+        const sectionIndex = clipIndex + 1;
+        const label = clip.querySelector(".clip-label");
+        const localPosition = position - sectionIndex;
+        const fadeIn = sectionIndex === 1
+          ? smoothProgress((localPosition + .18) / .28)
+          : sectionIndex === clips.length - 1
+            ? smoothProgress((localPosition + .12) / .12)
+          : smoothProgress((localPosition + .06) / .12);
+        const fadeOut = sectionIndex === clips.length - 1
+          ? 1
+          : smoothProgress((1.06 - localPosition) / .12);
+        const opacity = Math.min(fadeIn, fadeOut);
+
+        label.style.opacity = opacity.toFixed(3);
+        if (reducedMotion) {
+          label.style.transform = "none";
+        } else {
+          const offset = (1 - opacity) * 12;
+          const scale = .985 + opacity * .015;
+          label.style.transform = "translate3d(0, " + offset.toFixed(2) + "px, 0) scale(" + scale.toFixed(3) + ")";
+        }
+      });
+
+      if (index !== activeClip) {
+        activeClip = index;
+        clips.forEach((clip, clipIndex) => clip.classList.toggle("is-active", clipIndex === index));
+        buttons.forEach((button, buttonIndex) => {
+          if (buttonIndex === index) button.setAttribute("aria-current", "step");
+          else button.removeAttribute("aria-current");
+        });
+      }
+
+      if (scrollScrubbing && duration > 0) {
+        const animationPosition = Math.min(index + progress, videoClipCount);
+        const clipLength = duration / videoClipCount;
+        targetTime = clipLength * animationPosition;
+        syncVideoTime();
+      }
+
+      if (!reducedMotion) {
+        const from = cameras[index];
+        const to = cameras[Math.min(index + 1, cameras.length - 1)];
+        const eased = smoothProgress(progress);
+        const x = from.x + (to.x - from.x) * eased;
+        const y = from.y + (to.y - from.y) * eased;
+        const zoom = from.zoom + (to.zoom - from.zoom) * eased;
+        film.style.setProperty("--pan-x", x + "%");
+        film.style.setProperty("--pan-y", y + "%");
+        film.style.setProperty("--zoom", zoom.toFixed(3));
+      }
+
+      hint.textContent = index === clips.length - 1 && progress >= .98
+        ? "Film complete"
+        : "Scroll to move through the film";
+    }
+
+    function queueScrollUpdate() {
+      if (!frameRequest) frameRequest = window.requestAnimationFrame(renderScroll);
+    }
+
+    function handleVideoMetadata() {
+      duration = Number.isFinite(video.duration) ? video.duration : 0;
+      if (scrollScrubbing) video.pause();
+      queueScrollUpdate();
+    }
+
+    video.addEventListener("loadedmetadata", handleVideoMetadata);
+    if (video.readyState >= 1) handleVideoMetadata();
+    video.addEventListener("seeked", syncVideoTime);
+    video.addEventListener("error", () => {
+      status.textContent = "The video could not be loaded. Serve this page over HTTP and keep the MP4 beside index4.html.";
+    });
+    video.addEventListener("loadeddata", () => {
+      status.textContent = "";
+    });
+
+    function updateCountdown() {
+      const weddingDateValue = weddingInfo.dataset.weddingDate;
+      if (!weddingDateValue) return;
+
+      const target = new Date(weddingDateValue);
+      if (Number.isNaN(target.getTime())) return;
+
+      const remaining = Math.max(0, target.getTime() - Date.now());
+      const totalSeconds = Math.floor(remaining / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      countdownValues.days.textContent = String(days).padStart(2, "0");
+      countdownValues.hours.textContent = String(hours).padStart(2, "0");
+      countdownValues.minutes.textContent = String(minutes).padStart(2, "0");
+      countdownValues.seconds.textContent = String(seconds).padStart(2, "0");
+
+      weddingDate.textContent = new Intl.DateTimeFormat(undefined, {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(target);
+      weddingTime.textContent = new Intl.DateTimeFormat(undefined, {
+        hour: "numeric",
+        minute: "2-digit"
+      }).format(target);
+    }
+
+    new MutationObserver(updateVenueMap).observe(venueMapCard, {
+      attributes: true,
+      attributeFilter: ["data-location"]
+    });
+    applyInvitationData();
+    window.setInterval(updateCountdown, 1000);
+
+    window.addEventListener("scroll", () => {
+      const currentScrollY = window.scrollY;
+      if (currentScrollY !== lastScrollY) {
+        lastScrollY = currentScrollY;
+        if (!scrollScrubbing) {
+          scrollScrubbing = true;
+          if (video.readyState >= 1) video.pause();
+        }
+      }
+      queueScrollUpdate();
+    }, { passive: true });
+    window.addEventListener("resize", queueScrollUpdate);
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const index = Number(button.dataset.clip);
+        clips[index].scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+      });
+    });
+
+    queueScrollUpdate();
+  </script>
+</body>
+</html>

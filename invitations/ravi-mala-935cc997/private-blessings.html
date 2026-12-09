@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a0e17">
+  <title>Wedding Blessings | Kasun &amp; Dilini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Lora:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --maroon: #4a0e17;
+      --gold: #d4af37;
+      --ivory: #fffefa;
+      --cream: #f8f6f0;
+      --ink: #302823;
+      --muted: #766b61;
+      --serif: "Cinzel Decorative", "Palatino Linotype", serif;
+      --body: "Lora", Georgia, serif;
+      --sans: "Poppins", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { position: relative; isolation: isolate; min-height: 100vh; margin: 0; padding: 28px 18px; background: var(--cream); color: var(--ink); font-family: var(--body); line-height: 1.7; }
+    .page-backdrop { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+    .page-backdrop::before { position: absolute; inset: -6%; background: url("7e896e571e007b882c90cfcbe9d2abf9.jpg") center / cover no-repeat; filter: brightness(.72); opacity: .45; transform-origin: center; animation: drone-photo-move 16s ease-in-out infinite alternate; content: ""; }
+    main { width: min(100%, 760px); margin: 0 auto; }
+    .back-link { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--gold); background: rgba(49,9,15,.86); color: var(--ivory); font: 500 .78rem var(--sans); text-decoration: none; }
+    .back-link:hover { background: #681a25; }
+    .blessings-panel { margin-top: 24px; padding: clamp(24px, 6vw, 48px); border: 1px solid var(--gold); background: rgba(255,254,250,.96); box-shadow: 0 16px 48px rgba(49,9,15,.18); }
+    .eyebrow { margin: 0; color: var(--muted); font: 600 .68rem var(--sans); letter-spacing: .18em; text-align: center; text-transform: uppercase; }
+    h1 { margin: 8px 0 10px; color: var(--maroon); font: 400 clamp(1.7rem, 7vw, 2.6rem)/1.2 var(--serif); text-align: center; }
+    .intro { margin: 0 0 24px; color: var(--muted); font-size: .9rem; text-align: center; }
+    .private-dashboard { max-width: 590px; margin: 0 auto 28px; }
+    .dashboard-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .dashboard-card { padding: 16px; border: 1px solid rgba(212,175,55,.6); background: var(--cream); }
+    .dashboard-card h2, .share-form h2, .wishes-section h2 { margin: 0 0 12px; color: var(--maroon); font: 400 1rem var(--serif); }
+    .countdown-values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; text-align: center; }
+    .countdown-values strong { display: block; color: var(--maroon); font: 600 1.15rem var(--sans); }
+    .countdown-values span { color: var(--muted); font: .6rem var(--sans); text-transform: uppercase; }
+    .dashboard-message { min-height: 1.5em; margin: 8px 0 0; color: var(--muted); font-size: .72rem; text-align: center; }
+    .rsvp-counts { display: grid; gap: 8px; margin: 0; font: .76rem var(--sans); }
+    .rsvp-counts div { display: flex; justify-content: space-between; gap: 8px; }
+    .rsvp-counts dt { color: var(--muted); }
+    .rsvp-counts dd { margin: 0; color: var(--maroon); font-weight: 600; }
+    .share-form { max-width: 520px; margin: 0 auto 28px; padding: 20px; border: 1px solid rgba(212,175,55,.55); background: var(--ivory); }
+    .share-form label { display: block; margin: 0 0 6px; color: var(--maroon); font: 500 .75rem var(--sans); }
+    .share-form input, .share-form textarea { display: block; width: 100%; margin: 0 0 12px; padding: 11px 12px; border: 1px solid #ded5c8; background: var(--ivory); color: var(--ink); font: .9rem var(--body); }
+    .share-form textarea { min-height: 100px; resize: vertical; }
+    .share-form button { width: 100%; min-height: 44px; border: 1px solid var(--gold); background: var(--maroon); color: var(--ivory); font: 500 .8rem var(--sans); cursor: pointer; }
+    .share-form button:hover { background: #681a25; }
+    .share-form button:disabled { cursor: wait; opacity: .7; }
+    .share-status { min-height: 1.5em; margin: 10px 0 0; color: var(--maroon); font: .75rem/1.5 var(--sans); text-align: center; }
+    .form-note { margin: 10px 0 0; color: var(--muted); font: .7rem/1.5 var(--sans); text-align: center; }
+    .wishes-section { max-width: 520px; margin: 0 auto; }
+    .wishes-list { display: grid; gap: 14px; }
+    .wish-card { padding: 18px 20px; border-left: 2px solid var(--gold); background: var(--cream); overflow-wrap: anywhere; }
+    .wish-card p { margin: 0 0 8px; color: var(--ink); }
+    .wish-card strong { color: var(--maroon); font: 600 .75rem var(--sans); }
+    .empty-message { margin: 0; color: var(--muted); text-align: center; }
+
+    @keyframes drone-photo-move { from { transform: scale(1.02) translate3d(-1.5%, 1%, 0); } to { transform: scale(1.1) translate3d(1.5%, -1%, 0); } }
+    @media (max-width: 520px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .share-form { padding: 18px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .page-backdrop::before { inset: 0; transform: none; animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-backdrop" aria-hidden="true"></div>
+  <main>
+    <a class="back-link" href="index.HTML#wishes">← Return to the invitation</a>
+    <section class="blessings-panel" aria-labelledby="blessings-title">
+      <p class="eyebrow">Shared blessings</p>
+      <h1 id="blessings-title">Wedding Blessings &amp; Details</h1>
+      <p class="intro">Add a blessing or read all blessings saved in this browser. Anyone using this browser can view them.</p>
+
+      <div class="private-dashboard" id="private-dashboard">
+        <div class="dashboard-grid">
+          <section class="dashboard-card" aria-labelledby="private-countdown-title">
+            <h2 id="private-countdown-title">Countdown</h2>
+            <div class="countdown-values" role="timer" aria-label="Time remaining until the wedding">
+              <div><strong id="countdown-days">00</strong><span>Days</span></div>
+              <div><strong id="countdown-hours">00</strong><span>Hours</span></div>
+              <div><strong id="countdown-minutes">00</strong><span>Minutes</span></div>
+              <div><strong id="countdown-seconds">00</strong><span>Seconds</span></div>
+            </div>
+            <p class="dashboard-message" id="countdown-message"></p>
+          </section>
+          <section class="dashboard-card" aria-labelledby="private-rsvp-title">
+            <h2 id="private-rsvp-title">RSVP count</h2>
+            <dl class="rsvp-counts">
+              <div><dt>Responses on this browser</dt><dd id="rsvp-response-count">0</dd></div>
+              <div><dt>Attending guests on this browser</dt><dd id="rsvp-guest-count">0</dd></div>
+            </dl>
+            <p class="dashboard-message" id="rsvp-message">This is a local count, not a total from all guests.</p>
+          </section>
+        </div>
+      </div>
+
+      <form class="share-form" id="share-form">
+        <h2>Share a blessing</h2>
+        <label for="wish-name">Your name</label>
+        <input id="wish-name" name="name" type="text" maxlength="60" autocomplete="name" required placeholder="e.g. Nimal &amp; Family">
+        <label for="wish-message">Your wish for the couple</label>
+        <textarea id="wish-message" name="message" maxlength="500" required placeholder="May your life together be filled with love and laughter..."></textarea>
+        <button type="submit">Share your blessing</button>
+        <p class="form-note">Your blessing will be visible to anyone using this browser.</p>
+        <p class="share-status" id="share-status" aria-live="polite"></p>
+      </form>
+
+      <section class="wishes-section" aria-labelledby="shared-wishes-title">
+        <h2 id="shared-wishes-title">Shared blessings</h2>
+        <div class="wishes-list" id="wishes-list" aria-live="polite"></div>
+      </section>
+    </section>
+  </main>
+  <script>
+    "use strict";
+
+    const wishStorageKey = "kasun-dilini-wishes";
+    const legacyWishStorageKey = "kasun-dilini-private-wishes";
+    const rsvpStorageKey = "kasun-dilini-wedding-rsvp";
+    const shareForm = document.getElementById("share-form");
+    const shareStatus = document.getElementById("share-status");
+    const wishesList = document.getElementById("wishes-list");
+    const countdownMessage = document.getElementById("countdown-message");
+    const countdownNodes = {
+      days: document.getElementById("countdown-days"),
+      hours: document.getElementById("countdown-hours"),
+      minutes: document.getElementById("countdown-minutes"),
+      seconds: document.getElementById("countdown-seconds")
+    };
+    const weddingDate = new Date("2027-02-14T08:30:00+05:30");
+
+    function readWishArray(storage, key) {
+      const stored = JSON.parse(storage.getItem(key) || "[]");
+      if (!Array.isArray(stored)) throw new TypeError("Saved blessings must be an array.");
+      return stored;
+    }
+
+    function normalizeWishes(entries) {
+      const seen = new Set();
+      const wishes = [];
+      entries.forEach((wish) => {
+        if (!wish || typeof wish.name !== "string" || typeof wish.message !== "string") return;
+        const createdAt = typeof wish.createdAt === "string" ? wish.createdAt : "";
+        const id = typeof wish.id === "string"
+          ? wish.id
+          : `legacy-${JSON.stringify([createdAt, wish.name, wish.message])}`;
+        if (seen.has(id)) return;
+        seen.add(id);
+        wishes.push({ id, name: wish.name, message: wish.message, createdAt });
+      });
+      return wishes;
+    }
+
+    function readStoredWishes() {
+      const currentWishes = readWishArray(localStorage, wishStorageKey);
+      const oldLocalWishes = readWishArray(localStorage, legacyWishStorageKey);
+      const oldTabWishes = readWishArray(sessionStorage, legacyWishStorageKey);
+      const wishes = normalizeWishes([...currentWishes, ...oldLocalWishes, ...oldTabWishes]);
+      const serialized = JSON.stringify(wishes);
+      if (JSON.stringify(currentWishes) !== serialized) localStorage.setItem(wishStorageKey, serialized);
+      if (oldLocalWishes.length > 0) localStorage.removeItem(legacyWishStorageKey);
+      if (oldTabWishes.length > 0) sessionStorage.removeItem(legacyWishStorageKey);
+      return wishes;
+    }
+
+    function updateCountdown() {
+      const remaining = weddingDate.getTime() - Date.now();
+      if (remaining <= 0) {
+        Object.values(countdownNodes).forEach((node) => { node.textContent = "00"; });
+        countdownMessage.textContent = "The wedding day is here!";
+        return;
+      }
+
+      const seconds = Math.floor(remaining / 1000);
+      countdownNodes.days.textContent = String(Math.floor(seconds / 86400)).padStart(2, "0");
+      countdownNodes.hours.textContent = String(Math.floor((seconds % 86400) / 3600)).padStart(2, "0");
+      countdownNodes.minutes.textContent = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+      countdownNodes.seconds.textContent = String(seconds % 60).padStart(2, "0");
+      countdownMessage.textContent = "";
+      window.setTimeout(updateCountdown, 1000);
+    }
+
+    function updateRsvpCounts() {
+      const responseCount = document.getElementById("rsvp-response-count");
+      const guestCount = document.getElementById("rsvp-guest-count");
+      const rsvpMessage = document.getElementById("rsvp-message");
+      try {
+        const raw = localStorage.getItem(rsvpStorageKey);
+        const response = raw ? JSON.parse(raw) : null;
+        if (response && (
+          typeof response !== "object" ||
+          !["Joyfully accepts", "Regretfully declines"].includes(response.attendance) ||
+          !Number.isInteger(response.guests) ||
+          response.guests < 1 ||
+          response.guests > 12
+        )) {
+          throw new TypeError("Saved RSVP is invalid.");
+        }
+
+        responseCount.textContent = response ? "1" : "0";
+        guestCount.textContent = response && response.attendance === "Joyfully accepts"
+          ? String(response.guests)
+          : "0";
+        rsvpMessage.textContent = "This is a local count, not a total from all guests.";
+      } catch (error) {
+        console.error("Could not read the RSVP count in this browser.", error);
+        responseCount.textContent = "—";
+        guestCount.textContent = "—";
+        rsvpMessage.textContent = "The local RSVP count could not be read.";
+      }
+    }
+
+    function renderWishes(wishes) {
+      wishesList.replaceChildren();
+      if (wishes.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "empty-message";
+        empty.textContent = "No blessings have been added from this browser yet.";
+        wishesList.append(empty);
+        return;
+      }
+
+      wishes.slice().reverse().forEach((wish) => {
+        const card = document.createElement("article");
+        card.className = "wish-card";
+        const message = document.createElement("p");
+        const author = document.createElement("strong");
+        message.textContent = wish.message;
+        author.textContent = wish.name;
+        card.append(message, author);
+        wishesList.append(card);
+      });
+    }
+
+    shareForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(shareForm);
+      const name = String(data.get("name") || "").trim();
+      const message = String(data.get("message") || "").trim();
+      if (!name || !message) return;
+
+      const submitButton = shareForm.querySelector("button[type='submit']");
+      submitButton.disabled = true;
+      shareStatus.textContent = "";
+      try {
+        const wishes = readStoredWishes();
+        wishes.push({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+          name,
+          message,
+          createdAt: new Date().toISOString()
+        });
+        localStorage.setItem(wishStorageKey, JSON.stringify(wishes));
+        shareForm.reset();
+        shareStatus.textContent = "Your blessing has been added and is visible on this page.";
+        renderWishes(wishes);
+      } catch (error) {
+        console.error("Could not save or read wedding blessings in this browser.", error);
+        shareStatus.textContent = "Blessings could not be saved or loaded in this browser. Please try again.";
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    updateCountdown();
+    updateRsvpCounts();
+    try {
+      renderWishes(readStoredWishes());
+    } catch (error) {
+      console.error("Could not read wedding blessings in this browser.", error);
+      shareStatus.textContent = "Blessings could not be loaded from this browser.";
+    }
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === wishStorageKey || event.key === legacyWishStorageKey || event.key === null) {
+        try {
+          renderWishes(readStoredWishes());
+        } catch (error) {
+          console.error("Could not refresh wedding blessings from this browser.", error);
+          shareStatus.textContent = "Blessings could not be refreshed in this browser.";
+        }
+      }
+      if (event.key === rsvpStorageKey || event.key === null) updateRsvpCounts();
+    });
+  </script>
+</body>
+</html>

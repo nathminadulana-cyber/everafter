@@ -18,6 +18,8 @@
     }());
   </script>
   <style>
+
+    
     :root {
       color-scheme: light;
       --ink: #292621;
@@ -124,14 +126,15 @@
       font: 600 25px/1 Georgia, serif;
       letter-spacing: .02em;
       text-decoration: none;
+      text-align:right; 
     }
     .brand span { color: var(--gold); }
     .theme-toggle {
       width: 40px;
       height: 40px;
       display: flex;
-      align-items: center;
-      justify-content: center;
+      align-items: left;
+      justify-content: left;
       gap: 4px;
       border: 1px solid var(--line);
       border-radius: 50%;
@@ -214,7 +217,7 @@
       max-width: 860px;
       margin: 10px auto 30px;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }
     .design-card {
@@ -238,18 +241,10 @@
       overflow: hidden;
       display: grid;
       place-items: center;
-      color: #fff;
+      color: #fafafa;
       text-align: center;
       background: linear-gradient(145deg, #391923, #9b645c 52%, #d2ae85);
-    }
-    .design-preview::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(20,14,16,.12), rgba(20,14,16,.55));
-      pointer-events: none;
-    }
-    .design-preview.classic {
+    }n-preview.classic {
       background:
         radial-gradient(ellipse at 50% 70%, rgba(216,184,129,.8), transparent 28%),
         linear-gradient(155deg, #341720, #7d3b49 52%, #d0a47d);
@@ -266,6 +261,15 @@
         url("./wedding invitation 3/Gemini_Generated_Image_pbmef4pbmef4pbme.png") center / cover no-repeat,
         #39352f;
     }
+    .design-preview::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20,14,16,.12), rgba(20,14,16,.55));
+      pointer-events: none;
+    }
+    .desig
+    
     .design-card[data-design="watercolor"] {
       grid-column: 1 / -1;
     }
@@ -442,7 +446,7 @@
 <body>
   <div class="snowfall" aria-hidden="true"></div>
   <header class="site-header">
-    <a class="brand" href="#" aria-label="Everafter home">everafter<span>.</span></a>
+    <a  class="brand" href="#" aria-label="Everafter home">everafter<span>.</span></a>
     <div class="header-actions">
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
         <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">

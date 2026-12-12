@@ -5,33 +5,119 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f5f0">
   <title>Everafter — Create your invitation</title>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("everafter-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        console.warn("Saved appearance preference could not be loaded:", error);
+      }
+    }());
+  </script>
   <style>
     :root {
       color-scheme: light;
       --ink: #292621;
       --muted: #777168;
       --paper: #f8f5f0;
+      --surface: #fff;
+      --field-surface: #fff;
+      --subtle-surface: #f8f5f0;
+      --subtle-ink: #65584c;
       --line: #e8e1d7;
+      --field-line: #ded8ce;
+      --header-surface: rgba(248,245,240,.92);
+      --header-line: rgba(41,38,33,.08);
+      --page-overlay: rgba(248,245,240,.5);
       --wine: #6e1f32;
       --gold: #b58b45;
+      --success-surface: #f5faf5;
+      --success-line: #d9e6d9;
+      --success-ink: #365341;
+      --success-field-line: #e1e9e1;
+      --success-divider: #e3eadf;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #f2ede5;
+      --muted: #b5ab9d;
+      --paper: #171512;
+      --surface: #211e1a;
+      --field-surface: #191713;
+      --subtle-surface: #29241f;
+      --subtle-ink: #d0c4b5;
+      --line: #3b342e;
+      --field-line: #51483e;
+      --header-surface: rgba(23,21,18,.94);
+      --header-line: rgba(242,237,229,.1);
+      --page-overlay: rgba(23,21,18,.76);
+      --wine: #bd7587;
+      --gold: #d5b16b;
+      --success-surface: #1d2920;
+      --success-line: #354d3b;
+      --success-ink: #c1e0c8;
+      --success-field-line: #354d3b;
+      --success-divider: #354d3b;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       color: var(--ink);
       background: var(--paper);
+      background-image:
+        linear-gradient(var(--page-overlay), var(--page-overlay)),
+        url("./wedding invitation 3/Gemini_Generated_Image_pbmef4pbmef4pbme.png");
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
       font: 15px/1.5 "Segoe UI", Arial, sans-serif;
+    }
+    body.guest-view-mode .site-header,
+    body.guest-view-mode .site-nav,
+    body.guest-view-mode .snowfall,
+    body.guest-view-mode footer {
+      display: none !important;
+    }
+    body.guest-view-mode main {
+      min-height: 100vh;
+    }
+    body.guest-view-mode .workspace {
+      width: min(860px, calc(100% - 28px));
+      padding: 20px 0 40px;
+    }
+    body.guest-view-mode .workspace-heading,
+    body.guest-view-mode .editor-layout > .panel:first-child {
+      display: none !important;
+    }
+    body.guest-view-mode .editor-layout {
+      grid-template-columns: 1fr !important;
+    }
+    body.guest-view-mode iframe {
+      height: calc(100vh - 90px);
+      min-height: 620px;
     }
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
     .site-header {
+      position: relative;
       height: 74px;
       padding: 0 max(24px, calc((100% - 1180px) / 2));
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(41,38,33,.08);
-      background: rgba(248,245,240,.92);
+      justify-content: center;
+      border-bottom: 1px solid var(--header-line);
+      background: var(--header-surface);
+    }
+    .header-actions {
+      position: absolute;
+      right: max(24px, calc((100% - 1180px) / 2));
+      display: flex;
+      align-items: center;
+      gap: 18px;
     }
     .brand {
       color: var(--wine);
@@ -40,7 +126,69 @@
       text-decoration: none;
     }
     .brand span { color: var(--gold); }
-    .header-note { color: var(--muted); font-size: 13px; }
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--muted);
+      background: var(--surface);
+      transition: color .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .theme-toggle:hover { color: var(--ink); background: var(--subtle-surface); }
+    .theme-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .theme-toggle svg { width: 15px; height: 15px; }
+    .theme-toggle[aria-pressed="false"] .sun-icon,
+    .theme-toggle[aria-pressed="true"] .moon-icon { color: var(--gold); }
+    .site-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--header-line);
+      background: var(--header-surface);
+    }
+    .nav-link {
+      min-width: 82px;
+      padding: 7px 16px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      transition: color .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .nav-link:hover { color: var(--wine); border-color: var(--wine); }
+    .nav-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .snowfall {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .snowflake {
+      position: absolute;
+      top: -8px;
+      left: var(--x);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: rgba(255,255,255,.8);
+      box-shadow: 0 0 5px rgba(255,255,255,.35);
+      animation: snowfall var(--duration) linear var(--delay) infinite;
+    }
+    @keyframes snowfall {
+      to { transform: translate3d(var(--drift), calc(100vh + 16px), 0); }
+    }
     main { min-height: calc(100vh - 74px); }
     .step { display: none; }
     .step.active { display: block; }
@@ -70,19 +218,20 @@
       gap: 20px;
     }
     .design-card {
+      display: block;
       width: 100%;
       padding: 0;
       overflow: hidden;
       text-align: left;
       color: inherit;
-      background: white;
+      text-decoration: none;
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 12px;
       box-shadow: 0 8px 26px rgba(49,39,28,.045);
       transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
     }
     .design-card:hover { transform: translateY(-4px); box-shadow: 0 15px 34px rgba(49,39,28,.12); }
-    .design-card[aria-pressed="true"] { border-color: var(--wine); box-shadow: 0 0 0 2px var(--wine), 0 12px 30px rgba(73,20,35,.12); }
     .design-preview {
       position: relative;
       height: 248px;
@@ -108,13 +257,13 @@
     .design-preview.kandyan {
       background:
         linear-gradient(180deg, rgba(20,14,16,.12), rgba(20,14,16,.45)),
-        url("wedding invitation 2/4a9358e331a2da6156b7d1e8fbf1093e.jpg") center 44% / cover no-repeat;
+        url("./wedding invitation 2/4a9358e331a2da6156b7d1e8fbf1093e.jpg") center 44% / cover no-repeat;
     }
     .design-preview.watercolor {
       background:
         linear-gradient(180deg, rgba(17,16,15,.08), rgba(17,16,15,.58)),
-        url("wedding invitation 3/Sri Lankan Watercolor Wedding.mp4") center / cover no-repeat,
-        url("wedding invitation 3/Gemini_Generated_Image_pbmef4pbmef4pbme.png") center / cover no-repeat,
+        url("./wedding invitation 3/Sri Lankan Watercolor Wedding.mp4") center / cover no-repeat,
+        url("./wedding invitation 3/Gemini_Generated_Image_pbmef4pbmef4pbme.png") center / cover no-repeat,
         #39352f;
     }
     .design-card[data-design="watercolor"] {
@@ -141,9 +290,8 @@
       place-items: center;
       border: 1px solid #d5cec3;
       border-radius: 50%;
-      color: transparent;
+      color: var(--wine);
     }
-    [aria-pressed="true"] .select-mark { color: white; border-color: var(--wine); background: var(--wine); }
     .card-info p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
     .action-row {
       width: min(1120px, calc(100% - 40px));
@@ -179,7 +327,7 @@
     .editor-layout { display: grid; grid-template-columns: minmax(320px, .82fr) minmax(0, 1.18fr); gap: 24px; align-items: start; }
     .panel {
       padding: 26px;
-      background: white;
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 10px;
       box-shadow: 0 8px 26px rgba(49,39,28,.045);
@@ -194,9 +342,9 @@
       min-height: 44px;
       padding: 10px 12px;
       color: var(--ink);
-      border: 1px solid #ded8ce;
+      border: 1px solid var(--field-line);
       border-radius: 5px;
-      background: #fff;
+      background: var(--field-surface);
       outline: none;
     }
     textarea { min-height: 84px; resize: vertical; }
@@ -215,10 +363,10 @@
     .schedule-remove {
       width: 42px;
       min-height: 44px;
-      border: 1px solid #ded8ce;
+      border: 1px solid var(--field-line);
       border-radius: 5px;
       color: var(--muted);
-      background: white;
+      background: var(--surface);
       font-size: 19px;
     }
     .schedule-remove:hover { color: #a23838; border-color: #a23838; }
@@ -229,8 +377,8 @@
     .chosen-design {
       margin: -4px 0 20px;
       padding: 10px 12px;
-      color: #65584c;
-      background: #f8f5f0;
+      color: var(--subtle-ink);
+      background: var(--subtle-surface);
       border-radius: 5px;
       font-size: 12px;
     }
@@ -244,24 +392,24 @@
     .result {
       margin-top: 18px;
       padding: 18px;
-      border: 1px solid #d9e6d9;
+      border: 1px solid var(--success-line);
       border-radius: 7px;
-      background: #f5faf5;
+      background: var(--success-surface);
     }
     .result[hidden] { display: none; }
     .result h3 { margin: 0 0 5px; font-size: 22px; }
     .result p { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
-    .result-url { padding: 10px; overflow-wrap: anywhere; color: #365341; background: white; border: 1px solid #e1e9e1; border-radius: 4px; font-size: 11px; }
+    .result-url { padding: 10px; overflow-wrap: anywhere; color: var(--success-ink); background: var(--surface); border: 1px solid var(--success-field-line); border-radius: 4px; font-size: 11px; }
     .result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .result-actions .button { min-height: 40px; padding: 0 14px; }
-    .pin-form { margin-top: 18px; padding-top: 16px; border-top: 1px solid #e3eadf; }
+    .pin-form { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--success-divider); }
     .pin-entry { display: flex; gap: 8px; }
     .pin-entry input { min-width: 0; flex: 1; }
     .pin-entry .button { flex: 0 0 auto; }
     .pin-error { margin: 8px 0 0 !important; color: #a23838 !important; }
-    .unlocked-link { margin-top: 16px; padding-top: 14px; border-top: 1px solid #e3eadf; }
+    .unlocked-link { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--success-divider); }
     .unlocked-link[hidden] { display: none; }
-    footer { padding: 20px; color: var(--muted); text-align: center; border-top: 1px solid rgba(41,38,33,.08); font-size: 12px; }
+    footer { padding: 20px; color: var(--muted); text-align: center; border-top: 1px solid var(--header-line); font-size: 12px; }
     @media (max-width: 860px) {
       .design-grid { grid-template-columns: 1fr; max-width: 520px; }
       .design-preview { height: 230px; }
@@ -271,7 +419,8 @@
     }
     @media (max-width: 520px) {
       .site-header { height: 64px; padding: 0 18px; }
-      .header-note { font-size: 11px; }
+      .header-actions { right: 18px; }
+      .header-actions { gap: 10px; }
       .intro { padding-top: 48px; }
       .action-row { padding-bottom: 44px; }
       .workspace { width: min(100% - 24px, 600px); padding-top: 32px; }
@@ -286,44 +435,62 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .snowfall { display: none; }
     }
   </style>
 </head>
 <body>
+  <div class="snowfall" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#" aria-label="Everafter home">everafter<span>.</span></a>
-    <span class="header-note">Thoughtful invitations, made yours</span>
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.2 15.3A8.6 8.6 0 0 1 8.7 3.8 8.7 8.7 0 1 0 20.2 15.3Z"></path>
+        </svg>
+      </button>
+    </div>
   </header>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="nav-link" id="home-link" href="#design-step">Home</a>
+    <a class="nav-link" href="./about.html">About</a>
+    <a class="nav-link" href="./contact.html">Contact</a>
+  </nav>
 
   <main>
     <section class="step active" id="design-step" aria-labelledby="design-title">
       <div class="intro">
         <p class="eyebrow">A little something beautiful</p>
         <h1 id="design-title">Choose your invitation</h1>
-        <p class="intro-copy">Pick a design to begin. You can preview it with your own details on the next step.</p>
+        <p class="intro-copy">Choose an invitation to customize it or open a full-size static preview.</p>
       </div>
       <div class="design-grid" role="group" aria-label="Invitation designs">
-        <button class="design-card" type="button" data-design="classic" aria-pressed="false">
+        <a class="design-card" data-design="classic" href="./editor.html?template=classic-wedding">
           <div class="design-preview classic">
             <div class="preview-copy"><small>Together with our families</small><strong>Aarav &amp;<br>Meera</strong><span>18 · 12 · 2027</span></div>
           </div>
-          <div class="card-info"><div class="card-heading"><h2>Classic Romance</h2><span class="select-mark" aria-hidden="true">✓</span></div><p>Soft candlelight, elegant type and timeless wedding details.</p></div>
-        </button>
-        <button class="design-card" type="button" data-design="kandyan" aria-pressed="false">
+          <div class="card-info"><div class="card-heading"><h2>Classic Romance</h2><span class="select-mark" aria-hidden="true">→</span></div><p>Soft candlelight, elegant type and timeless wedding details.</p></div>
+        </a>
+        <a class="design-card" data-design="kandyan" href="./wedding invitation 2/index.HTML">
           <div class="design-preview kandyan">
             <div class="preview-copy"><small>Joyfully invite you</small><strong>Kasun &amp;<br>Dilini</strong><span>14 · 02 · 2027</span></div>
           </div>
-          <div class="card-info"><div class="card-heading"><h2>Kandyan Blessings</h2><span class="select-mark" aria-hidden="true">✓</span></div><p>A maroon-and-gold celebration with traditional details and wedding photography.</p></div>
-        </button>
-        <button class="design-card" type="button" data-design="watercolor" aria-pressed="false">
+          <div class="card-info"><div class="card-heading"><h2>Kandyan Blessings</h2><span class="select-mark" aria-hidden="true">→</span></div><p>A maroon-and-gold celebration with traditional details and wedding photography.</p></div>
+        </a>
+        <a class="design-card" data-design="watercolor" href="./wedding invitation 3/index4.html">
           <div class="design-preview watercolor">
             <div class="preview-copy"><small>We are getting married</small><strong>Arun &amp;<br>Sanduni</strong><span>20 · 12 · 2026</span></div>
           </div>
-          <div class="card-info"><div class="card-heading"><h2>Watercolor Film</h2><span class="select-mark" aria-hidden="true">✓</span></div><p>A cinematic scroll invitation with watercolor motion, falling leaves and elegant film chapters.</p></div>
-        </button>
+          <div class="card-info"><div class="card-heading"><h2>Watercolor Film</h2><span class="select-mark" aria-hidden="true">→</span></div><p>A cinematic scroll invitation with watercolor motion, falling leaves and elegant film chapters.</p></div>
+        </a>
       </div>
       <div class="action-row">
-        <button class="button" id="continue-button" type="button" disabled>Customize this design&nbsp; →</button>
+        <p>Choose a design above to customize it or open its preview.</p>
+        <button id="continue-button" type="button" hidden disabled>Continue</button>
       </div>
     </section>
 
@@ -367,7 +534,7 @@
                   </select>
                 </div>
                 <div class="field wide">
-                  <label for="venue">Venue and location</label>
+                  <label for="venue">Venue and location (Hotel / Hall)</label>
                   <input id="venue" name="venue" type="text" value="Grand Ballroom, Colombo" maxlength="120" required>
                 </div>
                 <div class="field wide" id="dress-code-field" hidden>
@@ -456,19 +623,34 @@
       </div>
     </section>
   </main>
-  <footer>Made with care for your once-in-a-lifetime moments.</footer>
+  <footer>Made with Dulana Nethmina</footer>
 
   <script>
     (function () {
+      const snowContainer = document.querySelector(".snowfall");
+      for (let index = 0; index < 28; index += 1) {
+        const snowflake = document.createElement("span");
+        snowflake.className = "snowflake";
+        snowflake.style.setProperty("--x", Math.random() * 100 + "%");
+        snowflake.style.setProperty("--size", 2 + Math.random() * 3 + "px");
+        snowflake.style.setProperty("--duration", 9 + Math.random() * 12 + "s");
+        snowflake.style.setProperty("--delay", Math.random() * -20 + "s");
+        snowflake.style.setProperty("--drift", (Math.random() * 100 - 50) + "px");
+        snowContainer.append(snowflake);
+      }
+
       const designNames = {
         classic: "Classic Romance",
         kandyan: "Kandyan Blessings",
         watercolor: "Watercolor Film"
       };
       const designCards = Array.from(document.querySelectorAll(".design-card"));
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
       const continueButton = document.getElementById("continue-button");
       const designStep = document.getElementById("design-step");
       const customizeStep = document.getElementById("customize-step");
+      const homeLink = document.getElementById("home-link");
       const form = document.getElementById("invitation-form");
       const createInvitationButton = form.querySelector('button[type="submit"]');
       const previewFrame = document.getElementById("preview-frame");
@@ -562,12 +744,302 @@
       let invitationPhotos = [];
       let photoReadVersion = 0;
       let hasCustomized = false;
+      let latestCopyRecord = null;
+
+      function escapeHtml(value) {
+        return String(value || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function generateUniqueCopyId() {
+        return "inv-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+      }
+
+      function createCopySnapshot() {
+        const current = JSON.parse(JSON.stringify(buildInvitationData()));
+        const { photos, ...shareableData } = current;
+        return {
+          copyId: generateUniqueCopyId(),
+          template: selectedDesign,
+          createdAt: new Date().toISOString(),
+          data: shareableData
+        };
+      }
+
+      // GitHub / Netlify ඕනෑම domain/path එකක වැඩ කරන link එකක් සෑදීම
+      function makeCopyLink(copyRecord) {
+        const encoded = encodeURIComponent(
+          btoa(unescape(encodeURIComponent(JSON.stringify(copyRecord))))
+        );
+        const baseCleanUrl = window.location.origin + window.location.pathname;
+        return baseCleanUrl + "#invite=" + encoded;
+      }
+
+      function readCopyFromUrlHash() {
+        const hash = window.location.hash || "";
+        const match = hash.match(/#invite=([^&]+)/);
+        if (!match) return null;
+        try {
+          const jsonStr = decodeURIComponent(escape(atob(decodeURIComponent(match[1]))));
+          return JSON.parse(jsonStr);
+        } catch (err) {
+          console.warn("Failed to parse invite link:", err);
+          return null;
+        }
+      }
+
+      // Live countdown + Hotel/Venue details + Working Web Audio Music + Guest view
+      function renderStandaloneInvitationHtml(data, copyIdText) {
+        const themePalette = {
+          gold: { accent: "#b58b45", dark: "#2b161d", soft: "#faf6ef" },
+          rose: { accent: "#b5566e", dark: "#2c141c", soft: "#fdf5f7" },
+          emerald: { accent: "#2d6a4f", dark: "#13261e", soft: "#f3f9f6" }
+        }[data.theme] || { accent: "#b58b45", dark: "#2b161d", soft: "#faf6ef" };
+
+        const dateObj = data.date ? new Date(data.date) : null;
+        const formattedDate = dateObj && !Number.isNaN(dateObj.getTime())
+          ? new Intl.DateTimeFormat(undefined, {
+              weekday: "long", year: "numeric", month: "long", day: "numeric",
+              hour: "2-digit", minute: "2-digit"
+            }).format(dateObj)
+          : escapeHtml(data.date || "");
+
+        const scheduleItems = Array.isArray(data.schedule) ? data.schedule : [];
+        const scheduleHtml = scheduleItems.map(function (ev) {
+          return '<div class="ev-row"><strong>' + escapeHtml(ev.title || "") +
+            '</strong><span>' + escapeHtml(formatPreviewTime(ev.time)) + '</span></div>';
+        }).join("");
+
+        const dressColors = Array.isArray(data.dressColors) ? data.dressColors : [];
+        const dressHtml = dressColors.map(function (c) {
+          return '<span class="swatch"><i style="background:' + escapeHtml(c.color || "#b58b45") +
+            '"></i>' + escapeHtml(c.name || "") + '</span>';
+        }).join("");
+
+        const photos = Array.isArray(data.photos) ? data.photos : [];
+        const photosHtml = photos.map(function (p) {
+          return '<img src="' + escapeHtml(p.dataUrl || "") + '" alt="' + escapeHtml(p.name || "Photo") + '">';
+        }).join("");
+
+        const venueText = escapeHtml(data.venue || "Venue to be announced");
+        const mapBtn = data.map
+          ? '<a class="map-btn" href="' + escapeHtml(data.map) + '" target="_blank" rel="noopener noreferrer">Open Google Maps</a>'
+          : "";
+
+        const dataScript = '<script type="application/json" id="invitation-generated-data">' +
+          JSON.stringify(data).replace(/</g, "\\u003c") + '<\/script>';
+
+        return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(data.names || "Invitation")}</title>
+  <style>
+    body { margin: 0; font-family: Georgia, serif; background: ${themePalette.soft}; color: ${themePalette.dark}; }
+    .card { max-width: 740px; margin: 20px auto; background: #fff; border: 1px solid #e6ddd0; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,.07); }
+    .hero { background: ${themePalette.dark}; color: #fff; padding: 34px 24px; text-align: center; position: relative; }
+    .hero small { letter-spacing: .2em; text-transform: uppercase; color: ${themePalette.accent}; display: block; margin-bottom: 8px; }
+    .hero h1 { margin: 0; font-size: clamp(28px, 5vw, 44px); font-weight: 400; }
+    .hero .meta { margin-top: 10px; font-family: "Segoe UI", sans-serif; font-size: 14px; opacity: .92; }
+    .music-btn {
+      margin-top: 14px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid ${themePalette.accent};
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      font-family: "Segoe UI", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .music-btn:hover { background: ${themePalette.accent}; color: #fff; }
+    .countdown-wrap {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 22px 0 8px;
+      font-family: "Segoe UI", sans-serif;
+    }
+    .cd-box {
+      background: ${themePalette.soft};
+      border: 1px solid #e6ddd0;
+      border-radius: 8px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .cd-box strong { display: block; font-size: 22px; color: ${themePalette.accent}; }
+    .cd-box span { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; opacity: .8; }
+    .details-card {
+      margin: 18px 0;
+      padding: 16px;
+      border-radius: 10px;
+      background: ${themePalette.soft};
+      border: 1px solid #e6ddd0;
+      font-family: "Segoe UI", sans-serif;
+    }
+    .details-card h2 { margin: 0 0 10px; font-family: Georgia, serif; font-size: 20px; }
+    .detail-line { margin: 6px 0; font-size: 14px; }
+    .body { padding: 26px; font-family: "Segoe UI", sans-serif; }
+    .msg { font-style: italic; font-family: Georgia, serif; font-size: 17px; text-align: center; margin: 0 0 18px; }
+    .map-btn { display: inline-block; margin-top: 10px; padding: 8px 14px; border-radius: 6px; background: ${themePalette.accent}; color: #fff; text-decoration: none; font-size: 13px; }
+    .section-title { font-family: Georgia, serif; font-size: 20px; border-bottom: 1px solid #eee6da; padding-bottom: 6px; margin: 20px 0 12px; color: ${themePalette.dark}; }
+    .ev-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed #ede5d8; font-size: 14px; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+    .swatch { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid #e6ddd0; border-radius: 999px; font-size: 13px; }
+    .swatch i { width: 16px; height: 16px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,.15); }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 10px; }
+    .gallery img { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; }
+    .copy-tag { text-align: center; font-size: 11px; color: #8a8175; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="hero">
+      <small>${escapeHtml(data.type || "Invitation")} • ${escapeHtml(designNames[data.design] || "")}</small>
+      <h1 id="couple-names">${escapeHtml(data.names || "")}</h1>
+      <div class="meta" id="hero-date">${escapeHtml(formattedDate)}</div>
+      <button type="button" class="music-btn" id="music-toggle-btn">♪ Play Invitation Music</button>
+    </div>
+    <div class="body">
+      <p class="msg" id="invitation-message">${escapeHtml(data.msg || "")}</p>
+
+      <div class="countdown-wrap" aria-label="Countdown">
+        <div class="cd-box"><strong id="cd-days">00</strong><span>Days</span></div>
+        <div class="cd-box"><strong id="cd-hours">00</strong><span>Hours</span></div>
+        <div class="cd-box"><strong id="cd-mins">00</strong><span>Minutes</span></div>
+        <div class="cd-box"><strong id="cd-secs">00</strong><span>Seconds</span></div>
+      </div>
+
+      <div class="details-card">
+        <h2>Wedding &amp; Venue Details</h2>
+        <p class="detail-line"><strong>Hotel / Venue:</strong> <span id="hero-venue">${venueText}</span></p>
+        <p class="detail-line"><strong>Date &amp; Time:</strong> <span>${escapeHtml(formattedDate)}</span></p>
+        ${mapBtn}
+      </div>
+
+      ${scheduleHtml ? '<h2 class="section-title">Program</h2><div id="event-schedule">' + scheduleHtml + '</div>' : ''}
+      ${dressHtml ? '<h2 class="section-title">Dress-code colours</h2><div class="swatches">' + dressHtml + '</div>' : ''}
+      ${photosHtml ? '<h2 class="section-title">Moments</h2><div class="gallery">' + photosHtml + '</div>' : ''}
+      <div class="copy-tag">${escapeHtml(copyIdText || "Personalized Copy")}</div>
+    </div>
+  </div>
+  ${dataScript}
+  <script>
+    (function () {
+      const rawData = document.getElementById("invitation-generated-data");
+      const inv = rawData ? JSON.parse(rawData.textContent) : {};
+      const targetTime = inv.date ? new Date(inv.date).getTime() : NaN;
+
+      function tickCountdown() {
+        const dEl = document.getElementById("cd-days");
+        const hEl = document.getElementById("cd-hours");
+        const mEl = document.getElementById("cd-mins");
+        const sEl = document.getElementById("cd-secs");
+        if (!dEl || !hEl || !mEl || !sEl) return;
+        if (Number.isNaN(targetTime)) {
+          dEl.textContent = hEl.textContent = mEl.textContent = sEl.textContent = "--";
+          return;
+        }
+        const diff = Math.max(0, targetTime - Date.now());
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        const secs = Math.floor((diff % 60000) / 1000);
+        dEl.textContent = String(days).padStart(2, "0");
+        hEl.textContent = String(hours).padStart(2, "0");
+        mEl.textContent = String(mins).padStart(2, "0");
+        sEl.textContent = String(secs).padStart(2, "0");
+      }
+      tickCountdown();
+      window.setInterval(tickCountdown, 1000);
+
+      // Soft romantic melody via Web Audio API (no broken external mp3 path)
+      let audioCtx = null;
+      let melodyTimer = null;
+      let isPlaying = false;
+      const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46];
+      let noteIdx = 0;
+
+      function playStepTone() {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(notes[noteIdx % notes.length], audioCtx.currentTime);
+        noteIdx += 1;
+        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.75);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.8);
+      }
+
+      const musicBtn = document.getElementById("music-toggle-btn");
+      if (musicBtn) {
+        musicBtn.addEventListener("click", function () {
+          if (!isPlaying) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!audioCtx && AudioContextClass) {
+              audioCtx = new AudioContextClass();
+            }
+            if (audioCtx && audioCtx.state === "suspended") {
+              audioCtx.resume();
+            }
+            isPlaying = true;
+            musicBtn.textContent = "❚❚ Pause Invitation Music";
+            playStepTone();
+            melodyTimer = window.setInterval(playStepTone, 820);
+          } else {
+            isPlaying = false;
+            musicBtn.textContent = "♪ Play Invitation Music";
+            if (melodyTimer) {
+              window.clearInterval(melodyTimer);
+              melodyTimer = null;
+            }
+          }
+        });
+      }
+    }());
+  <\/script>
+</body>
+</html>`;
+      }
+
+      function applyPageTheme(theme, savePreference) {
+        const isDark = theme === "dark";
+        document.documentElement.dataset.theme = isDark ? "dark" : "light";
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        const label = "Switch to " + (isDark ? "light" : "dark") + " mode";
+        themeToggle.setAttribute("aria-label", label);
+        themeToggle.title = label;
+        themeColorMeta.content = isDark ? "#171512" : "#f8f5f0";
+        if (savePreference) {
+          try {
+            localStorage.setItem("everafter-theme", isDark ? "dark" : "light");
+          } catch (error) {
+            console.warn("Appearance preference could not be saved:", error);
+          }
+        }
+      }
+
+      applyPageTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
+      themeToggle.addEventListener("click", function () {
+        const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        applyPageTheme(nextTheme, true);
+      });
 
       const designFieldConfig = {
         classic: {
           namesLabel: "Couple names",
           dateLabel: "Wedding date and time",
-          venueLabel: "Reception venue",
+          venueLabel: "Hotel / Reception venue",
           scheduleLabel: "Reception program",
           messageLabel: "Invitation message",
           photoLabel: "Photos for Moments of Love"
@@ -575,7 +1047,7 @@
         kandyan: {
           namesLabel: "Bride and groom names",
           dateLabel: "Wedding nekath date and time",
-          venueLabel: "Ceremonial venue",
+          venueLabel: "Hotel / Ceremonial venue",
           scheduleLabel: "Kandyan ceremony program",
           messageLabel: "Blessing message",
           photoLabel: "Wedding ceremony photos"
@@ -583,7 +1055,7 @@
         watercolor: {
           namesLabel: "Couple names",
           dateLabel: "Wedding date and time",
-          venueLabel: "Film venue",
+          venueLabel: "Hotel / Film venue",
           scheduleLabel: "Film chapters",
           messageLabel: "Film invitation message",
           photoLabel: "Photos for the film"
@@ -606,12 +1078,12 @@
 
       function templateUrl() {
         if (selectedDesign === "kandyan") {
-          return new URL("wedding invitation 2/index.HTML", window.location.href);
+          return new URL("./wedding invitation 2/index.HTML", window.location.href);
         }
         if (selectedDesign === "watercolor") {
-          return new URL("wedding invitation 3/index4.html", window.location.href);
+          return new URL("./wedding invitation 3/index4.html", window.location.href);
         }
-        return new URL("wedding invitation 1/index.html", window.location.href);
+        return new URL("./wedding invitation 1/index.html", window.location.href);
       }
 
       function applyDesignDefaults(design) {
@@ -621,11 +1093,11 @@
         });
         scheduleRows.replaceChildren();
         defaults.schedule.forEach(function (event) {
-          scheduleRows.append(createScheduleRow(event));
+          scheduleRows.append(createScheduleRow({ title: event.title, time: event.time }));
         });
         dressColorRows.replaceChildren();
         (defaults.dressColors || []).forEach(function (color) {
-          dressColorRows.append(createDressColorRow(color));
+          dressColorRows.append(createDressColorRow({ name: color.name, color: color.color }));
         });
         photoInput.value = "";
         invitationPhotos = [];
@@ -650,7 +1122,8 @@
         return url;
       }
 
-      function buildInvitationData() {
+      function buildInvitationData(overrideData) {
+        if (overrideData) return overrideData;
         const values = {};
         fields.forEach(function (id) {
           values[id] = document.getElementById(id).value.trim();
@@ -717,75 +1190,6 @@
         return (hour % 12 || 12) + ":" + (parts[1] || "00") + " " + (hour >= 12 ? "PM" : "AM");
       }
 
-      function buildPreviewCustomizationScript() {
-        const dataJson = JSON.stringify(buildInvitationData()).replace(/</g, "\\u003c");
-        return '<' + 'script id="live-customization">' + `
-(function () {
-  const d = ${dataJson};
-  const names = d.names || "";
-  const venue = d.venue || "";
-  const date = d.date ? new Date(d.date) : null;
-  const dateText = date && !Number.isNaN(date.getTime())
-    ? new Intl.DateTimeFormat(undefined, { day:"numeric", month:"long", year:"numeric" }).format(date)
-    : "";
-  document.title = names ? names + " | Personalized Invitation" : document.title;
-  if (names) {
-    document.querySelectorAll("#couple-names, .couple-names, h1").forEach(function (node) {
-      if (node.closest(".hero") || node.classList.contains("couple-names") || node.id === "couple-names") node.textContent = names;
-    });
-  }
-  if (venue) {
-    document.querySelectorAll(".venue, #hero-venue, #location-text, #venueLocationText, #venue-name, .venue-info h3, .venue-info > p:last-of-type").forEach(function (node) { node.textContent = venue; });
-  }
-  if (d.msg) {
-    document.querySelectorAll("#invitation-message, .hero-content > p:last-of-type, .intro > p, .invite-message").forEach(function (node) { node.textContent = d.msg; });
-  }
-  if (dateText) {
-    document.querySelectorAll("#hero-date, #weddingDate, .date-line, .hero-date").forEach(function (node) { node.textContent = dateText; });
-  }
-  if (Array.isArray(d.schedule) && d.schedule.length) {
-    const schedule = document.querySelector("#event-schedule, .schedule, .timeline, .event-list");
-    if (schedule) {
-      schedule.replaceChildren();
-      d.schedule.forEach(function (event) {
-        const item = document.createElement(schedule.classList.contains("event-list") ? "li" : "article");
-        item.className = schedule.classList.contains("event-list") ? "event-item" : "event";
-        if (schedule.classList.contains("event-list")) {
-          item.innerHTML = '<span class="event-name"></span><span class="event-time"></span>';
-          item.querySelector(".event-name").textContent = event.title || "";
-          item.querySelector(".event-time").textContent = formatTime(event.time);
-        } else {
-          const time = document.createElement("time");
-          time.textContent = formatTime(event.time);
-          const title = document.createElement("h3");
-          title.textContent = event.title || "";
-          const place = document.createElement("p");
-          place.textContent = venue;
-          item.append(time, title, place);
-        }
-        schedule.append(item);
-      });
-    }
-  }
-  if (d.photos && d.photos.length) {
-    const images = document.querySelectorAll("img");
-    d.photos.forEach(function (photo, index) { if (photo.dataUrl && images[index]) images[index].src = photo.dataUrl; });
-  }
-  if (Array.isArray(d.dressColors)) {
-    if (typeof window.updateDressCodeColors === "function") {
-      window.updateDressCodeColors(d.dressColors);
-    }
-  }
-  function formatTime(value) {
-    if (!value) return "Time to be announced";
-    const parts = value.split(":");
-    const hour = Number(parts[0]);
-    return (hour % 12 || 12) + ":" + (parts[1] || "00") + " " + (hour >= 12 ? "PM" : "AM");
-  }
-}());
-` + '<' + '/script>';
-      }
-
       function readSchedule() {
         return Array.from(scheduleRows.querySelectorAll(".schedule-row"))
           .map(function (row) {
@@ -844,30 +1248,54 @@
         row.append(categoryLabel, timeLabel, removeButton);
         return row;
       }
+      const TEMPLATE_PATHS = {
+  classic: "./wedding invitation 1/index.html",
+  kandyan: "./wedding invitation 2/index.HTML",
+  watercolor: "./wedding invitation 3/index4.html"
+};
 
-      function updatePreview() {
-        if (!selectedDesign) return;
-        window.clearTimeout(previewTimer);
-        previewTimer = window.setTimeout(function () {
-          fetch(templateUrl().href)
-            .then(function (response) {
-              if (!response.ok) throw new Error("Template could not be loaded.");
-              return response.text();
-            })
-            .then(function (html) {
-              const data = buildInvitationData();
-              const dataScript = '<' + 'script type="application/json" id="invitation-generated-data">' +
-                JSON.stringify(data).replace(/</g, "\\u003c") + '<' + '/script>';
-              const previewHtml = html.replace("</head>", '<base href="' + templateUrl().href + '"></head>');
-              previewFrame.srcdoc = previewHtml.replace("</body>", dataScript + buildPreviewCustomizationScript() + "</body>");
-            })
-            .catch(function (error) {
-              console.error("Live preview could not be updated:", error);
-              previewFrame.src = buildInvitationUrl().href;
-            });
-        }, 120);
-      }
+let currentPreviewSrc = "";
 
+function getSelectedTemplatePath(data) {
+  const key = String((data && data.design) || selectedDesign || "classic").toLowerCase();
+  return TEMPLATE_PATHS[key] || TEMPLATE_PATHS.classic;
+}
+
+function postCurrentInvitationToFrame(frame, data, copyLabel) {
+  if (!frame || !frame.contentWindow) return;
+  frame.contentWindow.postMessage(
+    {
+      type: "invitation-update",
+      data: data,
+      photos: Array.isArray(invitationPhotos) ? invitationPhotos : [],
+      copyLabel: copyLabel || (latestCopyRecord ? "Copy ID: " + latestCopyRecord.copyId : "Live Preview")
+    },
+    "*"
+  );
+}
+
+function updatePreview(overrideData, copyLabel) {
+  if (!selectedDesign) return;
+  window.clearTimeout(previewTimer);
+  previewTimer = window.setTimeout(function () {
+    const data = buildInvitationData(overrideData);
+    const targetSrc = getSelectedTemplatePath(data);
+
+    if (currentPreviewSrc !== targetSrc) {
+      currentPreviewSrc = targetSrc;
+      previewFrame.removeAttribute("srcdoc");
+      previewFrame.onload = function () {
+        postCurrentInvitationToFrame(previewFrame, data, copyLabel);
+        if (typeof sendPhotosToPreview === "function") {
+          sendPhotosToPreview();
+        }
+      };
+      previewFrame.src = targetSrc;
+    } else {
+      postCurrentInvitationToFrame(previewFrame, data, copyLabel);
+    }
+  }, 40);
+}
       function sendPhotosToPreview() {
         if (!previewFrame.contentWindow) return;
         const previewOrigin = new URL(previewFrame.src || templateUrl().href).origin;
@@ -993,19 +1421,21 @@
       }
 
       designCards.forEach(function (card) {
-        card.addEventListener("click", function () {
+        card.addEventListener("click", function (event) {
+          event.preventDefault();
           const design = card.dataset.design;
-          if (selectedDesign !== design) {
-            selectedDesign = design;
-            if (!hasCustomized) applyDesignDefaults(design);
-          }
-          designCards.forEach(function (item) {
-            item.setAttribute("aria-pressed", String(item === card));
-          });
+          selectedDesign = design;
+          latestCopyRecord = null;
+          applyDesignDefaults(design);
           continueButton.disabled = false;
+          document.getElementById("chosen-design").textContent = "Selected design: " + designNames[selectedDesign];
+          applyDesignFieldLabels();
+          designStep.classList.remove("active");
+          customizeStep.classList.add("active");
+          window.scrollTo(0, 0);
+          updatePreview();
         });
       });
-      designCards[0].setAttribute("aria-pressed", "true");
       continueButton.disabled = false;
 
       continueButton.addEventListener("click", function () {
@@ -1018,12 +1448,15 @@
         updatePreview();
       });
 
-      document.getElementById("back-button").addEventListener("click", function () {
+      function showDesignStep() {
         customizeStep.classList.remove("active");
         designStep.classList.add("active");
         result.hidden = true;
         window.scrollTo(0, 0);
-      });
+      }
+
+      homeLink.addEventListener("click", showDesignStep);
+      document.getElementById("back-button").addEventListener("click", showDesignStep);
       previewFrame.addEventListener("load", sendPhotosToPreview);
 
       fields.forEach(function (id) {
@@ -1102,21 +1535,14 @@
         hasCustomized = true;
         createInvitationButton.disabled = true;
         const originalButtonText = createInvitationButton.textContent;
-        createInvitationButton.textContent = "Creating invitation folder…";
+        createInvitationButton.textContent = "Creating invitation copy…";
         try {
-          const response = await fetch("/api/create", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(buildInvitationData())
-          });
-          if (!response.ok) throw new Error("Invitation folder could not be created.");
-          const created = await response.json();
-          invitationUrl = new URL(created.url, window.location.href).href;
-          previewFrame.src = invitationUrl;
+          latestCopyRecord = createCopySnapshot();
+          invitationUrl = makeCopyLink(latestCopyRecord);
+          updatePreview(latestCopyRecord.data, "Copy ID: " + latestCopyRecord.copyId);
         } catch (error) {
-          console.error("Could not create invitation:", error);
+          console.error("Could not create invitation copy:", error);
           invitationUrl = buildInvitationUrl().href;
-          previewFrame.src = invitationUrl;
         } finally {
           createInvitationButton.disabled = false;
           createInvitationButton.textContent = originalButtonText;
@@ -1160,20 +1586,26 @@
         try {
           await navigator.clipboard.writeText(invitationUrl);
           copyInvitationLink.textContent = "Copied!";
-          linkCopyStatus.textContent = "Web link copied. Download the HTML to include your photos.";
+          linkCopyStatus.textContent = "New copy link unlocked & copied. Original template remains untouched.";
         } catch (error) {
           console.warn("Invitation link could not be copied automatically:", error);
           invitationLink.focus();
           invitationLink.select();
-          linkCopyStatus.textContent = "Your link is ready. Use the Copy link button if it was not copied.";
+          linkCopyStatus.textContent = "Your new copy link is ready. Use the Copy link button if it was not copied.";
         }
+      });
+
+      openInvitation.addEventListener("click", function (event) {
+        if (!invitationUrl) return;
+        event.preventDefault();
+        window.open(invitationUrl, "_blank", "noopener,noreferrer,width=900,height=780");
       });
 
       copyInvitationLink.addEventListener("click", async function () {
         try {
           await navigator.clipboard.writeText(invitationUrl);
           copyInvitationLink.textContent = "Copied!";
-          linkCopyStatus.textContent = "Web link copied. Download the HTML to include your photos.";
+          linkCopyStatus.textContent = "New copy link copied.";
           window.setTimeout(function () {
             copyInvitationLink.textContent = "Copy link";
           }, 1800);
@@ -1186,6 +1618,20 @@
       });
 
       downloadInvitationButton.addEventListener("click", downloadInvitationCopy);
+
+      // Link එක open කළාම editor/main chrome නැතුව web page එක විතරක් start වෙයි
+      const sharedCopy = readCopyFromUrlHash();
+      if (sharedCopy && sharedCopy.data) {
+        document.body.classList.add("guest-view-mode");
+        if (sharedCopy.template && designDefaults[sharedCopy.template]) {
+          selectedDesign = sharedCopy.template;
+        }
+        latestCopyRecord = sharedCopy;
+        hasCustomized = true;
+        designStep.classList.remove("active");
+        customizeStep.classList.add("active");
+        updatePreview(sharedCopy.data, "Copy ID: " + (sharedCopy.copyId || "shared"));
+      }
     }());
   </script>
 </body>

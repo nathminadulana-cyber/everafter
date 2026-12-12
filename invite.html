@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5f0">
+  <title>Your invitation | Everafter</title>
+  <style>
+    :root { color-scheme: light; --ink: #292621; --muted: #777168; --paper: #f8f5f0; --line: #e8e1d7; --wine: #6e1f32; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 14px/1.5 "Segoe UI", Arial, sans-serif; }
+    .status-bar { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px max(16px, calc((100% - 1180px) / 2)); border-bottom: 1px solid var(--line); background: rgba(255,255,255,.96); }
+    .status { margin: 0; color: var(--muted); }
+    .status[data-state="error"] { color: #9b2828; }
+    .home-link { flex: 0 0 auto; color: var(--wine); font-weight: 650; text-decoration: none; }
+    .invitation-frame { display: block; width: 100%; height: calc(100vh - 45px); min-height: 480px; border: 0; background: transparent; }
+    @media (max-width: 520px) {
+      .status-bar { align-items: flex-start; }
+      .invitation-frame { height: calc(100vh - 58px); }
+    }
+  </style>
+</head>
+<body>
+  <header class="status-bar">
+    <p class="status" id="load-status" role="status" aria-live="polite">Loading invitation…</p>
+    <a class="home-link" href="index.html">everafter.</a>
+  </header>
+  <iframe class="invitation-frame" id="invitation-frame" title="Personalized wedding invitation"></iframe>
+  <script type="module">
+    import { doc, getDoc, getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { firebaseConfig } from "./config.js";
+    import { TEMPLATES } from "./templates.js";
+
+    const statusElement = document.getElementById("load-status");
+    const invitationFrame = document.getElementById("invitation-frame");
+
+    function showStatus(message, state) {
+      if (!statusElement) return;
+      statusElement.textContent = message;
+      if (state) statusElement.dataset.state = state;
+      else delete statusElement.dataset.state;
+    }
+
+    function hasFirebaseConfig() {
+      return ["apiKey", "authDomain", "projectId", "appId"].every(function (key) {
+        return typeof firebaseConfig[key] === "string" &&
+          firebaseConfig[key].length > 0 &&
+          !firebaseConfig[key].startsWith("YOUR_");
+      });
+    }
+
+    function isCloudinaryImageUrl(value) {
+      try {
+        const url = new URL(value);
+        return url.protocol === "https:" && url.hostname === "res.cloudinary.com";
+      } catch (error) {
+        return false;
+      }
+    }
+
+    function waitForImages(templateDocument) {
+      const images = Array.from(templateDocument.images);
+      images.forEach(function (image) {
+        if (image) image.loading = "eager";
+      });
+      return Promise.all(images.map(function (image) {
+        if (!image || image.complete) return Promise.resolve();
+        return new Promise(function (resolve) {
+          image.addEventListener("load", resolve, { once: true });
+          image.addEventListener("error", resolve, { once: true });
+        });
+      }));
+    }
+
+    function refreshAnimations(templateDocument, template) {
+      const templateWindow = templateDocument.defaultView;
+      if (!templateWindow) return;
+      if (template.hasScrollAnim) {
+        if (typeof templateWindow.refreshScrollAnimations === "function") {
+          templateWindow.refreshScrollAnimations();
+        } else if (typeof templateWindow.initializeScrollAnimations === "function") {
+          templateWindow.initializeScrollAnimations();
+        }
+        if (templateWindow.ScrollTrigger &&
+            typeof templateWindow.ScrollTrigger.refresh === "function") {
+          templateWindow.ScrollTrigger.refresh();
+        }
+        templateWindow.dispatchEvent(new templateWindow.Event("resize"));
+        templateWindow.dispatchEvent(new templateWindow.Event("scroll"));
+      }
+    }
+
+    function applyValues(templateDocument, template, values) {
+      let unavailableFields = 0;
+      template.fields.forEach(function (field) {
+        const value = values[field.key];
+        if (typeof value !== "string" || !value) return;
+        if (field.type === "image" && !isCloudinaryImageUrl(value)) {
+          console.warn("An invitation image was skipped because its URL is not a Cloudinary HTTPS URL.");
+          unavailableFields += 1;
+          return;
+        }
+        const element = templateDocument.querySelector(field.selector);
+        if (!element) {
+          unavailableFields += 1;
+          return;
+        }
+        if (field.type === "image") element.src = value;
+        else element.textContent = value;
+      });
+      return unavailableFields;
+    }
+
+    async function renderInvitation(template, values) {
+      if (!invitationFrame) {
+        showStatus("The invitation preview could not be displayed.", "error");
+        return;
+      }
+      document.title = template.title + " | Invitation";
+      invitationFrame.addEventListener("load", async function onTemplateLoad() {
+        invitationFrame.removeEventListener("load", onTemplateLoad);
+        const templateDocument = invitationFrame.contentDocument;
+        if (!templateDocument) {
+          showStatus("The invitation template could not be accessed.", "error");
+          return;
+        }
+        const missingSlots = applyValues(templateDocument, template, values);
+        await waitForImages(templateDocument);
+        refreshAnimations(templateDocument, template);
+        showStatus(
+          missingSlots ? "Invitation loaded; some template fields could not be applied." : "Invitation loaded.",
+          missingSlots ? "error" : ""
+        );
+      });
+      invitationFrame.src = new URL(template.htmlPath, window.location.href).href;
+    }
+
+    async function loadInvitation() {
+      if (!statusElement || !invitationFrame) return;
+      const invitationId = new URLSearchParams(window.location.search).get("id");
+      if (!invitationId || !/^[a-z0-9-]{8,100}$/i.test(invitationId)) {
+        showStatus("This invitation link is missing a valid ID.", "error");
+        return;
+      }
+      if (!hasFirebaseConfig()) {
+        showStatus("The invitation service is not configured. Please contact the site owner.", "error");
+        return;
+      }
+
+      try {
+        const database = getFirestore(initializeApp(firebaseConfig));
+        const invitationSnapshot = await getDoc(doc(database, "invitations", invitationId));
+        if (!invitationSnapshot.exists()) {
+          showStatus("This invitation could not be found.", "error");
+          return;
+        }
+        const invitation = invitationSnapshot.data();
+        const template = TEMPLATES[invitation.templateId];
+        if (!template || !template.customizable || !invitation.values ||
+            typeof invitation.values !== "object" || Array.isArray(invitation.values)) {
+          showStatus("This invitation uses an unavailable template.", "error");
+          return;
+        }
+        await renderInvitation(template, invitation.values);
+      } catch (error) {
+        console.error("Invitation could not be loaded:", error);
+        showStatus("The invitation could not be loaded. Please try again later.", "error");
+      }
+    }
+
+    loadInvitation();
+  </script>
+</body>
+</html>

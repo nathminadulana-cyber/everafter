@@ -701,5 +701,136 @@
     }
 
   </script>
+  <script>
+  (function () {
+    const coupleEl = document.getElementById("couple-names");
+    const heroMsgEl = document.querySelector(".hero-content > p:last-of-type");
+    const venueTitleEl = document.querySelector(".venue-info h3");
+    const venueAddrEl = document.querySelector(".venue-info p:last-of-type");
+    const venueMapIframe = document.querySelector(".map-frame iframe");
+    const venueDirLink = document.querySelector(".venue-info a.button");
+    const timelineEl = document.querySelector(".timeline");
+    let customWeddingDate = null;
+
+    function format12h(timeStr) {
+      if (!timeStr) return "";
+      const m = /^([01]\d|2[0-3]):([0-5]\d)/.exec(timeStr);
+      if (!m) return timeStr;
+      const h = Number(m[1]);
+      const min = m[2];
+      const ap = h >= 12 ? "PM" : "AM";
+      const hr = h % 12 || 12;
+      return hr + ":" + min + " " + ap;
+    }
+
+    function applyKandyanUpdates(data) {
+      if (!data) return;
+
+      if (data.names && coupleEl) {
+        const parts = data.names.split(/\s*&\s*|\s+and\s+/i);
+        if (parts.length >= 2) {
+          coupleEl.innerHTML = parts[0].trim() + ' <span class="ampersand">&amp;</span> ' + parts.slice(1).join(" & ").trim();
+        } else {
+          coupleEl.textContent = data.names;
+        }
+      }
+
+      if (data.msg && heroMsgEl) {
+        heroMsgEl.textContent = data.msg;
+      }
+
+      if (data.date) {
+        const parsed = new Date(data.date);
+        if (!Number.isNaN(parsed.getTime())) {
+          customWeddingDate = parsed;
+        }
+      }
+
+      if (data.venue) {
+        const parts = data.venue.split(",");
+        if (venueTitleEl) venueTitleEl.textContent = parts[0].trim();
+        if (venueAddrEl) {
+          venueAddrEl.innerHTML = parts.length > 1
+            ? parts.slice(1).join(",").trim().replace(/,\s*/g, "<br>")
+            : data.venue;
+        }
+        const q = encodeURIComponent(data.venue);
+        if (venueMapIframe) {
+          venueMapIframe.src = "https://maps.google.com/maps?q=" + q + "&z=14&output=embed";
+          venueMapIframe.title = "Map showing " + data.venue;
+        }
+        if (venueDirLink) {
+          venueDirLink.href = data.map && data.map.trim()
+            ? data.map.trim()
+            : "https://www.google.com/maps/search/?api=1&query=" + q;
+        }
+      }
+
+      if (Array.isArray(data.schedule) && data.schedule.length && timelineEl) {
+        timelineEl.replaceChildren();
+        data.schedule.forEach(function (ev) {
+          if (!ev || !ev.title) return;
+          const art = document.createElement("article");
+          art.className = "event reveal-event is-visible";
+          const timeEl = document.createElement("time");
+          timeEl.textContent = format12h(ev.time);
+          const bodyDiv = document.createElement("div");
+          const h3 = document.createElement("h3");
+          h3.textContent = ev.title;
+          bodyDiv.append(h3);
+          art.append(timeEl, bodyDiv);
+          timelineEl.append(art);
+        });
+      }
+    }
+
+    if (window.__kandyanCountdownTimer) {
+      window.clearInterval(window.__kandyanCountdownTimer);
+    }
+    window.__kandyanCountdownTimer = window.setInterval(function () {
+      if (!customWeddingDate) return;
+      const remaining = customWeddingDate.getTime() - Date.now();
+      const msgNode = document.getElementById("countdown-message");
+      if (remaining <= 0) {
+        ["days", "hours", "minutes", "seconds"].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = "00";
+        });
+        if (msgNode) msgNode.textContent = "Today is the day! We can't wait to celebrate with you.";
+        return;
+      }
+      const sec = Math.floor(remaining / 1000);
+      const dEl = document.getElementById("days");
+      const hEl = document.getElementById("hours");
+      const mEl = document.getElementById("minutes");
+      const sEl = document.getElementById("seconds");
+      if (dEl) dEl.textContent = String(Math.floor(sec / 86400)).padStart(2, "0");
+      if (hEl) hEl.textContent = String(Math.floor((sec % 86400) / 3600)).padStart(2, "0");
+      if (mEl) mEl.textContent = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      if (sEl) sEl.textContent = String(sec % 60).padStart(2, "0");
+      if (msgNode) msgNode.textContent = "";
+    }, 1000);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has("names") || urlParams.has("date") || urlParams.has("venue") || urlParams.has("schedule") || urlParams.has("msg")) {
+      let parsedSchedule = [];
+      try { parsedSchedule = JSON.parse(urlParams.get("schedule") || "[]"); } catch (e) {}
+      applyKandyanUpdates({
+        names: urlParams.get("names"),
+        date: urlParams.get("date"),
+        venue: urlParams.get("venue"),
+        map: urlParams.get("map"),
+        msg: urlParams.get("msg"),
+        schedule: parsedSchedule
+      });
+    }
+
+    window.addEventListener("message", function (event) {
+      if (event.data && event.data.type === "invitation-update") {
+        applyKandyanUpdates(event.data.data);
+      }
+    });
+  }());
+</script>
 </body>
 </html>

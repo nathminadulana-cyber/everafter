@@ -1284,5 +1284,24 @@
 
     queueScrollUpdate();
   </script>
+  <script>
+  (function () {
+    window.addEventListener("message", function (event) {
+      if (!event.data || event.data.type !== "invitation-update") return;
+      const d = event.data.data || {};
+      const dataEl = document.getElementById("invitation-data");
+      if (dataEl) {
+        dataEl.textContent = JSON.stringify(d);
+      }
+      if (typeof applyInvitationData === "function") {
+        applyInvitationData();
+      }
+      if (d.map && d.map.trim()) {
+        const dirLink = document.getElementById("venueDirections");
+        if (dirLink) dirLink.href = d.map.trim();
+      }
+    });
+  }());
+</script>
 </body>
 </html>

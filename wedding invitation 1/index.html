@@ -688,7 +688,7 @@
     </div>
     <div class="hero-content">
       <p class="eyebrow">Together with our families</p>
-      <h1>Aarav <span class="ampersand">&amp;</span> Meera</h1>
+      <h1><span class="partner-one">Aarav</span> <span class="ampersand">&amp;</span> <span class="partner-two">Meera</span></h1>
       <div class="date-line">18 · 12 · 2027</div>
       <p class="venue">Colombo · Sri Lanka</p>
     </div>
@@ -932,6 +932,156 @@
       thanks.style.display = "block";
     });
   </script>
+  <script>
+  (function () {
+    const dateLineEl = document.querySelector(".date-line");
+    const footerEl = document.querySelector("footer");
+    const venueEl = document.querySelector(".hero .venue");
+    const locationTextEl = document.querySelector(".location > p");
+    const mapFrameEl = document.querySelector(".location-map iframe");
+    const mapLinkEl = document.querySelector(".map-link");
+    const partnerOneEl = document.querySelector(".partner-one");
+    const partnerTwoEl = document.querySelector(".partner-two");
+    const heroH1 = document.querySelector(".hero h1");
+    const scheduleContainer = document.querySelector(".schedule");
+    const introMessageEl = document.querySelector(".intro > p");
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    let targetDate = new Date("2027-12-18T17:00:00");
+
+    function formatShortDateDots(d) {
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      return dd + " · " + mm + " · " + yyyy;
+    }
+
+    function formatLongDate(d) {
+      return new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(d);
+    }
+
+    function formatEventTime12h(timeStr) {
+      if (!timeStr) return "";
+      const parts = /^([01]\d|2[0-3]):([0-5]\d)/.exec(timeStr);
+      if (!parts) return timeStr;
+      const h = Number(parts[1]);
+      const m = parts[2];
+      const suffix = h >= 12 ? "PM" : "AM";
+      const displayH = h % 12 || 12;
+      return displayH + ":" + m + " " + suffix;
+    }
+
+    function renderLiveCountdown() {
+      const distance = Math.max(0, targetDate.getTime() - Date.now());
+      const day = 86400000;
+      const hour = 3600000;
+      const minute = 60000;
+      if (daysEl) daysEl.textContent = Math.floor(distance / day);
+      if (hoursEl) hoursEl.textContent = Math.floor((distance % day) / hour);
+      if (minutesEl) minutesEl.textContent = Math.floor((distance % hour) / minute);
+      if (secondsEl) secondsEl.textContent = Math.floor((distance % minute) / 1000);
+    }
+
+    function applyLiveInvitation(data, photos) {
+      if (!data) return;
+
+      if (data.names && heroH1) {
+        const splitNames = data.names.split(/\s*&\s*|\s+and\s+/i);
+        if (splitNames.length >= 2 && partnerOneEl && partnerTwoEl) {
+          partnerOneEl.textContent = splitNames[0].trim();
+          partnerTwoEl.textContent = splitNames.slice(1).join(" & ").trim();
+        } else {
+          heroH1.textContent = data.names;
+        }
+      }
+
+      if (data.date) {
+        const parsed = new Date(data.date);
+        if (!Number.isNaN(parsed.getTime())) {
+          targetDate = parsed;
+          if (dateLineEl) dateLineEl.textContent = formatShortDateDots(parsed);
+          if (footerEl) {
+            const creditSpan = footerEl.querySelector(".credit");
+            const place = (data.venue || (venueEl ? venueEl.textContent : "") || "Colombo · Sri Lanka").trim();
+            footerEl.textContent = formatLongDate(parsed) + " · " + place;
+            if (creditSpan) footerEl.append(creditSpan);
+          }
+          renderLiveCountdown();
+        }
+      }
+
+      if (data.venue) {
+        if (venueEl) venueEl.textContent = data.venue;
+        if (locationTextEl) locationTextEl.textContent = data.venue;
+        const q = encodeURIComponent(data.venue);
+        if (mapFrameEl) {
+          mapFrameEl.src = "https://maps.google.com/maps?q=" + q + "&t=k&z=13&output=embed";
+          mapFrameEl.title = "Map of " + data.venue;
+        }
+        if (mapLinkEl) {
+          mapLinkEl.href = data.map && data.map.trim()
+            ? data.map.trim()
+            : "https://www.google.com/maps/search/?api=1&query=" + q;
+        }
+      }
+
+      if (data.msg && introMessageEl) {
+        introMessageEl.textContent = data.msg;
+      }
+
+      if (Array.isArray(data.schedule) && data.schedule.length && scheduleContainer) {
+        scheduleContainer.replaceChildren();
+        data.schedule.forEach(function (ev) {
+          if (!ev || !ev.title) return;
+          const article = document.createElement("article");
+          article.className = "event";
+          const timeNode = document.createElement("time");
+          timeNode.textContent = formatEventTime12h(ev.time);
+          const lineNode = document.createElement("div");
+          lineNode.className = "event-line";
+          const infoDiv = document.createElement("div");
+          const titleNode = document.createElement("h3");
+          titleNode.textContent = ev.title;
+          infoDiv.append(titleNode);
+          article.append(timeNode, lineNode, infoDiv);
+          scheduleContainer.append(article);
+        });
+      }
+
+      if (Array.isArray(photos) && photos.length) {
+        const galleryImgs = document.querySelectorAll(".gallery-grid img");
+        galleryImgs.forEach(function (img, idx) {
+          if (photos[idx] && photos[idx].dataUrl) {
+            img.src = photos[idx].dataUrl;
+            img.loading = "eager";
+          }
+        });
+      }
+    }
+
+    if (window.__liveInvCountdownTimer) {
+      window.clearInterval(window.__liveInvCountdownTimer);
+    }
+    renderLiveCountdown();
+    window.__liveInvCountdownTimer = window.setInterval(renderLiveCountdown, 1000);
+
+    window.addEventListener("message", function (event) {
+      const payload = event.data;
+      if (!payload) return;
+      if (payload.type === "invitation-update") {
+        applyLiveInvitation(payload.data, payload.photos);
+      } else if (payload.names || payload.date || payload.venue || payload.schedule || payload.msg) {
+        applyLiveInvitation(payload, payload.photos);
+      }
+    });
+  }());
+</script>
   </div>
 </body>
 </html>

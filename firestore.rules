@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /invitations/{invitationId} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if request.resource.data.keys().hasOnly([
+          'templateId', 'values', 'createdAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'templateId', 'values', 'createdAt'
+        ])
+        && request.resource.data.templateId == 'classic-wedding'
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.values is map
+        && request.resource.data.values.keys().hasOnly([
+          'partnerOne', 'partnerTwo', 'date', 'venue', 'coverImage'
+        ])
+        && request.resource.data.values.keys().hasAll([
+          'partnerOne', 'partnerTwo', 'date', 'venue', 'coverImage'
+        ])
+        && request.resource.data.values.partnerOne is string
+        && request.resource.data.values.partnerOne.size() <= 140
+        && request.resource.data.values.partnerTwo is string
+        && request.resource.data.values.partnerTwo.size() <= 140
+        && request.resource.data.values.date is string
+        && request.resource.data.values.date.size() <= 140
+        && request.resource.data.values.venue is string
+        && request.resource.data.values.venue.size() <= 140
+        && request.resource.data.values.coverImage is string
+        && request.resource.data.values.coverImage.size() <= 2048;
+      allow update, delete: if false;
+    }
+  }
+}

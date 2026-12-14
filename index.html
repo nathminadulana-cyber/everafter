@@ -17,9 +17,131 @@
       }
     }());
   </script>
-  <style>
+  <style>/* Home Hero & Overview Sections */
+.home-hero {
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 64px 20px 48px;
+  border-bottom: 1px solid var(--line);
+}
 
-    
+.home-hero-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.hero-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--gold, #9e6b43);
+  margin-bottom: 16px;
+}
+
+.home-hero h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.15;
+  margin: 0 0 16px;
+}
+
+.hero-subtext {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0 auto 28px;
+  max-width: 600px;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Scroll Overview Section */
+.home-overview {
+  padding: 64px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.home-overview-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.overview-head {
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto 36px;
+}
+
+.overview-head h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  margin: 0 0 8px;
+}
+
+.overview-head p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.overview-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.step-num {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold, #9e6b43);
+  margin-bottom: 8px;
+}
+
+.overview-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+}
+
+.overview-card p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+
+    .live-preview-intro {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+}
+
+.live-preview-intro p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  opacity: 0.88;
+}
     :root {
       color-scheme: light;
       --ink: #292621;
@@ -71,7 +193,9 @@
       background: var(--paper);
       background-image:
         linear-gradient(var(--page-overlay), var(--page-overlay)),
-        url("./wedding invitation 3/Gemini_Generated_Image_pbmef4pbmef4pbme.png");
+        url(
+
+        );
       background-position: center;
       background-size: cover;
       background-attachment: fixed;
@@ -82,13 +206,13 @@
     body.guest-view-mode .site-nav,
     body.guest-view-mode .snowfall,
     body.guest-view-mode footer {
-      display: none !important;
+      display: ;
     }
     body.guest-view-mode main {
       min-height: 100vh;
     }
     body.guest-view-mode .workspace {
-      width: min(860px, calc(100% - 28px));
+      width: min(860px, calc(50% - 28px));
       padding: 20px 0 40px;
     }
     body.guest-view-mode .workspace-heading,
@@ -130,7 +254,7 @@
     }
     .brand span { color: var(--gold); }
     .theme-toggle {
-      width: 40px;
+      width: 50px;
       height: 40px;
       display: flex;
       align-items: left;
@@ -143,8 +267,8 @@
       transition: color .2s ease, background .2s ease, border-color .2s ease;
     }
     .theme-toggle:hover { color: var(--ink); background: var(--subtle-surface); }
-    .theme-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-    .theme-toggle svg { width: 15px; height: 15px; }
+    .theme-toggle:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; }
+    .theme-toggle svg { width: 100; height: 100x; }
     .theme-toggle[aria-pressed="false"] .sun-icon,
     .theme-toggle[aria-pressed="true"] .moon-icon { color: var(--gold); }
     .site-nav {
@@ -231,7 +355,7 @@
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 12px;
-      box-shadow: 0 8px 26px rgba(49,39,28,.045);
+      box-shadow: 0 8px 26px rgba(192, 140, 85, 0.045);
       transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
     }
     .design-card:hover { transform: translateY(-4px); box-shadow: 0 15px 34px rgba(49,39,28,.12); }
@@ -247,18 +371,17 @@
     }n-preview.classic {
       background:
         radial-gradient(ellipse at 50% 70%, rgba(216,184,129,.8), transparent 28%),
-        linear-gradient(155deg, #341720, #7d3b49 52%, #d0a47d);
+        url() center 44% / cover no-repeat;
     }
     .design-preview.kandyan {
       background:
         linear-gradient(180deg, rgba(20,14,16,.12), rgba(20,14,16,.45)),
-        url("./wedding invitation 2/4a9358e331a2da6156b7d1e8fbf1093e.jpg") center 44% / cover no-repeat;
+        url() center 44% / cover no-repeat;
     }
     .design-preview.watercolor {
       background:
         linear-gradient(180deg, rgba(17,16,15,.08), rgba(17,16,15,.58)),
-        url("./wedding invitation 3/Sri Lankan Watercolor Wedding.mp4") center / cover no-repeat,
-        url("./wedding invitation 3/Gemini_Generated_Image_pbmef4pbmef4pbme.png") center / cover no-repeat,
+        url() center / cover no-repeat,
         #39352f;
     }
     .design-preview::after {
@@ -414,6 +537,16 @@
     .unlocked-link { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--success-divider); }
     .unlocked-link[hidden] { display: none; }
     footer { padding: 20px; color: var(--muted); text-align: center; border-top: 1px solid var(--header-line); font-size: 12px; }
+    .site-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.site-header .brand {
+  margin-right: auto;
+  text-align: left;
+}
     @media (max-width: 860px) {
       .design-grid { grid-template-columns: 1fr; max-width: 520px; }
       .design-preview { height: 230px; }
@@ -463,9 +596,52 @@
     <a class="nav-link" id="home-link" href="#design-step">Home</a>
     <a class="nav-link" href="./about.html">About</a>
     <a class="nav-link" href="./contact.html">Contact</a>
+    <a class="nav-link" href="./invitation.html">invitation</a>
   </nav>
 
   <main>
+    <!-- 1. Hero Banner (Site එක open කළ ගමන් මුලින්ම පේන කොටස) -->
+<section class="home-hero" aria-labelledby="hero-heading">
+  <div class="home-hero-inner">
+    
+    
+    <div class="hero-cta-row">
+     
+      
+    </div>
+  </div>
+</section>
+
+<!-- 2. Scroll කරද්දී පහළින් පේන "How It Works & Why E-Invitations" කොටස -->
+<section class="home-overview" id="how-it-works" aria-labelledby="overview-heading">
+  <div class="home-overview-inner">
+    <div class="overview-head">
+      <span class="hero-pill">SIMPLE 3-STEP PROCESS</span>
+      <h2 id="overview-heading">How Everafter Works</h2>
+      <p>No design or coding skills needed — build, preview, and share in three easy steps.</p>
+    </div>
+
+    <div class="overview-grid">
+      <article class="overview-card">
+        <span class="step-num">01</span>
+        <h3>Select &amp; Customize</h3>
+        <p>Choose styles what you want  and add your event details, map link, schedule, and photos.</p>
+      </article>
+
+      <article class="overview-card">
+        <span class="step-num">02</span>
+        <h3>Review Live Preview</h3>
+        <p>Every edit updates immediately on screen so you can check names, dates, colours, and wording before finalizing.</p>
+      </article>
+
+      <article class="overview-card">
+        <span class="step-num">03</span>
+        <h3>Unlock &amp; Share Link</h3>
+        <p>Confirm via WhatsApp to get your PIN, unlock your unique shareable invitation link and share its your loving ones.</p>
+      </article>
+    </div>
+  </div>
+</section>
     <section class="step active" id="design-step" aria-labelledby="design-title">
       <div class="intro">
         <p class="eyebrow">A little something beautiful</p>
@@ -504,6 +680,9 @@
           <p class="eyebrow">Your celebration, your way</p>
           <h1 id="customize-title">Make it yours</h1>
           <p>Fill in your details and watch your invitation update in the preview.</p>
+          <p>ගෙවීම් විස්තර </p>
+          <p>පහත Card හෝ Bank විස්තර භාවිත කර LKR 750 ගෙවීම සිදු කරන්නගෙවීම කළ receipt / screenshot එක සහ ඔබේ
+           WhatsApp මඟින් අපට එවූ පසු, ඔබට PIN අංකය ලබා දෙනු ලැබේ.</p>
         </div>
         <div class="editor-layout">
           <section class="panel" aria-labelledby="details-title">
@@ -621,13 +800,24 @@
               <h2 id="preview-title">Live preview</h2>
               <span class="live-badge">● LIVE</span>
             </div>
+            <!-- Live Preview Top Intro Box -->
+<div class="live-preview-intro">
+  <div class="live-preview-intro-top">
+    <span class="live-dot"></span>
+    
+  </div>
+  <p>
+    Details you type on the left update here in real time. Switch styles or check names,
+    date, venue, schedule, and message before unlocking your final link.
+  </p>
+</div>
             <iframe id="preview-frame" title="Live preview of your personalized invitation"></iframe>
           </section>
         </div>
       </div>
     </section>
   </main>
-  <footer>Made with Dulana Nethmina</footer>
+  <footer>Made by Dulana Nethmina</footer>
 
   <script>
     (function () {

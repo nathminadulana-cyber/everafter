@@ -69,11 +69,13 @@
       padding: 0 max(24px, calc((100% - 1180px) / 2));
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       border-bottom: 1px solid var(--header-line);
       background: var(--header-surface);
     }
-    .brand {
+    .site-header .brand {
+      margin-right: auto;
+      text-align: left;
       color: var(--wine);
       font: 600 25px/1 Georgia, serif;
       letter-spacing: .02em;
@@ -94,7 +96,10 @@
       color: var(--muted);
       background: var(--surface);
     }
-    .theme-toggle:focus-visible, .nav-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .theme-toggle:focus-visible, .nav-link:focus-visible, .ea-send-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
     .theme-toggle svg { width: 15px; height: 15px; }
     .theme-toggle[aria-pressed="false"] .sun-icon,
     .theme-toggle[aria-pressed="true"] .moon-icon { color: var(--gold); }
@@ -158,32 +163,214 @@
     }
     h1 { margin: 0; font: 400 clamp(36px, 6vw, 56px)/1.1 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
     .contact-copy { max-width: 520px; margin: 18px auto 0; color: var(--muted); }
-    .button {
-      min-height: 48px;
-      margin-top: 24px;
-      padding: 0 24px;
+    .contact-action {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /*
+     * From Uiverse.io by marcelodolza - https://uiverse.io/marcelodolza/fat-zebra-11
+     * MIT License, Copyright (c) marcelodolza (Marcelo Dolza)
+     */
+    .ea-send-btn {
+      --primary: #ff5569;
+      --neutral-1: #f7f8f7;
+      --neutral-2: #e7e7e7;
+      --radius: 14px;
+
+      cursor: pointer;
+      border-radius: var(--radius);
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+      border: none;
+      text-decoration: none;
+      color: #1f1d1b;
+      box-shadow: 0 0.5px 0.5px 1px rgba(255, 255, 255, 0.2),
+        0 10px 20px rgba(0, 0, 0, 0.2), 0 4px 5px 0px rgba(0, 0, 0, 0.05);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid var(--wine);
-      border-radius: 6px;
-      color: #fff;
-      background: var(--wine);
-      font-size: 13px;
-      font-weight: 650;
-      text-decoration: none;
+      position: relative;
+      transition: all 0.3s ease;
+      min-width: 200px;
+      padding: 20px;
+      height: 68px;
+      font-family: "Galano Grotesque", Poppins, Montserrat, sans-serif;
+      font-style: normal;
+      font-size: 18px;
+      font-weight: 600;
     }
-    footer { padding: 20px; color: var(--muted); text-align: center; border-top: 1px solid var(--header-line); font-size: 12px; }
-    .site-header {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-}
+    .ea-send-btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 1px 2px rgba(255, 255, 255, 0.3),
+        0 15px 30px rgba(0, 0, 0, 0.3), 0 10px 3px -3px rgba(0, 0, 0, 0.04);
+    }
+    .ea-send-btn:active {
+      transform: scale(1);
+      box-shadow: 0 0 1px 2px rgba(255, 255, 255, 0.3),
+        0 10px 3px -3px rgba(0, 0, 0, 0.2);
+    }
+    .ea-send-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      border: 2.5px solid transparent;
+      background: linear-gradient(var(--neutral-1), var(--neutral-2)) padding-box,
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.45))
+          border-box;
+      z-index: 0;
+      transition: all 0.4s ease;
+    }
+    .ea-send-btn:hover::after {
+      transform: scale(1.05, 1.1);
+      box-shadow: inset 0 -1px 3px 0 rgba(255, 255, 255, 1);
+    }
+    .ea-send-btn::before {
+      content: "";
+      inset: 7px 6px 6px 6px;
+      position: absolute;
+      background: linear-gradient(to top, var(--neutral-1), var(--neutral-2));
+      border-radius: 30px;
+      filter: blur(0.5px);
+      z-index: 2;
+    }
+    .ea-send-btn__state p {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+    .ea-send-btn__icon {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      margin: auto;
+      transform: scale(1.25);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ea-send-btn__icon svg { overflow: visible; }
+    .ea-send-btn__outline {
+      position: absolute;
+      border-radius: inherit;
+      overflow: hidden;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      inset: -2px -3.5px;
+    }
+    .ea-send-btn__outline::before {
+      content: "";
+      position: absolute;
+      inset: -100%;
+      background: conic-gradient(
+        from 180deg,
+        transparent 60%,
+        white 80%,
+        transparent 100%
+      );
+      animation: ea-send-spin 2s linear infinite;
+      animation-play-state: paused;
+    }
+    @keyframes ea-send-spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .ea-send-btn:hover .ea-send-btn__outline { opacity: 1; }
+    .ea-send-btn:hover .ea-send-btn__outline::before { animation-play-state: running; }
+    .ea-send-btn__state p span {
+      display: block;
+      opacity: 0;
+      animation: ea-send-slide-down 0.8s ease forwards calc(var(--i) * 0.03s);
+    }
+    .ea-send-btn:hover p span {
+      opacity: 1;
+      animation: ea-send-wave 0.5s ease forwards calc(var(--i) * 0.02s);
+    }
+    .ea-send-btn:focus p span,
+    .ea-send-btn.is-sent p span {
+      opacity: 1;
+      animation: ea-send-disappear 0.6s ease forwards calc(var(--i) * 0.03s);
+    }
+    @keyframes ea-send-wave {
+      30% { opacity: 1; transform: translateY(4px) translateX(0) rotate(0); }
+      50% { opacity: 1; transform: translateY(-3px) translateX(0) rotate(0); color: var(--primary); }
+      100% { opacity: 1; transform: translateY(0) translateX(0) rotate(0); }
+    }
+    @keyframes ea-send-slide-down {
+      0% { opacity: 0; transform: translateY(-20px) translateX(5px) rotate(-90deg); color: var(--primary); filter: blur(5px); }
+      30% { opacity: 1; transform: translateY(4px) translateX(0) rotate(0); filter: blur(0); }
+      50% { opacity: 1; transform: translateY(-3px) translateX(0) rotate(0); }
+      100% { opacity: 1; transform: translateY(0) translateX(0) rotate(0); }
+    }
+    @keyframes ea-send-disappear {
+      from { opacity: 1; }
+      to { opacity: 0; transform: translateX(5px) translateY(20px); color: var(--primary); filter: blur(5px); }
+    }
+    .ea-send-btn__state--default .ea-send-btn__icon svg { animation: ea-send-land 0.6s ease forwards; }
+    .ea-send-btn:hover .ea-send-btn__state--default .ea-send-btn__icon { transform: rotate(45deg) scale(1.25); }
+    .ea-send-btn:focus .ea-send-btn__state--default svg,
+    .ea-send-btn.is-sent .ea-send-btn__state--default svg { animation: ea-send-take-off 0.8s linear forwards; }
+    .ea-send-btn:focus .ea-send-btn__state--default .ea-send-btn__icon,
+    .ea-send-btn.is-sent .ea-send-btn__state--default .ea-send-btn__icon { transform: rotate(0) scale(1.25); }
+    @keyframes ea-send-take-off {
+      0% { opacity: 1; }
+      60% { opacity: 1; transform: translateX(70px) rotate(45deg) scale(2); }
+      100% { opacity: 0; transform: translateX(160px) rotate(45deg) scale(0); }
+    }
+    @keyframes ea-send-land {
+      0% { transform: translateX(-60px) translateY(30px) rotate(-50deg) scale(2); opacity: 0; filter: blur(3px); }
+      100% { transform: translateX(0) translateY(0) rotate(0); opacity: 1; filter: blur(0); }
+    }
+    .ea-send-btn__state--default .ea-send-btn__icon::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      height: 2px;
+      width: 0;
+      left: -5px;
+      background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.5));
+    }
+    .ea-send-btn:focus .ea-send-btn__state--default .ea-send-btn__icon::before,
+    .ea-send-btn.is-sent .ea-send-btn__state--default .ea-send-btn__icon::before {
+      animation: ea-send-contrail 0.8s linear forwards;
+    }
+    @keyframes ea-send-contrail {
+      0% { width: 0; opacity: 1; }
+      8% { width: 15px; }
+      60% { opacity: 0.7; width: 80px; }
+      100% { opacity: 0; width: 160px; }
+    }
+    .ea-send-btn__state { padding-left: 29px; z-index: 2; display: flex; position: relative; }
+    .ea-send-btn__state--default span:nth-child(4) { margin-right: 5px; }
+    .ea-send-btn__state--sent { display: none; }
+    .ea-send-btn__state--sent svg { transform: scale(1.25); margin-right: 8px; }
+    .ea-send-btn:focus .ea-send-btn__state--default,
+    .ea-send-btn.is-sent .ea-send-btn__state--default { position: absolute; }
+    .ea-send-btn:focus .ea-send-btn__state--sent,
+    .ea-send-btn.is-sent .ea-send-btn__state--sent { display: flex; }
+    .ea-send-btn:focus .ea-send-btn__state--sent span,
+    .ea-send-btn.is-sent .ea-send-btn__state--sent span {
+      opacity: 0;
+      animation: ea-send-slide-down 0.8s ease forwards calc(var(--i) * 0.2s);
+    }
+    .ea-send-btn:focus .ea-send-btn__state--sent .ea-send-btn__icon svg,
+    .ea-send-btn.is-sent .ea-send-btn__state--sent .ea-send-btn__icon svg {
+      opacity: 0;
+      animation: ea-send-appear 1.2s ease forwards 0.8s;
+    }
+    @keyframes ea-send-appear {
+      0% { opacity: 0; transform: scale(4) rotate(-40deg); color: var(--primary); filter: blur(4px); }
+      30% { opacity: 1; transform: scale(0.6); filter: blur(1px); }
+      50% { opacity: 1; transform: scale(1.2); filter: blur(0); }
+      100% { opacity: 1; transform: scale(1); }
+    }
 
-.site-header .brand {
-  margin-right: auto;
-  text-align: left;
-}
+    footer { padding: 20px; color: var(--muted); text-align: center; border-top: 1px solid var(--header-line); font-size: 12px; }
     @media (max-width: 520px) {
       .site-header { height: 64px; padding: 0 18px; }
       .theme-toggle { right: 18px; }
@@ -218,7 +405,47 @@
       <p class="eyebrow">Contact</p>
       <h1>We’re here to help</h1>
       <p class="contact-copy">Have a question about your invitation? Send us a message on WhatsApp.</p>
-      <a class="button" href="https://wa.me/94767277319" target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>
+      <div class="contact-action">
+        <!--
+          From Uiverse.io by marcelodolza - https://uiverse.io/marcelodolza/fat-zebra-11
+          MIT License, Copyright (c) marcelodolza (Marcelo Dolza)
+        -->
+        <a class="ea-send-btn" id="contact-whatsapp-btn" href="https://wa.me/94767277319" target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp">
+          <div class="ea-send-btn__outline"></div>
+          <div class="ea-send-btn__state ea-send-btn__state--default">
+            <div class="ea-send-btn__icon">
+              <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <g style="filter: url(#ea-send-shadow)">
+                  <path d="M14.2199 21.63C13.0399 21.63 11.3699 20.8 10.0499 16.83L9.32988 14.67L7.16988 13.95C3.20988 12.63 2.37988 10.96 2.37988 9.78001C2.37988 8.61001 3.20988 6.93001 7.16988 5.60001L15.6599 2.77001C17.7799 2.06001 19.5499 2.27001 20.6399 3.35001C21.7299 4.43001 21.9399 6.21001 21.2299 8.33001L18.3999 16.82C17.0699 20.8 15.3999 21.63 14.2199 21.63ZM7.63988 7.03001C4.85988 7.96001 3.86988 9.06001 3.86988 9.78001C3.86988 10.5 4.85988 11.6 7.63988 12.52L10.1599 13.36C10.3799 13.43 10.5599 13.61 10.6299 13.83L11.4699 16.35C12.3899 19.13 13.4999 20.12 14.2199 20.12C14.9399 20.12 16.0399 19.13 16.9699 16.35L19.7999 7.86001C20.3099 6.32001 20.2199 5.06001 19.5699 4.41001C18.9199 3.76001 17.6599 3.68001 16.1299 4.19001L7.63988 7.03001Z" fill="currentColor"></path>
+                  <path d="M10.11 14.4C9.92005 14.4 9.73005 14.33 9.58005 14.18C9.29005 13.89 9.29005 13.41 9.58005 13.12L13.16 9.53C13.45 9.24 13.93 9.24 14.22 9.53C14.51 9.82 14.51 10.3 14.22 10.59L10.64 14.18C10.5 14.33 10.3 14.4 10.11 14.4Z" fill="currentColor"></path>
+                </g>
+                <defs>
+                  <filter id="ea-send-shadow">
+                    <feDropShadow dx="0" dy="1" stdDeviation="0.6" flood-opacity="0.5"></feDropShadow>
+                  </filter>
+                </defs>
+              </svg>
+            </div>
+            <p>
+              <span style="--i:0">S</span><span style="--i:1">e</span><span style="--i:2">n</span><span style="--i:3">d</span>
+              <span style="--i:4">M</span><span style="--i:5">e</span><span style="--i:6">s</span><span style="--i:7">s</span><span style="--i:8">a</span><span style="--i:9">g</span><span style="--i:10">e</span>
+            </p>
+          </div>
+          <div class="ea-send-btn__state ea-send-btn__state--sent">
+            <div class="ea-send-btn__icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" height="1em" width="1em" stroke-width="0.5px" stroke="black" aria-hidden="true">
+                <g style="filter: url(#ea-send-shadow)">
+                  <path fill="currentColor" d="M12 22.75C6.07 22.75 1.25 17.93 1.25 12C1.25 6.07 6.07 1.25 12 1.25C17.93 1.25 22.75 6.07 22.75 12C22.75 17.93 17.93 22.75 12 22.75ZM12 2.75C6.9 2.75 2.75 6.9 2.75 12C2.75 17.1 6.9 21.25 12 21.25C17.1 21.25 21.25 17.1 21.25 12C21.25 6.9 17.1 2.75 12 2.75Z"></path>
+                  <path fill="currentColor" d="M10.5795 15.5801C10.3795 15.5801 10.1895 15.5001 10.0495 15.3601L7.21945 12.5301C6.92945 12.2401 6.92945 11.7601 7.21945 11.4701C7.50945 11.1801 7.98945 11.1801 8.27945 11.4701L10.5795 13.7701L15.7195 8.6301C16.0095 8.3401 16.4895 8.3401 16.7795 8.6301C17.0695 8.9201 17.0695 9.4001 16.7795 9.6901L11.1095 15.3601C10.9695 15.5001 10.7795 15.5801 10.5795 15.5801Z"></path>
+                </g>
+              </svg>
+            </div>
+            <p>
+              <span style="--i:5">S</span><span style="--i:6">e</span><span style="--i:7">n</span><span style="--i:8">t</span>
+            </p>
+          </div>
+        </a>
+      </div>
     </article>
   </main>
   <footer>Made with Dulana Nethmina</footer>
@@ -256,6 +483,16 @@
       themeToggle.addEventListener("click", function () {
         applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
       });
+
+      const contactWhatsappBtn = document.getElementById("contact-whatsapp-btn");
+      if (contactWhatsappBtn) {
+        contactWhatsappBtn.addEventListener("click", function () {
+          contactWhatsappBtn.classList.add("is-sent");
+          window.setTimeout(function () {
+            contactWhatsappBtn.classList.remove("is-sent");
+          }, 3500);
+        });
+      }
     }());
   </script>
 </body>

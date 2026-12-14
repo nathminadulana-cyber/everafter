@@ -128,14 +128,14 @@
      */
     .ea-luminous-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 2fr));
+      gap: 15px;
       align-items: stretch;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 10px) {
       .ea-luminous-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 4fr;
         justify-items: center;
       }
     }
@@ -152,9 +152,9 @@
       background: #1e1e1e;
       background: radial-gradient(circle at 50% 30%, #2a2a2a 0%, #131313 64%);
       font-family: "Aeonik Pro Regular", sans-serif;
-      min-height: 100%;
+      min-height: 90px;
       overflow: hidden;
-      min-width: 100%;
+      min-width: 90px;
       border-radius: 20px;
     }
 
@@ -1001,8 +1001,8 @@
     h1 { margin: 0; font-size: clamp(36px, 5vw, 56px); letter-spacing: -.035em; }
     .intro-copy { margin: 13px auto 0; color: var(--muted); }
     .design-grid {
-      width: min(1120px, calc(100% - 40px));
-      max-width: 860px;
+      width: min(1000px, calc(80% - 40px));
+      max-width: 800x;
       margin: 10px auto 30px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1223,6 +1223,7 @@
       .snowfall { display: none; }
       .scroll-reveal-box { opacity: 1 !important; transform: none !important; }
     }
+    
   </style>
 </head>
 <body>

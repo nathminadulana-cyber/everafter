@@ -18,7 +18,7 @@
     }());
   </script>
   <style>
-    /* Home Hero Slideshow Section (Open කරපු ගමන් Full Screen) */
+    /* Home Hero Slideshow Section (Full-width scale, උඩ ටිකේම, arrows නැතුව) */
     .home-hero {
       padding: 0;
       border-bottom: 1px solid var(--line);
@@ -33,9 +33,8 @@
     .hero-slideshow {
       position: relative;
       width: 100%;
-      height: 100vh;
-      height: 100dvh;
-      min-height: 520px;
+      height: min(64vh, 540px);
+      min-height: 280px;
       border-radius: 0;
       overflow: hidden;
       border: 0;
@@ -71,7 +70,7 @@
     .hero-slide-dots {
       position: absolute;
       left: 50%;
-      bottom: 22px;
+      bottom: 16px;
       transform: translateX(-50%);
       z-index: 3;
       display: flex;
@@ -96,22 +95,21 @@
       transform: scale(1.2);
     }
 
-    /* Scroll Overview Section (Left / Right Alternating + Enter/Exit + Scale) */
+    /* Scroll Overview Section */
     .home-overview {
-      padding: 84px 20px;
+      padding: 64px 20px;
       border-bottom: 1px solid var(--line);
-      overflow-x: hidden;
     }
 
     .home-overview-inner {
-      max-width: 860px;
+      max-width: 1020px;
       margin: 0 auto;
     }
 
     .overview-head {
       text-align: center;
       max-width: 580px;
-      margin: 0 auto 52px;
+      margin: 0 auto 36px;
     }
 
     .overview-head h2 {
@@ -125,89 +123,35 @@
     }
 
     .overview-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 36px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
     }
 
     .overview-card {
-      position: relative;
-      width: min(100%, 460px);
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 28px 30px;
-      box-shadow: 0 10px 28px rgba(49, 39, 28, 0.06);
-      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.3s ease,
-                  border-color 0.3s ease;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(49, 39, 28, 0.045);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
-    .overview-card::before {
-      content: "";
-      position: absolute;
-      top: 24px;
-      bottom: 24px;
-      width: 4px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, var(--gold), var(--wine));
-      opacity: 0.75;
+    .overview-card:hover {
+      box-shadow: 0 14px 30px rgba(49, 39, 28, 0.09);
+      border-color: rgba(181, 139, 69, 0.45);
     }
 
-    .overview-card:nth-child(odd) {
-      align-self: flex-start;
-      padding-left: 34px;
-    }
-
-    .overview-card:nth-child(odd)::before {
-      left: 0;
-    }
-
-    .overview-card:nth-child(even) {
-      align-self: flex-end;
-      padding-right: 34px;
-    }
-
-    .overview-card:nth-child(even)::before {
-      right: 0;
-    }
-
-    .overview-card.is-revealed:hover {
-      box-shadow: 0 18px 38px rgba(49, 39, 28, 0.12);
-      border-color: rgba(181, 139, 69, 0.55);
-      transform: translateX(0) translateY(-4px) scale(1.025);
-    }
-
-    /* Scroll Reveal + Exit States */
+    /* Scroll Reveal States for Boxes */
     .scroll-reveal-box {
       opacity: 0;
-      transform: translateY(34px) scale(0.95);
+      transform: translateY(34px) scale(0.97);
       will-change: transform, opacity;
     }
 
-    .overview-card.scroll-reveal-box:nth-child(odd) {
-      transform: translateX(-85px) translateY(22px) scale(0.94);
-    }
-
-    .overview-card.scroll-reveal-box:nth-child(even) {
-      transform: translateX(85px) translateY(22px) scale(0.94);
-    }
-
-    .overview-card.scroll-reveal-box.is-exited-up:nth-child(odd) {
-      opacity: 0;
-      transform: translateX(-45px) translateY(-28px) scale(0.96);
-    }
-
-    .overview-card.scroll-reveal-box.is-exited-up:nth-child(even) {
-      opacity: 0;
-      transform: translateX(45px) translateY(-28px) scale(0.96);
-    }
-
-    .scroll-reveal-box.is-revealed,
-    .overview-card.scroll-reveal-box.is-revealed {
+    .scroll-reveal-box.is-revealed {
       opacity: 1;
-      transform: translateX(0) translateY(0) scale(1);
+      transform: translateY(0) scale(1);
     }
 
     .step-num {
@@ -220,13 +164,13 @@
 
     .overview-card h3 {
       margin: 0 0 8px;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
     }
 
     .overview-card p {
       margin: 0;
-      font-size: 0.94rem;
-      line-height: 1.58;
+      font-size: 0.93rem;
+      line-height: 1.55;
       color: var(--muted);
     }
 
@@ -308,15 +252,40 @@
     body.guest-view-mode footer {
       display: none !important;
     }
-    body.guest-view-mode main { min-height: 100vh; }
-    body.guest-view-mode .workspace { width: 100%; max-width: 100%; padding: 0; margin: 0; }
+    body.guest-view-mode main {
+      min-height: 100vh;
+    }
+    body.guest-view-mode .workspace {
+      width: 100%;
+      max-width: 100%;
+      padding: 0;
+      margin: 0;
+    }
     body.guest-view-mode .workspace-heading,
     body.guest-view-mode .preview-heading,
     body.guest-view-mode .live-preview-intro,
-    body.guest-view-mode .editor-layout > .panel:first-child { display: none !important; }
-    body.guest-view-mode .editor-layout { grid-template-columns: 1fr !important; gap: 0; }
-    body.guest-view-mode .preview-panel { position: static; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent; }
-    body.guest-view-mode iframe { width: 100vw; height: 100vh; min-height: 100vh; border: 0; border-radius: 0; }
+    body.guest-view-mode .editor-layout > .panel:first-child {
+      display: none !important;
+    }
+    body.guest-view-mode .editor-layout {
+      grid-template-columns: 1fr !important;
+      gap: 0;
+    }
+    body.guest-view-mode .preview-panel {
+      position: static;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+    body.guest-view-mode iframe {
+      width: 100vw;
+      height: 100vh;
+      min-height: 100vh;
+      border: 0;
+      border-radius: 0;
+    }
 
     button, input, select, textarea { font: inherit; }
     button { cursor: pointer; }
@@ -333,69 +302,237 @@
       border-bottom: 1px solid var(--header-line);
       background: var(--header-surface);
     }
-    .brand { color: var(--wine); font: 600 25px/1 Georgia, serif; letter-spacing: .02em; text-decoration: none; text-align: left; }
+    .brand {
+      color: var(--wine);
+      font: 600 25px/1 Georgia, serif;
+      letter-spacing: .02em;
+      text-decoration: none;
+      text-align: left;
+    }
     .brand span { color: var(--gold); }
 
-    .site-nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 auto; border: 0; background: transparent; }
-    .nav-link { min-width: 78px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); background: var(--surface); font-size: 13px; font-weight: 600; text-align: center; text-decoration: none; transition: color .2s ease, background .2s ease, border-color .2s ease; }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      margin: 0 auto;
+      border: 0;
+      background: transparent;
+    }
+    .nav-link {
+      min-width: 78px;
+      padding: 6px 14px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      transition: color .2s ease, background .2s ease, border-color .2s ease;
+    }
     .nav-link:hover { color: var(--wine); border-color: var(--wine); }
     .nav-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-    .header-actions { display: flex; align-items: center; gap: 12px; }
-    .theme-toggle { width: 50px; height: 40px; display: flex; align-items: center; justify-content: center; gap: 4px; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); background: var(--surface); transition: color .2s ease, background .2s ease, border-color .2s ease; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .theme-toggle {
+      width: 50px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--muted);
+      background: var(--surface);
+      transition: color .2s ease, background .2s ease, border-color .2s ease;
+    }
     .theme-toggle:hover { color: var(--ink); background: var(--subtle-surface); }
     .theme-toggle:focus-visible { outline: 4px solid var(--gold); outline-offset: 3px; }
     .theme-toggle svg { width: 18px; height: 18px; }
     .theme-toggle[aria-pressed="false"] .sun-icon,
     .theme-toggle[aria-pressed="true"] .moon-icon { color: var(--gold); }
 
-    .snowfall { position: fixed; z-index: 20; inset: 0; overflow: hidden; pointer-events: none; }
-    .snowflake { position: absolute; top: -8px; left: var(--x); width: var(--size); height: var(--size); border-radius: 50%; background: rgba(255,255,255,.8); box-shadow: 0 0 5px rgba(255,255,255,.35); animation: snowfall var(--duration) linear var(--delay) infinite; }
-    @keyframes snowfall { to { transform: translate3d(var(--drift), calc(100vh + 16px), 0); } }
+    .snowfall {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .snowflake {
+      position: absolute;
+      top: -8px;
+      left: var(--x);
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: rgba(255,255,255,.8);
+      box-shadow: 0 0 5px rgba(255,255,255,.35);
+      animation: snowfall var(--duration) linear var(--delay) infinite;
+    }
+    @keyframes snowfall {
+      to { transform: translate3d(var(--drift), calc(100vh + 16px), 0); }
+    }
     main { min-height: calc(100vh - 74px); }
     .step { display: none; }
     .step.active { display: block; }
-    .intro { max-width: 760px; margin: 0 auto; padding: 68px 24px 34px; text-align: center; }
-    .eyebrow { margin: 0 0 12px; color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+    .intro {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 68px 24px 34px;
+      text-align: center;
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
     h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
     h1 { margin: 0; font-size: clamp(36px, 5vw, 56px); letter-spacing: -.035em; }
     .intro-copy { margin: 13px auto 0; color: var(--muted); }
-    .design-grid { width: min(1120px, calc(100% - 40px)); max-width: 860px; margin: 10px auto 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .design-card { display: block; width: 100%; padding: 0; overflow: hidden; text-align: left; color: inherit; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 8px 26px rgba(192, 140, 85, 0.045); transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .2s ease, border-color .2s ease; }
+    .design-grid {
+      width: min(1120px, calc(100% - 40px));
+      max-width: 860px;
+      margin: 10px auto 30px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .design-card {
+      display: block;
+      width: 100%;
+      padding: 0;
+      overflow: hidden;
+      text-align: left;
+      color: inherit;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 8px 26px rgba(192, 140, 85, 0.045);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .2s ease, border-color .2s ease;
+    }
     .design-card.is-revealed:hover { transform: translateY(-4px); box-shadow: 0 15px 34px rgba(49,39,28,.12); }
-    .design-preview { position: relative; height: 248px; overflow: hidden; display: grid; place-items: center; color: #fafafa; text-align: center; background: linear-gradient(145deg, #391923, #9b645c 52%, #d2ae85); }
-    .design-preview.classic { background: radial-gradient(ellipse at 50% 70%, rgba(216,184,129,.8), transparent 28%), linear-gradient(145deg, #391923, #9b645c 52%, #d2ae85); }
-    .design-preview.kandyan { background: linear-gradient(180deg, rgba(20,14,16,.12), rgba(20,14,16,.45)), linear-gradient(145deg, #4b1322, #8e3b38 55%, #c99d59); }
-    .design-preview.watercolor { background: linear-gradient(180deg, rgba(17,16,15,.08), rgba(17,16,15,.58)), #39352f; }
-    .design-preview.custom-tpl { background: linear-gradient(145deg, #273444, #5c768d 55%, #c9b598); }
-    .design-preview::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,14,16,.12), rgba(20,14,16,.55)); pointer-events: none; }
+    .design-preview {
+      position: relative;
+      height: 248px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      color: #fafafa;
+      text-align: center;
+      background: linear-gradient(145deg, #391923, #9b645c 52%, #d2ae85);
+    }
+    .design-preview.classic {
+      background: radial-gradient(ellipse at 50% 70%, rgba(216,184,129,.8), transparent 28%), linear-gradient(145deg, #391923, #9b645c 52%, #d2ae85);
+    }
+    .design-preview.kandyan {
+      background: linear-gradient(180deg, rgba(20,14,16,.12), rgba(20,14,16,.45)), linear-gradient(145deg, #4b1322, #8e3b38 55%, #c99d59);
+    }
+    .design-preview.watercolor {
+      background: linear-gradient(180deg, rgba(17,16,15,.08), rgba(17,16,15,.58)), #39352f;
+    }
+    .design-preview.custom-tpl {
+      background: linear-gradient(145deg, #273444, #5c768d 55%, #c9b598);
+    }
+    .design-preview::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20,14,16,.12), rgba(20,14,16,.55));
+      pointer-events: none;
+    }
     .preview-copy { position: relative; z-index: 1; padding: 16px; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
-    .preview-copy small { display: block; margin-bottom: 9px; font-size: 9px; letter-spacing: .28em; text-transform: uppercase; }
+    .preview-copy small {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 9px;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+    }
     .preview-copy strong { display: block; font: 36px/1.05 Georgia, serif; }
     .preview-copy span { display: block; margin-top: 10px; font-size: 10px; letter-spacing: .16em; }
     .card-info { padding: 18px 20px 20px; }
     .card-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .card-heading h2 { margin: 0; font-size: 22px; }
-    .select-mark { width: 22px; height: 22px; display: grid; flex: 0 0 auto; place-items: center; border: 1px solid #d5cec3; border-radius: 50%; color: var(--wine); }
+    .select-mark {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid #d5cec3;
+      border-radius: 50%;
+      color: var(--wine);
+    }
     .card-info p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
-    .action-row { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 8px 0 64px; display: flex; justify-content: center; gap: 12px; }
-    .button { min-height: 48px; padding: 0 24px; border: 1px solid var(--wine); border-radius: 6px; color: white; background: var(--wine); font-size: 13px; font-weight: 650; transition: background .2s ease, transform .2s ease; }
+    .action-row {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 8px 0 64px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+    .button {
+      min-height: 48px;
+      padding: 0 24px;
+      border: 1px solid var(--wine);
+      border-radius: 6px;
+      color: white;
+      background: var(--wine);
+      font-size: 13px;
+      font-weight: 650;
+      transition: background .2s ease, transform .2s ease;
+    }
     .button:hover:not(:disabled) { transform: translateY(-1px); background: #4e1726; }
     .button:disabled { cursor: not-allowed; opacity: .46; }
     .button.secondary { color: var(--wine); background: transparent; }
     .button.secondary:hover { color: white; background: var(--wine); }
-    .workspace { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 64px; }
+    .workspace {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 48px 0 64px;
+    }
     .workspace-heading { margin: 0 0 28px; }
     .workspace-heading h1 { font-size: clamp(34px, 4vw, 46px); }
     .workspace-heading p { margin: 9px 0 0; color: var(--muted); }
     .editor-layout { display: grid; grid-template-columns: minmax(320px, .82fr) minmax(0, 1.18fr); gap: 24px; align-items: start; }
-    .panel { padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 26px rgba(49,39,28,.045); }
+    .panel {
+      padding: 26px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 8px 26px rgba(49,39,28,.045);
+    }
     .panel h2 { margin: 0 0 18px; font-size: 25px; }
     .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
     .field { min-width: 0; }
     .field.wide { grid-column: 1 / -1; }
     label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 650; }
-    input, select, textarea { width: 100%; min-height: 44px; padding: 10px 12px; color: var(--ink); border: 1px solid var(--field-line); border-radius: 5px; background: var(--field-surface); outline: none; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      color: var(--ink);
+      border: 1px solid var(--field-line);
+      border-radius: 5px;
+      background: var(--field-surface);
+      outline: none;
+    }
     textarea { min-height: 84px; resize: vertical; }
     input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(181,139,69,.13); }
     .optional { color: var(--muted); font-weight: 400; }
@@ -409,13 +546,28 @@
     .dress-color-row label { margin: 0; }
     .dress-color-row input { margin-top: 6px; }
     .dress-color-row input[type="color"] { padding: 5px; }
-    .schedule-remove { width: 42px; min-height: 44px; border: 1px solid var(--field-line); border-radius: 5px; color: var(--muted); background: var(--surface); font-size: 19px; }
+    .schedule-remove {
+      width: 42px;
+      min-height: 44px;
+      border: 1px solid var(--field-line);
+      border-radius: 5px;
+      color: var(--muted);
+      background: var(--surface);
+      font-size: 19px;
+    }
     .schedule-remove:hover { color: #a23838; border-color: #a23838; }
     .schedule-add { margin-top: 10px; padding: 8px 0; border: 0; color: var(--wine); background: transparent; font-size: 12px; font-weight: 650; }
     .schedule-add:disabled { cursor: not-allowed; opacity: .5; }
     .photo-status { margin: 6px 0 0; color: var(--muted); font-size: 11px; }
     .photo-status[role="alert"] { color: #a23838; }
-    .chosen-design { margin: -4px 0 20px; padding: 10px 12px; color: var(--subtle-ink); background: var(--subtle-surface); border-radius: 5px; font-size: 12px; }
+    .chosen-design {
+      margin: -4px 0 20px;
+      padding: 10px 12px;
+      color: var(--subtle-ink);
+      background: var(--subtle-surface);
+      border-radius: 5px;
+      font-size: 12px;
+    }
     .form-actions { margin-top: 20px; display: flex; gap: 10px; }
     .form-actions .button { flex: 1; }
     .preview-panel { position: sticky; top: 16px; }
@@ -423,7 +575,13 @@
     .preview-heading h2 { margin: 0; }
     .live-badge { color: #47745b; font-size: 11px; font-weight: 700; }
     iframe { display: block; width: 100%; height: min(690px, 75vh); min-height: 480px; border: 1px solid var(--line); border-radius: 6px; background: #eee; }
-    .result { margin-top: 18px; padding: 18px; border: 1px solid var(--success-line); border-radius: 7px; background: var(--success-surface); }
+    .result {
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid var(--success-line);
+      border-radius: 7px;
+      background: var(--success-surface);
+    }
     .result[hidden] { display: none; }
     .result h3 { margin: 0 0 5px; font-size: 22px; }
     .result p { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
@@ -440,21 +598,15 @@
     footer { padding: 20px; color: var(--muted); text-align: center; border-top: 1px solid var(--header-line); font-size: 12px; }
 
     @media (max-width: 860px) {
+      .hero-slideshow { height: 270px; }
       .design-grid { grid-template-columns: 1fr; max-width: 520px; }
       .design-preview { height: 230px; }
       .editor-layout { grid-template-columns: 1fr; }
       .preview-panel { position: static; }
       iframe { height: 640px; }
     }
-    @media (max-width: 640px) {
-      .overview-card { width: min(92%, 100%); }
-      .overview-card.scroll-reveal-box:nth-child(odd) { transform: translateX(-48px) translateY(20px) scale(0.95); }
-      .overview-card.scroll-reveal-box:nth-child(even) { transform: translateX(48px) translateY(20px) scale(0.95); }
-      .overview-card.scroll-reveal-box.is-exited-up:nth-child(odd) { transform: translateX(-28px) translateY(-22px) scale(0.96); }
-      .overview-card.scroll-reveal-box.is-exited-up:nth-child(even) { transform: translateX(28px) translateY(-22px) scale(0.96); }
-    }
     @media (max-width: 520px) {
-      .hero-slideshow { height: 100svh; min-height: 460px; }
+      .hero-slideshow { height: 220px; min-height: 210px; }
       .site-header { min-height: 64px; padding: 10px 18px; }
       .intro { padding-top: 48px; }
       .action-row { padding-bottom: 44px; }
@@ -471,9 +623,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
       .snowfall { display: none; }
-      .scroll-reveal-box,
-      .overview-card.scroll-reveal-box:nth-child(odd),
-      .overview-card.scroll-reveal-box:nth-child(even) { opacity: 1 !important; transform: none !important; }
+      .scroll-reveal-box { opacity: 1 !important; transform: none !important; }
     }
   </style>
 </head>
@@ -501,7 +651,7 @@
   </header>
 
   <main>
-    <!-- 1. Front Hero Slideshow (Full Screen) -->
+    <!-- 1. Front Hero Slideshow -->
     <section class="home-hero home-only" aria-label="Hero invitation slideshow">
       <div class="home-hero-inner">
         <div class="hero-slideshow" id="hero-slideshow">
@@ -524,7 +674,7 @@
       </div>
     </section>
 
-    <!-- 2. How It Works Section -->
+    <!-- 2. How It Works Section (Scroll කරද්දී එකින් එක box animate වෙලා මතුවෙයි) -->
     <section class="home-overview home-only" id="how-it-works" aria-labelledby="overview-heading">
       <div class="home-overview-inner">
         <div class="overview-head">
@@ -716,7 +866,10 @@
               <span class="live-badge">● LIVE</span>
             </div>
             <div class="live-preview-intro">
-              <p>Details you type on the left update here in real time. Switch styles or check names, date, venue, schedule, and message before unlocking your final link.</p>
+              <p>
+                Details you type on the left update here in real time. Switch styles or check names,
+                date, venue, schedule, and message before unlocking your final link.
+              </p>
             </div>
             <iframe id="preview-frame" title="Live preview of your personalized invitation"></iframe>
           </section>
@@ -740,16 +893,20 @@
         snowContainer.append(snowflake);
       }
 
+      // Front Hero Slideshow Logic (auto + dots, arrows නැතුව)
       (function initHeroSlideshow() {
         const slides = Array.from(document.querySelectorAll("#hero-slideshow .hero-slide"));
         const dots = Array.from(document.querySelectorAll("#hero-slideshow .hero-slide-dot"));
         if (!slides.length) return;
+
         let currentSlide = 0;
         let autoTimer = null;
 
         function showSlide(idx) {
           currentSlide = (idx + slides.length) % slides.length;
-          slides.forEach(function (slide, i) { slide.classList.toggle("active", i === currentSlide); });
+          slides.forEach(function (slide, i) {
+            slide.classList.toggle("active", i === currentSlide);
+          });
           dots.forEach(function (dot, i) {
             const active = i === currentSlide;
             dot.classList.toggle("active", active);
@@ -759,12 +916,23 @@
 
         function startAuto() {
           stopAuto();
-          autoTimer = window.setInterval(function () { showSlide(currentSlide + 1); }, 4200);
+          autoTimer = window.setInterval(function () {
+            showSlide(currentSlide + 1);
+          }, 4200);
         }
-        function stopAuto() { if (autoTimer) { window.clearInterval(autoTimer); autoTimer = null; } }
+
+        function stopAuto() {
+          if (autoTimer) {
+            window.clearInterval(autoTimer);
+            autoTimer = null;
+          }
+        }
 
         dots.forEach(function (dot, i) {
-          dot.addEventListener("click", function () { showSlide(i); startAuto(); });
+          dot.addEventListener("click", function () {
+            showSlide(i);
+            startAuto();
+          });
         });
 
         const slideshowEl = document.getElementById("hero-slideshow");
@@ -772,22 +940,111 @@
           slideshowEl.addEventListener("mouseenter", stopAuto);
           slideshowEl.addEventListener("mouseleave", startAuto);
         }
+
         showSlide(0);
         startAuto();
       }());
 
       const EXTRA_TEMPLATES = [];
-      const designNames = { classic: "Classic Romance", kandyan: "Kandyan Blessings", watercolor: "Watercolor Film" };
-      const TEMPLATE_PATHS = { classic: "./wedding invitation 1/index.html", kandyan: "./wedding invitation 2/index.HTML", watercolor: "./wedding invitation 3/index4.html" };
-      const designDefaults = {
-        classic: { fields: { type: "Wedding Invitation", names: "Kasun & Nimali", date: "2026-12-20T09:30", venue: "Grand Ballroom, Colombo", map: "", theme: "gold", msg: "With joyful hearts, we invite you to celebrate this special day with us." }, dressColors: [], schedule: [{ title: "Start", time: "" }, { title: "Dance", time: "" }, { title: "Buffet", time: "" }] },
-        kandyan: { fields: { type: "Wedding Invitation", names: "Kasun & Dilini", date: "2027-02-14T08:30", venue: "The Grand Kandyan Hotel, Kandy, Sri Lanka", map: "", theme: "gold", msg: "Two hearts, one journey, and a lifetime of blessings." }, dressColors: [], schedule: [{ title: "Arrival of guests", time: "08:00" }, { title: "Arrival of the groom", time: "08:30" }, { title: "Poruwa ceremony", time: "09:05" }, { title: "Lighting of the oil lamp", time: "09:45" }, { title: "Lunch & reception", time: "12:30" }] },
-        watercolor: { fields: { type: "Wedding Invitation", names: "Arun & Sanduni", date: "2026-12-20T09:30", venue: "Grand Ballroom & Garden, Mount Lavinia, Sri Lanka", map: "", theme: "gold", msg: "Join us as we begin our forever together." }, dressColors: [{ name: "Navy", color: "#293b5a" }, { name: "Champagne", color: "#ead9b5" }, { name: "Emerald", color: "#15563c" }, { name: "Blush Pink", color: "#e6b9c4" }], schedule: [{ title: "Arrival of guests", time: "09:00" }, { title: "Wedding ceremony", time: "09:30" }, { title: "Reception & dinner", time: "12:30" }] }
+
+      const designNames = {
+        classic: "Classic Romance",
+        kandyan: "Kandyan Blessings",
+        watercolor: "Watercolor Film"
       };
+
+      const TEMPLATE_PATHS = {
+        classic: "./wedding invitation 1/index.html",
+        kandyan: "./wedding invitation 2/index.HTML",
+        watercolor: "./wedding invitation 3/index4.html"
+      };
+
+      const designDefaults = {
+        classic: {
+          fields: {
+            type: "Wedding Invitation",
+            names: "Kasun & Nimali",
+            date: "2026-12-20T09:30",
+            venue: "Grand Ballroom, Colombo",
+            map: "",
+            theme: "gold",
+            msg: "With joyful hearts, we invite you to celebrate this special day with us."
+          },
+          dressColors: [],
+          schedule: [
+            { title: "Start", time: "" },
+            { title: "Dance", time: "" },
+            { title: "Buffet", time: "" }
+          ]
+        },
+        kandyan: {
+          fields: {
+            type: "Wedding Invitation",
+            names: "Kasun & Dilini",
+            date: "2027-02-14T08:30",
+            venue: "The Grand Kandyan Hotel, Kandy, Sri Lanka",
+            map: "",
+            theme: "gold",
+            msg: "Two hearts, one journey, and a lifetime of blessings."
+          },
+          dressColors: [],
+          schedule: [
+            { title: "Arrival of guests", time: "08:00" },
+            { title: "Arrival of the groom", time: "08:30" },
+            { title: "Poruwa ceremony", time: "09:05" },
+            { title: "Lighting of the oil lamp", time: "09:45" },
+            { title: "Lunch & reception", time: "12:30" }
+          ]
+        },
+        watercolor: {
+          fields: {
+            type: "Wedding Invitation",
+            names: "Arun & Sanduni",
+            date: "2026-12-20T09:30",
+            venue: "Grand Ballroom & Garden, Mount Lavinia, Sri Lanka",
+            map: "",
+            theme: "gold",
+            msg: "Join us as we begin our forever together."
+          },
+          dressColors: [
+            { name: "Navy", color: "#293b5a" },
+            { name: "Champagne", color: "#ead9b5" },
+            { name: "Emerald", color: "#15563c" },
+            { name: "Blush Pink", color: "#e6b9c4" }
+          ],
+          schedule: [
+            { title: "Arrival of guests", time: "09:00" },
+            { title: "Wedding ceremony", time: "09:30" },
+            { title: "Reception & dinner", time: "12:30" }
+          ]
+        }
+      };
+
       const designFieldConfig = {
-        classic: { namesLabel: "Couple names", dateLabel: "Wedding date and time", venueLabel: "Hotel / Reception venue", scheduleLabel: "Reception program", messageLabel: "Invitation message", photoLabel: "Photos for Moments of Love" },
-        kandyan: { namesLabel: "Bride and groom names", dateLabel: "Wedding nekath date and time", venueLabel: "Hotel / Ceremonial venue", scheduleLabel: "Kandyan ceremony program", messageLabel: "Blessing message", photoLabel: "Wedding ceremony photos" },
-        watercolor: { namesLabel: "Couple names", dateLabel: "Wedding date and time", venueLabel: "Hotel / Film venue", scheduleLabel: "Film chapters", messageLabel: "Film invitation message", photoLabel: "Photos for the film" }
+        classic: {
+          namesLabel: "Couple names",
+          dateLabel: "Wedding date and time",
+          venueLabel: "Hotel / Reception venue",
+          scheduleLabel: "Reception program",
+          messageLabel: "Invitation message",
+          photoLabel: "Photos for Moments of Love"
+        },
+        kandyan: {
+          namesLabel: "Bride and groom names",
+          dateLabel: "Wedding nekath date and time",
+          venueLabel: "Hotel / Ceremonial venue",
+          scheduleLabel: "Kandyan ceremony program",
+          messageLabel: "Blessing message",
+          photoLabel: "Wedding ceremony photos"
+        },
+        watercolor: {
+          namesLabel: "Couple names",
+          dateLabel: "Wedding date and time",
+          venueLabel: "Hotel / Film venue",
+          scheduleLabel: "Film chapters",
+          messageLabel: "Film invitation message",
+          photoLabel: "Photos for the film"
+        }
       };
 
       const designGrid = document.getElementById("design-grid");
@@ -797,67 +1054,73 @@
         TEMPLATE_PATHS[tpl.id] = tpl.path;
         designDefaults[tpl.id] = tpl.defaults || designDefaults.classic;
         designFieldConfig[tpl.id] = tpl.fieldConfig || designFieldConfig.classic;
+
         const card = document.createElement("a");
         card.className = "design-card scroll-reveal-box";
         card.dataset.design = tpl.id;
         card.href = tpl.path;
-        card.innerHTML = '<div class="design-preview custom-tpl"><div class="preview-copy"><small>' + (tpl.previewEyebrow || "Together with our families") + '</small><strong>' + (tpl.previewNames || tpl.title) + '</strong><span>' + (tpl.previewDate || "Save the date") + '</span></div></div><div class="card-info"><div class="card-heading"><h2>' + (tpl.title || tpl.id) + '</h2><span class="select-mark" aria-hidden="true">→</span></div><p>' + (tpl.description || "Custom digital invitation template.") + '</p></div>';
+        card.innerHTML =
+          '<div class="design-preview custom-tpl">' +
+            '<div class="preview-copy">' +
+              '<small>' + (tpl.previewEyebrow || "Together with our families") + '</small>' +
+              '<strong>' + (tpl.previewNames || tpl.title) + '</strong>' +
+              '<span>' + (tpl.previewDate || "Save the date") + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card-info">' +
+            '<div class="card-heading"><h2>' + (tpl.title || tpl.id) + '</h2><span class="select-mark" aria-hidden="true">→</span></div>' +
+            '<p>' + (tpl.description || "Custom digital invitation template.") + '</p>' +
+          '</div>';
         designGrid.append(card);
       });
 
-      // Enter + Exit Scroll Reveal for Overview Cards & Staggered Reveal for Design Cards
+      // Scroll කරද්දී boxes එකින් එක stagger animation එක්ක මතුවීම
       let revealObserver = null;
 
       function setupStaggerScrollReveal() {
-        const overviewCards = Array.from(document.querySelectorAll(".overview-card.scroll-reveal-box"));
-        const designCardsList = Array.from(document.querySelectorAll(".design-card.scroll-reveal-box"));
-        const allBoxes = overviewCards.concat(designCardsList);
-        if (!allBoxes.length) return;
+        const boxes = Array.from(document.querySelectorAll(".scroll-reveal-box"));
+        if (!boxes.length) return;
 
         if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          allBoxes.forEach(function (box) { box.classList.add("is-revealed"); });
+          boxes.forEach(function (box) {
+            box.classList.add("is-revealed");
+          });
           return;
         }
 
-        designCardsList.forEach(function (card, idx) {
-          card.style.transitionDelay = (idx * 140) + "ms";
+        // Group boxes by parent container so each row/grid staggers 0, 1, 2...
+        const parentCounters = new Map();
+        boxes.forEach(function (box) {
+          const parent = box.parentElement;
+          const idx = parentCounters.get(parent) || 0;
+          parentCounters.set(parent, idx + 1);
+          box.dataset.staggerIndex = String(idx);
+          box.style.transitionDelay = (idx * 140) + "ms";
+          box.classList.remove("is-revealed");
         });
 
-        overviewCards.forEach(function (card) {
-          card.style.transitionDelay = "0ms";
-          card.classList.remove("is-revealed", "is-exited-up");
-        });
-
-        if (revealObserver) revealObserver.disconnect();
+        if (revealObserver) {
+          revealObserver.disconnect();
+        }
 
         revealObserver = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            const target = entry.target;
-            const isOverview = target.classList.contains("overview-card");
-
             if (entry.isIntersecting) {
-              target.classList.remove("is-exited-up");
+              const target = entry.target;
               window.requestAnimationFrame(function () {
                 target.classList.add("is-revealed");
               });
-              if (!isOverview) {
-                revealObserver.unobserve(target);
-              }
-            } else if (isOverview) {
-              target.classList.remove("is-revealed");
-              if (entry.boundingClientRect.top < 0) {
-                target.classList.add("is-exited-up");
-              } else {
-                target.classList.remove("is-exited-up");
-              }
+              revealObserver.unobserve(target);
             }
           });
         }, {
-          threshold: [0.15, 0.35],
-          rootMargin: "-6% 0px -8% 0px"
+          threshold: 0.14,
+          rootMargin: "0px 0px -40px 0px"
         });
 
-        allBoxes.forEach(function (box) { revealObserver.observe(box); });
+        boxes.forEach(function (box) {
+          revealObserver.observe(box);
+        });
       }
 
       const designCards = Array.from(document.querySelectorAll(".design-card"));
@@ -909,25 +1172,48 @@
       function syncHomeSectionsVisibility() {
         const isGuest = document.body.classList.contains("guest-view-mode");
         const isHome = !isGuest && designStep.classList.contains("active");
-        homeOnlySections.forEach(function (sec) { sec.style.display = isHome ? "" : "none"; });
-        if (isHome) setupStaggerScrollReveal();
+        homeOnlySections.forEach(function (sec) {
+          sec.style.display = isHome ? "" : "none";
+        });
+        if (isHome) {
+          setupStaggerScrollReveal();
+        }
       }
 
-      function generateUniqueCopyId() { return "inv-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7); }
+      function generateUniqueCopyId() {
+        return "inv-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+      }
+
       function createCopySnapshot() {
         const current = JSON.parse(JSON.stringify(buildInvitationData()));
         const { photos, ...shareableData } = current;
-        return { copyId: generateUniqueCopyId(), template: selectedDesign, createdAt: new Date().toISOString(), data: shareableData };
+        return {
+          copyId: generateUniqueCopyId(),
+          template: selectedDesign,
+          createdAt: new Date().toISOString(),
+          data: shareableData
+        };
       }
+
       function makeCopyLink(copyRecord) {
-        const encoded = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(copyRecord)))));
-        return window.location.origin + window.location.pathname + "#invite=" + encoded;
+        const encoded = encodeURIComponent(
+          btoa(unescape(encodeURIComponent(JSON.stringify(copyRecord))))
+        );
+        const baseCleanUrl = window.location.origin + window.location.pathname;
+        return baseCleanUrl + "#invite=" + encoded;
       }
+
       function readCopyFromUrlHash() {
-        const match = (window.location.hash || "").match(/#invite=([^&]+)/);
+        const hash = window.location.hash || "";
+        const match = hash.match(/#invite=([^&]+)/);
         if (!match) return null;
-        try { return JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(match[1]))))); }
-        catch (err) { console.warn("Failed to parse invite link:", err); return null; }
+        try {
+          const jsonStr = decodeURIComponent(escape(atob(decodeURIComponent(match[1]))));
+          return JSON.parse(jsonStr);
+        } catch (err) {
+          console.warn("Failed to parse invite link:", err);
+          return null;
+        }
       }
 
       function applyPageTheme(theme, savePreference) {
@@ -939,14 +1225,18 @@
         themeToggle.title = label;
         themeColorMeta.content = isDark ? "#171512" : "#f8f5f0";
         if (savePreference) {
-          try { localStorage.setItem("everafter-theme", isDark ? "dark" : "light"); }
-          catch (error) { console.warn("Appearance preference could not be saved:", error); }
+          try {
+            localStorage.setItem("everafter-theme", isDark ? "dark" : "light");
+          } catch (error) {
+            console.warn("Appearance preference could not be saved:", error);
+          }
         }
       }
 
       applyPageTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light", false);
       themeToggle.addEventListener("click", function () {
-        applyPageTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark", true);
+        const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        applyPageTheme(nextTheme, true);
       });
 
       function applyDesignFieldLabels() {
@@ -958,7 +1248,8 @@
         document.querySelector('label[for="photos"]').closest(".field").hidden = selectedDesign === "watercolor";
         document.querySelector('.schedule-builder > label').textContent = config.scheduleLabel;
         document.querySelector('label[for="msg"]').textContent = config.messageLabel;
-        document.querySelector('label[for="photos"]').firstChild.textContent = config.photoLabel + " ";
+        document.querySelector('label[for="photos"]').firstChild.textContent =
+          config.photoLabel + " ";
         document.querySelector('label[for="theme"]').parentElement.hidden = selectedDesign === "watercolor";
       }
 
@@ -966,15 +1257,24 @@
         const key = String((data && data.design) || selectedDesign || "classic");
         return TEMPLATE_PATHS[key] || TEMPLATE_PATHS.classic;
       }
-      function templateUrl() { return new URL(getSelectedTemplatePath(), window.location.href); }
+
+      function templateUrl() {
+        return new URL(getSelectedTemplatePath(), window.location.href);
+      }
 
       function applyDesignDefaults(design) {
         const defaults = designDefaults[design] || designDefaults.classic;
-        fields.forEach(function (id) { document.getElementById(id).value = defaults.fields[id]; });
+        fields.forEach(function (id) {
+          document.getElementById(id).value = defaults.fields[id];
+        });
         scheduleRows.replaceChildren();
-        defaults.schedule.forEach(function (event) { scheduleRows.append(createScheduleRow({ title: event.title, time: event.time })); });
+        defaults.schedule.forEach(function (event) {
+          scheduleRows.append(createScheduleRow({ title: event.title, time: event.time }));
+        });
         dressColorRows.replaceChildren();
-        (defaults.dressColors || []).forEach(function (color) { dressColorRows.append(createDressColorRow({ name: color.name, color: color.color })); });
+        (defaults.dressColors || []).forEach(function (color) {
+          dressColorRows.append(createDressColorRow({ name: color.name, color: color.color }));
+        });
         photoInput.value = "";
         invitationPhotos = [];
         photoStatus.textContent = "Choose photos from your device. They’ll be embedded in the downloadable HTML invitation.";
@@ -986,18 +1286,24 @@
       function buildInvitationUrl() {
         const url = templateUrl();
         const values = {};
-        fields.forEach(function (id) { values[id] = document.getElementById(id).value.trim(); });
+        fields.forEach(function (id) {
+          values[id] = document.getElementById(id).value.trim();
+        });
         values.design = selectedDesign;
         values.schedule = JSON.stringify(readSchedule());
         values.dressColors = JSON.stringify(readDressColors());
-        Object.keys(values).forEach(function (key) { url.searchParams.set(key, values[key]); });
+        Object.keys(values).forEach(function (key) {
+          url.searchParams.set(key, values[key]);
+        });
         return url;
       }
 
       function buildInvitationData(overrideData) {
         if (overrideData) return overrideData;
         const values = {};
-        fields.forEach(function (id) { values[id] = document.getElementById(id).value.trim(); });
+        fields.forEach(function (id) {
+          values[id] = document.getElementById(id).value.trim();
+        });
         values.design = selectedDesign;
         values.schedule = readSchedule();
         values.dressColors = readDressColors();
@@ -1008,6 +1314,7 @@
       function createDressColorRow(color) {
         const row = document.createElement("div");
         row.className = "dress-color-row";
+
         const nameLabel = document.createElement("label");
         nameLabel.textContent = "Colour name";
         const nameInput = document.createElement("input");
@@ -1042,16 +1349,27 @@
       }
 
       function readDressColors() {
-        return Array.from(dressColorRows.querySelectorAll(".dress-color-row")).map(function (row) {
-          const colorInput = row.querySelector(".dress-color-input");
-          return { name: row.querySelector(".dress-color-name").value.trim() || colorInput.value.toUpperCase(), color: colorInput.value };
-        });
+        return Array.from(dressColorRows.querySelectorAll(".dress-color-row"))
+          .map(function (row) {
+            const colorInput = row.querySelector(".dress-color-input");
+            return {
+              name: row.querySelector(".dress-color-name").value.trim() || colorInput.value.toUpperCase(),
+              color: colorInput.value
+            };
+          });
       }
 
       function readSchedule() {
-        return Array.from(scheduleRows.querySelectorAll(".schedule-row")).map(function (row) {
-          return { title: row.querySelector(".event-category").value.trim(), time: row.querySelector(".event-time").value };
-        }).filter(function (event) { return event.title; });
+        return Array.from(scheduleRows.querySelectorAll(".schedule-row"))
+          .map(function (row) {
+            return {
+              title: row.querySelector(".event-category").value.trim(),
+              time: row.querySelector(".event-time").value
+            };
+          })
+          .filter(function (event) {
+            return event.title;
+          });
       }
 
       function renumberScheduleRows() {
@@ -1063,11 +1381,14 @@
         });
       }
 
-      function updateScheduleControls() { addScheduleButton.disabled = scheduleRows.querySelectorAll(".schedule-row").length >= maxScheduleEvents; }
+      function updateScheduleControls() {
+        addScheduleButton.disabled = scheduleRows.querySelectorAll(".schedule-row").length >= maxScheduleEvents;
+      }
 
       function createScheduleRow(event) {
         const row = document.createElement("div");
         row.className = "schedule-row";
+
         const categoryLabel = document.createElement("label");
         categoryLabel.append(document.createTextNode("Category"));
         const categoryInput = document.createElement("input");
@@ -1099,12 +1420,15 @@
 
       function postCurrentInvitationToFrame(frame, data, copyLabel) {
         if (!frame || !frame.contentWindow) return;
-        frame.contentWindow.postMessage({
-          type: "invitation-update",
-          data: data,
-          photos: Array.isArray(invitationPhotos) ? invitationPhotos : [],
-          copyLabel: copyLabel || (latestCopyRecord ? "Copy ID: " + latestCopyRecord.copyId : "Live Preview")
-        }, "*");
+        frame.contentWindow.postMessage(
+          {
+            type: "invitation-update",
+            data: data,
+            photos: Array.isArray(invitationPhotos) ? invitationPhotos : [],
+            copyLabel: copyLabel || (latestCopyRecord ? "Copy ID: " + latestCopyRecord.copyId : "Live Preview")
+          },
+          "*"
+        );
       }
 
       function updatePreview(overrideData, copyLabel) {
@@ -1113,10 +1437,14 @@
         previewTimer = window.setTimeout(function () {
           const data = buildInvitationData(overrideData);
           const targetSrc = getSelectedTemplatePath(data);
+
           if (currentPreviewSrc !== targetSrc) {
             currentPreviewSrc = targetSrc;
             previewFrame.removeAttribute("srcdoc");
-            previewFrame.onload = function () { postCurrentInvitationToFrame(previewFrame, data, copyLabel); sendPhotosToPreview(); };
+            previewFrame.onload = function () {
+              postCurrentInvitationToFrame(previewFrame, data, copyLabel);
+              sendPhotosToPreview();
+            };
             previewFrame.src = targetSrc;
           } else {
             postCurrentInvitationToFrame(previewFrame, data, copyLabel);
@@ -1127,14 +1455,25 @@
       function sendPhotosToPreview() {
         if (!previewFrame.contentWindow) return;
         const previewOrigin = new URL(previewFrame.src || templateUrl().href).origin;
-        previewFrame.contentWindow.postMessage({ type: "invitation-photos", photos: invitationPhotos }, previewOrigin === "null" ? "*" : previewOrigin);
+        previewFrame.contentWindow.postMessage({
+          type: "invitation-photos",
+          photos: invitationPhotos
+        }, previewOrigin === "null" ? "*" : previewOrigin);
       }
 
       function readPhoto(file) {
         return new Promise(function (resolve, reject) {
           const reader = new FileReader();
-          reader.onload = function () { typeof reader.result === "string" ? resolve({ name: file.name, dataUrl: reader.result }) : reject(new Error("The selected photo could not be read.")); };
-          reader.onerror = function () { reject(reader.error || new Error("The selected photo could not be read.")); };
+          reader.onload = function () {
+            if (typeof reader.result !== "string") {
+              reject(new Error("The selected photo could not be read."));
+              return;
+            }
+            resolve({ name: file.name, dataUrl: reader.result });
+          };
+          reader.onerror = function () {
+            reject(reader.error || new Error("The selected photo could not be read."));
+          };
           reader.readAsDataURL(file);
         });
       }
@@ -1147,62 +1486,101 @@
         hasCustomized = true;
 
         if (files.length > maxPhotos) {
-          createInvitationButton.disabled = false; photoInput.value = ""; invitationPhotos = [];
-          photoStatus.setAttribute("role", "alert"); photoStatus.textContent = "Choose no more than " + maxPhotos + " photos.";
-          updatePreview(); return;
+          createInvitationButton.disabled = false;
+          photoInput.value = "";
+          invitationPhotos = [];
+          photoStatus.setAttribute("role", "alert");
+          photoStatus.textContent = "Choose no more than " + maxPhotos + " photos.";
+          updatePreview();
+          return;
         }
-        const invalidFile = files.find(function (file) { return !["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type) || file.size > maxPhotoBytes; });
+
+        const invalidFile = files.find(function (file) {
+          return !["image/jpeg", "image/png", "image/webp", "image/gif"].includes(file.type) ||
+            file.size > maxPhotoBytes;
+        });
         if (invalidFile) {
-          createInvitationButton.disabled = false; photoInput.value = ""; invitationPhotos = [];
-          photoStatus.setAttribute("role", "alert"); photoStatus.textContent = "Use JPG, PNG, WebP, or GIF images no larger than 2 MB each.";
-          updatePreview(); return;
+          createInvitationButton.disabled = false;
+          photoInput.value = "";
+          invitationPhotos = [];
+          photoStatus.setAttribute("role", "alert");
+          photoStatus.textContent = "Use JPG, PNG, WebP, or GIF images no larger than 2 MB each.";
+          updatePreview();
+          return;
         }
+
         if (files.length === 0) {
-          createInvitationButton.disabled = false; invitationPhotos = [];
+          createInvitationButton.disabled = false;
+          invitationPhotos = [];
           photoStatus.textContent = "No photos selected. The template photos will be used.";
-          updatePreview(); return;
+          updatePreview();
+          return;
         }
+
         photoStatus.textContent = "Loading selected photos…";
         createInvitationButton.disabled = true;
         Promise.all(files.map(readPhoto)).then(function (photos) {
           if (version !== photoReadVersion) return;
-          createInvitationButton.disabled = false; invitationPhotos = photos;
-          photoStatus.textContent = photos.length + " photo" + (photos.length === 1 ? "" : "s") + " ready. They’ll be embedded in the downloadable HTML invitation.";
+          createInvitationButton.disabled = false;
+          invitationPhotos = photos;
+          photoStatus.textContent = photos.length + " photo" + (photos.length === 1 ? "" : "s") +
+            " ready. They’ll be embedded in the downloadable HTML invitation.";
           updatePreview();
         }).catch(function (error) {
           if (version !== photoReadVersion) return;
-          createInvitationButton.disabled = false; console.error("Selected photos could not be loaded:", error);
-          photoInput.value = ""; invitationPhotos = [];
-          photoStatus.setAttribute("role", "alert"); photoStatus.textContent = "A photo could not be read. Please choose the image files again.";
+          createInvitationButton.disabled = false;
+          console.error("Selected photos could not be loaded:", error);
+          photoInput.value = "";
+          invitationPhotos = [];
+          photoStatus.setAttribute("role", "alert");
+          photoStatus.textContent = "A photo could not be read. Please choose the image files again.";
           updatePreview();
         });
       }
 
       function downloadInvitationCopy() {
         const previewDocument = previewFrame.contentDocument;
-        if (!previewDocument || !previewDocument.documentElement) { window.alert("The invitation preview is not ready yet. Please try again in a moment."); return; }
+        if (!previewDocument || !previewDocument.documentElement) {
+          console.error("The invitation preview is not available for download.");
+          window.alert("The invitation preview is not ready yet. Please try again in a moment.");
+          return;
+        }
+
         const documentCopy = previewDocument.documentElement.cloneNode(true);
-        const dataElement = documentCopy.querySelector("#invitation-data") || documentCopy.querySelector("#invitation-generated-data");
-        if (!dataElement) { window.alert("The invitation file could not be prepared. Please contact the site owner."); return; }
-        dataElement.textContent = JSON.stringify(buildInvitationData()).replace(/</g, "\\u003c");
+        const dataElement = documentCopy.querySelector("#invitation-data") ||
+          documentCopy.querySelector("#invitation-generated-data");
+        if (!dataElement) {
+          console.error("The invitation data element is missing from the template.");
+          window.alert("The invitation file could not be prepared. Please contact the site owner.");
+          return;
+        }
+
+        const embeddedData = JSON.stringify(buildInvitationData()).replace(/</g, "\\u003c");
+        dataElement.textContent = embeddedData;
         const html = "<!DOCTYPE html>\n" + documentCopy.outerHTML;
         const file = new Blob([html], { type: "text/html;charset=utf-8" });
         const downloadUrl = URL.createObjectURL(file);
         const downloadLink = document.createElement("a");
-        const safeName = document.getElementById("names").value.trim().replace(/[\\/:*?"<>|]+/g, "-").replace(/\s+/g, "-").slice(0, 60) || "personalized";
+        const safeName = document.getElementById("names").value.trim()
+          .replace(/[\\/:*?"<>|]+/g, "-")
+          .replace(/\s+/g, "-")
+          .slice(0, 60) || "personalized";
         downloadLink.href = downloadUrl;
         downloadLink.download = safeName + "-invitation.html";
         document.body.append(downloadLink);
         downloadLink.click();
         downloadLink.remove();
-        window.setTimeout(function () { URL.revokeObjectURL(downloadUrl); }, 1000);
+        window.setTimeout(function () {
+          URL.revokeObjectURL(downloadUrl);
+        }, 1000);
         linkCopyStatus.textContent = "Invitation HTML downloaded with your selected photos.";
       }
 
       designCards.forEach(function (card) {
         card.addEventListener("click", function (event) {
           event.preventDefault();
-          selectedDesign = card.dataset.design;
+          const design = card.dataset.design;
+          selectedDesign = design;
           latestCopyRecord = null;
           applyDesignDefaults(design);
           continueButton.disabled = false;
@@ -1216,6 +1594,7 @@
         });
       });
       continueButton.disabled = false;
+
       continueButton.addEventListener("click", function () {
         if (!selectedDesign) return;
         document.getElementById("chosen-design").textContent = "Selected design: " + (designNames[selectedDesign] || selectedDesign);
@@ -1232,29 +1611,63 @@
         designStep.classList.add("active");
         result.hidden = true;
         syncHomeSectionsVisibility();
-        if (scrollToGrid) designStep.scrollIntoView({ behavior: "smooth", block: "start" });
-        else window.scrollTo(0, 0);
+        if (scrollToGrid) {
+          designStep.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          window.scrollTo(0, 0);
+        }
       }
 
-      homeLink.addEventListener("click", function (e) { e.preventDefault(); showDesignStep(false); });
-      if (templatesNavLink) templatesNavLink.addEventListener("click", function (e) { e.preventDefault(); showDesignStep(true); });
-      document.getElementById("back-button").addEventListener("click", function () { showDesignStep(false); });
+      homeLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        showDesignStep(false);
+      });
+
+      if (templatesNavLink) {
+        templatesNavLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          showDesignStep(true);
+        });
+      }
+
+      document.getElementById("back-button").addEventListener("click", function () {
+        showDesignStep(false);
+      });
       previewFrame.addEventListener("load", sendPhotosToPreview);
 
       fields.forEach(function (id) {
         const field = document.getElementById(id);
-        ["input", "change"].forEach(function (evt) {
-          field.addEventListener(evt, function () { hasCustomized = true; invalidateInvitation(); updatePreview(); });
+        field.addEventListener("input", function () {
+          hasCustomized = true;
+          invalidateInvitation();
+          updatePreview();
+        });
+        field.addEventListener("change", function () {
+          hasCustomized = true;
+          invalidateInvitation();
+          updatePreview();
         });
       });
       photoInput.addEventListener("change", handlePhotoSelection);
 
       function invalidateInvitation() {
-        result.hidden = true; unlockedLink.hidden = true; pinForm.reset(); pinError.hidden = true;
-        linkCopyStatus.textContent = ""; copyInvitationLink.textContent = "Copy link"; invitationUrl = "";
+        result.hidden = true;
+        unlockedLink.hidden = true;
+        pinForm.reset();
+        pinError.hidden = true;
+        linkCopyStatus.textContent = "";
+        copyInvitationLink.textContent = "Copy link";
+        invitationUrl = "";
       }
 
-      function handleScheduleChange() { hasCustomized = true; renumberScheduleRows(); updateScheduleControls(); invalidateInvitation(); updatePreview(); }
+      function handleScheduleChange() {
+        hasCustomized = true;
+        renumberScheduleRows();
+        updateScheduleControls();
+        invalidateInvitation();
+        updatePreview();
+      }
+
       scheduleRows.addEventListener("input", handleScheduleChange);
       scheduleRows.addEventListener("change", handleScheduleChange);
       scheduleRows.addEventListener("click", function (event) {
@@ -1278,19 +1691,26 @@
         handleDressColorChange();
         row.querySelector(".dress-color-name").focus();
       });
+
       addScheduleButton.addEventListener("click", function () {
         if (scheduleRows.querySelectorAll(".schedule-row").length >= maxScheduleEvents) return;
         scheduleRows.append(createScheduleRow());
         handleScheduleChange();
         scheduleRows.lastElementChild.querySelector(".event-category").focus();
       });
-      function handleDressColorChange() { hasCustomized = true; invalidateInvitation(); updatePreview(); }
+
+      function handleDressColorChange() {
+        hasCustomized = true;
+        invalidateInvitation();
+        updatePreview();
+      }
       updateScheduleControls();
 
       form.addEventListener("submit", async function (event) {
         event.preventDefault();
         if (!form.reportValidity()) return;
-        hasCustomized = true; createInvitationButton.disabled = true;
+        hasCustomized = true;
+        createInvitationButton.disabled = true;
         const originalButtonText = createInvitationButton.textContent;
         createInvitationButton.textContent = "Creating invitation copy…";
         try {
@@ -1304,12 +1724,22 @@
           createInvitationButton.disabled = false;
           createInvitationButton.textContent = originalButtonText;
         }
-        pinForm.reset(); pinError.hidden = true; unlockedLink.hidden = true;
+        pinForm.reset();
+        pinError.hidden = true;
+        unlockedLink.hidden = true;
         const values = {};
-        ["type", "names", "date", "venue"].forEach(function (id) { values[id] = document.getElementById(id).value.trim(); });
+        ["type", "names", "date", "venue"].forEach(function (id) {
+          values[id] = document.getElementById(id).value.trim();
+        });
         const eventName = values.type.replace(/\s+Invitation$/i, "").toLowerCase();
-        const paymentMessage = "Hi! I’ve created my " + eventName + " invitation using the " + (designNames[selectedDesign] || selectedDesign) + " design. Name/title: " + values.names + ". Event date: " + values.date + ". Venue: " + values.venue + ". Please confirm my LKR 750 payment receipt and send me the PIN to unlock my personalized link and downloadable copy.";
-        paymentWhatsapp.href = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(paymentMessage);
+        const paymentMessage = "Hi! I’ve created my " + eventName + " invitation using the " +
+          (designNames[selectedDesign] || selectedDesign) + " design. " +
+          "Name/title: " + values.names +
+          ". Event date: " + values.date +
+          ". Venue: " + values.venue +
+          ". Please confirm my LKR 750 payment receipt and send me the PIN to unlock my personalized link and downloadable copy.";
+        paymentWhatsapp.href = "https://wa.me/" + whatsappNumber +
+          "?text=" + encodeURIComponent(paymentMessage);
         downloadNote.textContent = selectedDesign === "kandyan"
           ? "Uploaded photos are embedded in the download. Keep it with the wedding invitation 2 images and private-blessings.html; host the whole folder to share it online."
           : selectedDesign === "watercolor"
@@ -1321,14 +1751,23 @@
 
       pinForm.addEventListener("submit", async function (event) {
         event.preventDefault();
-        if (!invitationUrl || pinInput.value.trim().toLowerCase() !== validPin) { pinError.hidden = false; pinInput.focus(); return; }
-        pinError.hidden = true; invitationLink.value = invitationUrl; openInvitation.href = invitationUrl; unlockedLink.hidden = false;
+        if (!invitationUrl || pinInput.value.trim().toLowerCase() !== validPin) {
+          pinError.hidden = false;
+          pinInput.focus();
+          return;
+        }
+        pinError.hidden = true;
+        invitationLink.value = invitationUrl;
+        openInvitation.href = invitationUrl;
+        unlockedLink.hidden = false;
         try {
           await navigator.clipboard.writeText(invitationUrl);
           copyInvitationLink.textContent = "Copied!";
           linkCopyStatus.textContent = "New copy link unlocked & copied. Original template remains untouched.";
         } catch (error) {
-          invitationLink.focus(); invitationLink.select();
+          console.warn("Invitation link could not be copied automatically:", error);
+          invitationLink.focus();
+          invitationLink.select();
           linkCopyStatus.textContent = "Your new copy link is ready. Use the Copy link button if it was not copied.";
         }
       });
@@ -1336,8 +1775,11 @@
       openInvitation.addEventListener("click", function (event) {
         if (!invitationUrl) return;
         event.preventDefault();
-        const newWin = window.open(invitationUrl, "_blank", "popup=yes,noopener,noreferrer,width=1024,height=820,left=120,top=60,resizable=yes,scrollbars=yes");
-        if (newWin) newWin.focus();
+        const popupFeatures = "popup=yes,noopener,noreferrer,width=1024,height=820,left=120,top=60,resizable=yes,scrollbars=yes";
+        const newWin = window.open(invitationUrl, "_blank", popupFeatures);
+        if (newWin) {
+          newWin.focus();
+        }
       });
 
       copyInvitationLink.addEventListener("click", async function () {
@@ -1345,10 +1787,14 @@
           await navigator.clipboard.writeText(invitationUrl);
           copyInvitationLink.textContent = "Copied!";
           linkCopyStatus.textContent = "New copy link copied.";
-          window.setTimeout(function () { copyInvitationLink.textContent = "Copy link"; }, 1800);
+          window.setTimeout(function () {
+            copyInvitationLink.textContent = "Copy link";
+          }, 1800);
         } catch (error) {
-          invitationLink.focus(); invitationLink.select();
+          invitationLink.focus();
+          invitationLink.select();
           linkCopyStatus.textContent = "Select the highlighted link and copy it.";
+          window.alert("Your browser could not copy the link automatically. Select and copy the link shown above.");
         }
       });
 
@@ -1358,9 +1804,15 @@
         const sharedCopy = readCopyFromUrlHash();
         if (sharedCopy && sharedCopy.data) {
           document.body.classList.add("guest-view-mode");
-          selectedDesign = (sharedCopy.template && TEMPLATE_PATHS[sharedCopy.template]) ? sharedCopy.template : ((sharedCopy.data.design && TEMPLATE_PATHS[sharedCopy.data.design]) ? sharedCopy.data.design : selectedDesign);
-          latestCopyRecord = sharedCopy; hasCustomized = true;
-          designStep.classList.remove("active"); customizeStep.classList.add("active");
+          if (sharedCopy.template && TEMPLATE_PATHS[sharedCopy.template]) {
+            selectedDesign = sharedCopy.template;
+          } else if (sharedCopy.data.design && TEMPLATE_PATHS[sharedCopy.data.design]) {
+            selectedDesign = sharedCopy.data.design;
+          }
+          latestCopyRecord = sharedCopy;
+          hasCustomized = true;
+          designStep.classList.remove("active");
+          customizeStep.classList.add("active");
           syncHomeSectionsVisibility();
           updatePreview(sharedCopy.data, "Copy ID: " + (sharedCopy.copyId || "shared"));
         } else {

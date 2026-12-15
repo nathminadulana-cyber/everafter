@@ -1,27 +1,157 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f5f0">
+  <meta name="theme-color" content="#141210">
   <title>Everafter — Create your invitation</title>
   <script>
     (function () {
       try {
         var savedTheme = localStorage.getItem("everafter-theme");
-        if (savedTheme === "light" || savedTheme === "dark") {
-          document.documentElement.dataset.theme = savedTheme;
-        }
+        var themeToApply = (savedTheme === "light" || savedTheme === "dark") ? savedTheme : "dark";
+        document.documentElement.dataset.theme = themeToApply;
       } catch (error) {
+        document.documentElement.dataset.theme = "dark";
         console.warn("Saved appearance preference could not be loaded:", error);
       }
     }());
   </script>
   <style>
+    /*
+     * From Uiverse.io by Pradeepsaranbishnoi - https://uiverse.io/Pradeepsaranbishnoi/fast-cobra-20
+     * MIT License, Copyright (c) Pradeepsaranbishnoi (Pradeep Saran)
+     */
+    .ea-cobra-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--loader-bg, rgba(20, 18, 16, 0.96));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease, background-color 0.25s ease;
+    }
+
+    .ea-cobra-overlay.is-active {
+      transition: none;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: all;
+    }
+
+    .ea-cobra-loader {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      perspective: 200px;
+    }
+
+    .ea-cobra-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 120px;
+      height: 120px;
+      margin-top: -60px;
+      margin-left: -60px;
+      border-radius: 100px;
+      border: 40px outset #1e3f57;
+      transform-origin: 50% 50%;
+      transform: rotateX(24deg) rotateY(20deg) rotateZ(0deg) translateZ(-25px);
+      background-color: transparent;
+      animation: eaCobraDot1 1000ms cubic-bezier(.49, .06, .43, .85) infinite;
+    }
+
+    .ea-cobra-dot:nth-child(2) {
+      width: 140px;
+      height: 140px;
+      margin-top: -70px;
+      margin-left: -70px;
+      border-width: 30px;
+      border-color: #447891;
+      animation-name: eaCobraDot2;
+      animation-delay: 75ms;
+      box-shadow: inset 0 0 15px 0 rgba(0, 0, 0, 0.1);
+      transform: rotateX(24deg) rotateY(20deg) rotateZ(0deg) translateZ(-25px);
+    }
+
+    .ea-cobra-dot:nth-child(3) {
+      width: 160px;
+      height: 160px;
+      margin-top: -80px;
+      margin-left: -80px;
+      border-width: 20px;
+      border-color: #6bb2cd;
+      animation-name: eaCobraDot3;
+      animation-delay: 150ms;
+      box-shadow: inset 0 0 15px 0 rgba(0, 0, 0, 0.1);
+      transform: rotateX(24deg) rotateY(20deg) rotateZ(0deg) translateZ(-25px);
+    }
+
+    @keyframes eaCobraDot1 {
+      0% {
+        border-color: #1e3f57;
+        transform: rotateX(24deg) rotateY(20deg) rotateZ(0deg) translateZ(-25px);
+      }
+      50% {
+        border-color: #1e574f;
+        transform: rotateX(20deg) rotateY(20deg) rotateZ(50deg) translateZ(0px);
+      }
+      100% {
+        border-color: #1e3f57;
+        transform: rotateX(24deg) rotateY(20deg) rotateZ(0deg) translateZ(-25px);
+      }
+    }
+
+    @keyframes eaCobraDot2 {
+      0% {
+        border-color: #447891;
+        box-shadow: inset 0 0 15px 0 rgba(255, 255, 255, 0.2);
+        transform: rotateX(24deg) rotateY(20deg) rotateZ(0deg) translateZ(-25px);
+      }
+      50% {
+        border-color: #449180;
+        box-shadow: inset 0 0 15px 0 rgba(0, 0, 0, 0.8);
+        transform: rotateX(20deg) rotateY(20deg) rotateZ(50deg) translateZ(0px);
+      }
+      100% {
+        border-color: #447891;
+        box-shadow: inset 0 0 15px 0 rgba(255, 255, 255, 0.2);
+        transform: rotateX(24deg) rotateY(20deg) rotateZ(0deg) translateZ(-25px);
+      }
+    }
+
+    @keyframes eaCobraDot3 {
+      0% {
+        border-color: #6bb2cd;
+        box-shadow: inset 0 0 15px 0 rgba(0, 0, 0, 0.1);
+        transform: rotateX(24deg) rotateY(20deg) rotateZ(0deg) translateZ(-25px);
+      }
+      50% {
+        border-color: #6bcdb2;
+        box-shadow: inset 0 0 15px 0 rgba(0, 0, 0, 0.8);
+        transform: rotateX(20deg) rotateY(20deg) rotateZ(50deg) translateZ(0px);
+      }
+      100% {
+        border-color: #6bb2cd;
+        box-shadow: inset 0 0 15px 0 rgba(0, 0, 0, 0.1);
+        transform: rotateX(24deg) rotateY(20deg) rotateZ(0deg) translateZ(-25px);
+      }
+    }
+
     /* Home Hero Slideshow Section (Full-width scale, උඩ ටිකේම, arrows නැතුව) */
     .home-hero {
       padding: 0;
       border-bottom: 1px solid var(--line);
+      overflow: hidden;
     }
 
     .home-hero-inner {
@@ -34,13 +164,13 @@
       position: relative;
       width: 100%;
       height: min(74vh, 660px);
-      min-height: 320px;
+      min-height: 260px;
       border-radius: 0;
       overflow: hidden;
       border: 0;
       background: var(--surface);
       box-shadow: none;
-      transform: scale(1.06);
+      transform: scale(1.04);
       transform-origin: center center;
     }
 
@@ -79,7 +209,7 @@
       gap: 8px;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(23, 21, 18, 0.45);
+      background: rgba(23, 21, 18, 0.5);
     }
 
     .hero-slide-dot {
@@ -101,6 +231,7 @@
     .home-overview {
       padding: 64px 20px;
       border-bottom: 1px solid var(--line);
+      overflow-x: clip;
     }
 
     .home-overview-inner {
@@ -112,6 +243,19 @@
       text-align: center;
       max-width: 580px;
       margin: 0 auto 36px;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--gold);
+      margin-bottom: 12px;
     }
 
     .overview-head h2 {
@@ -148,7 +292,7 @@
     }
 
     .ea-vb-parent {
-      width: 290px;
+      width: min(290px, 100%);
       height: 300px;
       perspective: 1000px;
       position: relative;
@@ -165,6 +309,11 @@
         rgba(34, 5, 71, 0.2) 0px 25px 25px -5px;
       position: relative;
       z-index: 1;
+      overflow: hidden;
+    }
+
+    :root[data-theme="light"] .ea-vb-card {
+      background: linear-gradient(135deg, #8b263e 0%, #33489e 100%);
     }
 
     .ea-vb-glass {
@@ -175,56 +324,53 @@
       border-top-right-radius: 100%;
       background: linear-gradient(
         0deg,
-        rgba(255, 255, 255, 0.349) 0%,
-        rgba(255, 255, 255, 0.815) 100%
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0.72) 100%
       );
       -webkit-backdrop-filter: blur(5px);
       backdrop-filter: blur(5px);
       transform: translate3d(0px, 0px, 25px);
-      border-left: 1px solid white;
-      border-bottom: 1px solid white;
+      border-left: 1px solid rgba(255, 255, 255, 0.75);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.75);
       transition: all 0.5s ease-in-out;
     }
 
     .ea-vb-content {
-      padding: 100px 60px 0px 30px;
+      padding: 92px 28px 18px 24px;
       transform: translate3d(0, 0, 26px);
       position: relative;
       z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     .ea-vb-content .ea-vb-title {
       display: block;
       color: #fff;
       font-weight: 900;
-      font-size: 20px;
+      font-size: 19px;
+      line-height: 1.25;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     }
 
     .ea-vb-content .ea-vb-text {
       display: block;
-      color: rgba(255, 255, 255, 0.8);
-      font-size: 15px;
-      margin-top: 20px;
+      color: #fff;
+      font-size: 13.5px;
+      line-height: 1.45;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.25);
     }
 
     .ea-vb-bottom {
-      padding: 10px 12px;
-      transform-style: preserve-3d;
-      position: absolute;
-      bottom: 20px;
-      left: 20px;
-      right: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      transform: translate3d(0, 0, 26px);
+      position: relative;
       z-index: 10;
+      padding: 0 24px 18px;
     }
 
     .ea-vb-social-buttons-container {
       display: flex;
-      gap: 10px;
-      transform-style: preserve-3d;
+      gap: 8px;
     }
 
     .ea-vb-social-buttons-container .ea-vb-social-button {
@@ -244,17 +390,9 @@
         background 0.2s ease-in-out;
     }
 
-    .ea-vb-social-buttons-container .ea-vb-social-button:first-child {
-      transition-delay: 0.05s;
-    }
-
-    .ea-vb-social-buttons-container .ea-vb-social-button:nth-child(2) {
-      transition-delay: 0.1s;
-    }
-
-    .ea-vb-social-buttons-container .ea-vb-social-button:nth-child(3) {
-      transition-delay: 0.15s;
-    }
+    .ea-vb-social-buttons-container .ea-vb-social-button:first-child { transition-delay: 0.05s; }
+    .ea-vb-social-buttons-container .ea-vb-social-button:nth-child(2) { transition-delay: 0.1s; }
+    .ea-vb-social-buttons-container .ea-vb-social-button:nth-child(3) { transition-delay: 0.15s; }
 
     .ea-vb-social-buttons-container .ea-vb-social-button .ea-vb-svg {
       width: 15px;
@@ -286,6 +424,7 @@
       top: 0;
       transform-style: preserve-3d;
       z-index: 5;
+      pointer-events: none;
     }
 
     .ea-vb-logo .ea-vb-circle {
@@ -302,39 +441,10 @@
       transition: all 0.5s ease-in-out;
     }
 
-    .ea-vb-logo .ea-vb-circle1 {
-      width: 170px;
-      transform: translate3d(0, 0, 20px);
-      top: 8px;
-      right: 8px;
-    }
-
-    .ea-vb-logo .ea-vb-circle2 {
-      width: 140px;
-      transform: translate3d(0, 0, 40px);
-      top: 10px;
-      right: 10px;
-      -webkit-backdrop-filter: blur(1px);
-      backdrop-filter: blur(1px);
-      transition-delay: 0.1s;
-    }
-
-    .ea-vb-logo .ea-vb-circle3 {
-      width: 110px;
-      transform: translate3d(0, 0, 60px);
-      top: 17px;
-      right: 17px;
-      transition-delay: 0.2s;
-    }
-
-    .ea-vb-logo .ea-vb-circle4 {
-      width: 80px;
-      transform: translate3d(0, 0, 80px);
-      top: 23px;
-      right: 23px;
-      transition-delay: 0.3s;
-    }
-
+    .ea-vb-logo .ea-vb-circle1 { width: 170px; transform: translate3d(0, 0, 20px); top: 8px; right: 8px; }
+    .ea-vb-logo .ea-vb-circle2 { width: 140px; transform: translate3d(0, 0, 40px); top: 10px; right: 10px; transition-delay: 0.1s; }
+    .ea-vb-logo .ea-vb-circle3 { width: 110px; transform: translate3d(0, 0, 60px); top: 17px; right: 17px; transition-delay: 0.2s; }
+    .ea-vb-logo .ea-vb-circle4 { width: 80px; transform: translate3d(0, 0, 80px); top: 23px; right: 23px; transition-delay: 0.3s; }
     .ea-vb-logo .ea-vb-circle5 {
       width: 50px;
       transform: translate3d(0, 0, 100px);
@@ -350,74 +460,84 @@
       fill: white;
     }
 
-    .ea-vb-parent:hover .ea-vb-card {
-      transform: rotate3d(1, 1, 0, 30deg);
-      box-shadow:
-        rgba(28, 5, 71, 0.3) 30px 50px 25px -40px,
-        rgba(28, 5, 71, 0.3) 0px 25px 30px 0px;
-    }
+    @media (hover: hover) {
+      .ea-vb-parent:hover .ea-vb-card {
+        transform: rotate3d(1, 1, 0, 22deg);
+        box-shadow:
+          rgba(28, 5, 71, 0.3) 30px 50px 25px -40px,
+          rgba(28, 5, 71, 0.3) 0px 25px 30px 0px;
+      }
 
-    .ea-vb-parent:hover .ea-vb-card .ea-vb-bottom .ea-vb-social-buttons-container .ea-vb-social-button {
-      transform: translate3d(0, 0, 50px);
-      box-shadow: rgba(34, 5, 71, 0.2) -5px 20px 10px 0px;
-    }
-
-    .ea-vb-parent:hover .ea-vb-card .ea-vb-logo .ea-vb-circle2 {
-      transform: translate3d(0, 0, 60px);
-      background: rgba(255, 255, 255, 0.3);
-    }
-
-    .ea-vb-parent:hover .ea-vb-card .ea-vb-logo .ea-vb-circle3 {
-      transform: translate3d(0, 0, 80px);
-      background: rgba(255, 255, 255, 0.4);
-    }
-
-    .ea-vb-parent:hover .ea-vb-card .ea-vb-logo .ea-vb-circle4 {
-      transform: translate3d(0, 0, 100px);
-      background: rgba(255, 255, 255, 0.5);
-    }
-
-    .ea-vb-parent:hover .ea-vb-card .ea-vb-logo .ea-vb-circle5 {
-      transform: translate3d(0, 0, 120px);
-      background: rgba(255, 255, 255, 0.6);
+      .ea-vb-parent:hover .ea-vb-card .ea-vb-logo .ea-vb-circle2 { transform: translate3d(0, 0, 60px); background: rgba(255, 255, 255, 0.3); }
+      .ea-vb-parent:hover .ea-vb-card .ea-vb-logo .ea-vb-circle3 { transform: translate3d(0, 0, 80px); background: rgba(255, 255, 255, 0.4); }
+      .ea-vb-parent:hover .ea-vb-card .ea-vb-logo .ea-vb-circle4 { transform: translate3d(0, 0, 100px); background: rgba(255, 255, 255, 0.5); }
+      .ea-vb-parent:hover .ea-vb-card .ea-vb-logo .ea-vb-circle5 { transform: translate3d(0, 0, 120px); background: rgba(255, 255, 255, 0.6); }
     }
 
     @media (max-width: 600px) {
+      .ea-step-row.is-left,
+      .ea-step-row.is-right {
+        justify-content: center;
+      }
       .ea-vb-parent {
-        width: 250px;
+        width: min(260px, calc(100vw - 36px));
         height: 280px;
       }
       .ea-vb-content {
-        padding: 80px 40px 0px 20px;
+        padding: 80px 22px 14px 20px;
       }
       .ea-vb-content .ea-vb-title {
         font-size: 18px;
       }
       .ea-vb-content .ea-vb-text {
         font-size: 13px;
-        margin-top: 15px;
+        margin-top: 6px;
       }
     }
 
-    /* Scroll Reveal States for Boxes (enter & exit on scroll) */
+    /* Vertical scroll කරද්දී Left / Right හරහා (alternating) scroll වෙන effect එක */
     .scroll-reveal-box {
       opacity: 0;
-      transform: translateY(34px) scale(0.97);
+      transform: translate3d(0, 28px, 0) scale(0.98);
       will-change: transform, opacity;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .ea-step-row.is-left .scroll-reveal-box {
-      transform: translateX(-64px) scale(0.97);
+    .ea-steps-stack .ea-step-row:nth-child(odd) .scroll-reveal-box,
+    .design-grid .design-card:nth-child(odd) {
+      opacity: 0;
+      transform: translate3d(-72px, 18px, 0) scale(0.97);
     }
 
-    .ea-step-row.is-right .scroll-reveal-box {
-      transform: translateX(64px) scale(0.97);
+    .ea-steps-stack .ea-step-row:nth-child(even) .scroll-reveal-box,
+    .design-grid .design-card:nth-child(even) {
+      opacity: 0;
+      transform: translate3d(72px, 18px, 0) scale(0.97);
     }
 
-    .scroll-reveal-box.is-revealed {
+    .scroll-reveal-box.is-revealed,
+    .ea-steps-stack .ea-step-row .scroll-reveal-box.is-revealed,
+    .design-grid .design-card.is-revealed {
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    @media (max-width: 520px) {
+      .ea-steps-stack .ea-step-row:nth-child(odd) .scroll-reveal-box,
+      .design-grid .design-card:nth-child(odd) {
+        transform: translate3d(-36px, 14px, 0) scale(0.98);
+      }
+
+      .ea-steps-stack .ea-step-row:nth-child(even) .scroll-reveal-box,
+      .design-grid .design-card:nth-child(even) {
+        transform: translate3d(36px, 14px, 0) scale(0.98);
+      }
+
+      .ea-steps-stack .ea-step-row .scroll-reveal-box.is-revealed,
+      .design-grid .design-card.is-revealed {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
     }
 
     .live-preview-intro {
@@ -449,6 +569,7 @@
       --header-surface: rgba(248,245,240,.92);
       --header-line: rgba(41,38,33,.08);
       --page-overlay: rgba(248,245,240,.5);
+      --loader-bg: rgba(248,245,240,.96);
       --wine: #6e1f32;
       --gold: #b58b45;
       --success-surface: #f5faf5;
@@ -471,6 +592,7 @@
       --header-surface: rgba(23,21,18,.94);
       --header-line: rgba(242,237,229,.1);
       --page-overlay: rgba(23,21,18,.76);
+      --loader-bg: rgba(23,21,18,.96);
       --wine: #bd7587;
       --gold: #d5b16b;
       --success-surface: #1d2920;
@@ -480,6 +602,7 @@
       --success-divider: #354d3b;
     }
     * { box-sizing: border-box; }
+    html, body { overflow-x: clip; }
     body {
       margin: 0;
       color: var(--ink);
@@ -569,6 +692,7 @@
       margin: 0 auto;
       border: 0;
       background: transparent;
+      max-width: 100%;
     }
 
     /*
@@ -591,6 +715,7 @@
         0 4px 12px rgba(0, 0, 0, 0.15);
       overflow: hidden;
       width: fit-content;
+      max-width: 100%;
     }
 
     .ea-glass-radio-group input {
@@ -602,9 +727,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-width: 80px;
-      font-size: 14px;
-      padding: 0.65rem 1.25rem;
+      min-width: 68px;
+      font-size: 13px;
+      padding: 0.62rem 0.95rem;
       cursor: pointer;
       font-weight: 600;
       letter-spacing: 0.3px;
@@ -900,11 +1025,11 @@
 
     /* Vertical 3-card stack using Uiverse ticket styling */
     .design-grid {
-      width: min(440px, calc(100% - 32px));
-      margin: 10px auto 30px;
+      width: min(340px, calc(100% - 32px));
+      margin: 14px auto 32px;
       display: flex;
       flex-direction: column;
-      gap: 26px;
+      gap: 28px;
     }
 
     /*
@@ -930,12 +1055,16 @@
       border-radius: 1em;
       cursor: pointer;
       filter: drop-shadow(0px 0px 10px rgba(0, 0, 0, 0.45));
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .design-card .ea-ticket {
       position: relative;
       width: 100%;
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       color: var(--t-text-main);
       font-family: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
       transform-style: preserve-3d;
@@ -984,7 +1113,10 @@
     }
 
     .design-card .ea-t-main {
-      padding: 2em;
+      flex: 1 1 auto;
+      padding: 2.2em 2em 2.8em;
+      display: flex;
+      flex-direction: column;
       position: relative;
       overflow: hidden;
       background: radial-gradient(
@@ -1050,16 +1182,14 @@
     }
 
     @keyframes ea-grid-scroll {
-      0% {
-        background-position: 0 0;
-      }
-
-      100% {
-        background-position: 0 4em;
-      }
+      0% { background-position: 0 0; }
+      100% { background-position: 0 4em; }
     }
 
     .design-card .ea-t-content {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
       position: relative;
       z-index: 1;
     }
@@ -1092,13 +1222,8 @@
     }
 
     @keyframes ea-logo-pulse {
-      0% {
-        filter: drop-shadow(0 0 2px var(--t-accent));
-      }
-
-      100% {
-        filter: drop-shadow(0 0 10px var(--t-accent)) brightness(1.2);
-      }
+      0% { filter: drop-shadow(0 0 2px var(--t-accent)); }
+      100% { filter: drop-shadow(0 0 10px var(--t-accent)) brightness(1.2); }
     }
 
     .design-card .ea-t-type {
@@ -1129,14 +1254,15 @@
       color: #cbd5e1;
       font-size: 1em;
       line-height: 1.45;
-      margin-bottom: 1.6em;
+      margin-bottom: 1.8em;
     }
 
     .design-card .ea-t-details {
       display: grid;
-      grid-template-columns: fr 1fr;
+      grid-template-columns: 1fr;
       gap: 1.1em;
-      margin-bottom: 0.5em;
+      margin-top: auto;
+      margin-bottom: 1.2em;
     }
 
     .design-card .ea-t-detail-item {
@@ -1176,7 +1302,9 @@
     }
 
     .design-card .ea-t-stub {
-      padding: 1.7em 2em;
+      margin-top: auto;
+      padding: 1.9em 2em;
+      min-height: 92px;
       background: radial-gradient(
           circle at top left,
           transparent 1em,
@@ -1196,7 +1324,7 @@
       border-bottom-right-radius: 1em;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-end;
       gap: 0.8em;
       position: relative;
     }
@@ -1241,9 +1369,14 @@
       letter-spacing: 0.12em;
     }
 
-    .design-card .ea-t-admit {
+    .design-card .ea-t-admit,
+    .design-card .ea-admit {
       text-align: right;
       flex: 0 0 auto;
+      padding: 0.55em 0.85em;
+      border-radius: 0.65em;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .design-card .ea-t-admit-text {
@@ -1280,6 +1413,7 @@
       display: flex;
       justify-content: center;
       gap: 12px;
+      text-align: center;
     }
     .button {
       min-height: 48px;
@@ -1400,12 +1534,14 @@
     }
     @media (max-width: 520px) {
       .hero-slideshow { height: 220px; min-height: 210px; }
-      .site-header { min-height: 64px; padding: 10px 18px; }
+      .site-header { min-height: 64px; padding: 10px 14px; }
+      .ea-glass-radio-group label { min-width: 58px; font-size: 12px; padding: 0.55rem 0.65rem; }
       .intro { padding-top: 48px; }
-      .design-grid { width: calc(100% - 24px); gap: 20px; }
+      .design-grid { width: min(310px, calc(100% - 28px)); gap: 22px; }
       .design-card { font-size: 9px; }
-      .design-card .ea-t-main,
-      .design-card .ea-t-stub { padding: 1.6em; }
+      .design-card .ea-ticket { min-height: 420px; }
+      .design-card .ea-t-main { padding: 1.8em 1.7em 2.4em; }
+      .design-card .ea-t-stub { padding: 1.6em 1.7em; min-height: 82px; }
       .action-row { padding-bottom: 44px; }
       .workspace { width: min(100% - 24px, 600px); padding-top: 32px; }
       .panel { padding: 18px; }
@@ -1417,92 +1553,28 @@
       .schedule-remove { width: 38px; }
       iframe { min-height: 480px; height: 70vh; }
     }
-    /* එක පාරටම vertical උස card එකට හදාගන්න */
-.design-grid {
-  width: min(340px, calc(100% - 32px));
-  margin: 14px auto 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
-
-.design-card .ea-ticket {
-  min-height: 460px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.design-card .ea-t-main {
-  flex: 1 1 auto;
-  padding: 2.2em 2em 2.8em;
-  display: flex;
-  flex-direction: column;
-}
-
-.design-card .ea-t-content {
-  flex: 1 1 auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.design-card .ea-t-subtitle {
-  margin-bottom: 1.8em;
-}
-
-.design-card .ea-t-details {
-  margin-top: auto;
-  margin-bottom: 1.2em;
-  grid-template-columns: 1fr;
-  gap: 1.1em;
-}
-
-.design-card .ea-t-stub {
-  margin-top: auto;
-  padding: 1.9em 2em;
-  min-height: 92px;
-  align-items: flex-end;
-}
-
-.design-card .ea-admit,
-.design-card .ea-t-admit {
-  padding: 0.55em 0.85em;
-  border-radius: 0.65em;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-@media (max-width: 520px) {
-  .design-grid {
-    width: min(310px, calc(100% - 28px));
-    gap: 22px;
-  }
-
-  .design-card {
-    font-size: 9px;
-  }
-
-  .design-card .ea-ticket {
-    min-height: 420px;
-  }
-
-  .design-card .ea-t-main {
-    padding: 1.8em 1.7em 2.4em;
-  }
-
-  .design-card .ea-t-stub {
-    padding: 1.6em 1.7em;
-    min-height: 82px;
-  }
-}
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
       .snowfall { display: none; }
-      .scroll-reveal-box { opacity: 1 !important; transform: none !important; }
+      .scroll-reveal-box,
+      .ea-steps-stack .ea-step-row .scroll-reveal-box,
+      .design-grid .design-card { opacity: 1 !important; transform: none !important; }
     }
   </style>
 </head>
 <body>
+  <!--
+    From Uiverse.io by Pradeepsaranbishnoi - https://uiverse.io/Pradeepsaranbishnoi/fast-cobra-20
+    MIT License, Copyright (c) Pradeepsaranbishnoi (Pradeep Saran)
+  -->
+  <div id="eaCobraOverlay" class="ea-cobra-overlay" aria-hidden="true" aria-label="Loading page">
+    <div class="ea-cobra-loader" aria-label="Loading">
+      <div class="ea-cobra-dot"></div>
+      <div class="ea-cobra-dot"></div>
+      <div class="ea-cobra-dot"></div>
+    </div>
+  </div>
+
   <div class="snowfall" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#" aria-label="Everafter home">everafter<span>.</span></a>
@@ -1609,9 +1681,9 @@
                   <span class="ea-vb-circle ea-vb-circle4"></span>
                   <span class="ea-vb-circle ea-vb-circle5">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29.667 31.69" class="ea-vb-svg" aria-hidden="true">
-                      <path id="Path_6" data-name="Path 6" d="M12.827,1.628A1.561,1.561,0,0,1,14.31,0h2.964a1.561,1.561,0,0,1,1.483,1.628v11.9a9.252,9.252,0,0,1-2.432,6.852q-2.432,2.409-6.963,2.409T2.4,20.452Q0,18.094,0,13.669V1.628A1.561,1.561,0,0,1,1.483,0h2.98A1.561,1.561,0,0,1,5.947,1.628V13.191a5.635,5.635,0,0,0,.85,3.451,3.153,3.153,0,0,0,2.632,1.094,3.032,3.032,0,0,0,2.582-1.076,5.836,5.836,0,0,0,.816-3.486Z" transform="translate(0 0)"></path>
-                      <path id="Path_7" data-name="Path 7" d="M75.207,20.857a1.561,1.561,0,0,1-1.483,1.628h-2.98a1.561,1.561,0,0,1-1.483-1.628V1.628A1.561,1.561,0,0,1,70.743,0h2.98a1.561,1.561,0,0,1,1.483,1.628Z" transform="translate(-45.91 0)"></path>
-                      <path id="Path_8" data-name="Path 8" d="M0,80.018A1.561,1.561,0,0,1,1.483,78.39h26.7a1.561,1.561,0,0,1,1.483,1.628v2.006a1.561,1.561,0,0,1-1.483,1.628H1.483A1.561,1.561,0,0,1,0,82.025Z" transform="translate(0 -51.963)"></path>
+                      <path d="M12.827,1.628A1.561,1.561,0,0,1,14.31,0h2.964a1.561,1.561,0,0,1,1.483,1.628v11.9a9.252,9.252,0,0,1-2.432,6.852q-2.432,2.409-6.963,2.409T2.4,20.452Q0,18.094,0,13.669V1.628A1.561,1.561,0,0,1,1.483,0h2.98A1.561,1.561,0,0,1,5.947,1.628V13.191a5.635,5.635,0,0,0,.85,3.451,3.153,3.153,0,0,0,2.632,1.094,3.032,3.032,0,0,0,2.582-1.076,5.836,5.836,0,0,0,.816-3.486Z" transform="translate(0 0)"></path>
+                      <path d="M75.207,20.857a1.561,1.561,0,0,1-1.483,1.628h-2.98a1.561,1.561,0,0,1-1.483-1.628V1.628A1.561,1.561,0,0,1,70.743,0h2.98a1.561,1.561,0,0,1,1.483,1.628Z" transform="translate(-45.91 0)"></path>
+                      <path d="M0,80.018A1.561,1.561,0,0,1,1.483,78.39h26.7a1.561,1.561,0,0,1,1.483,1.628v2.006a1.561,1.561,0,0,1-1.483,1.628H1.483A1.561,1.561,0,0,1,0,82.025Z" transform="translate(0 -51.963)"></path>
                     </svg>
                   </span>
                 </div>
@@ -1763,14 +1835,14 @@
                     </svg>
                     EVERAFTER
                   </div>
-                  <div <h1class="ea-t-type">Classic Romance</h1class></div>
+                  <div class="ea-t-type">Classic Romance</div>
                 </div>
                 <div class="ea-t-title">Aarav &amp; Meera</div>
-                <div class="ea-t-subtitle">මෘදු ආලෝකය සහ සම්භාව්‍ය විවාහ ආරාධනා විලාසය <div></div> නම්, දිනය, වේලාව සහ ඡායාරූප පහසුවෙන් සකස් <div></div> කළ හැක.</div>
+                <div class="ea-t-subtitle">මෘදු ආලෝකය සහ සම්භාව්‍ය විවාහ ආරාධනා විලාසය. නම්, දිනය, වේලාව සහ ඡායාරූප පහසුවෙන් සකස් කළ හැක.</div>
                 <div class="ea-t-details">
                   <div class="ea-t-detail-item">
-                  </div>
-                  <div class="ea-t-detail-item">
+                    <span class="ea-t-label">Style</span>
+                    <span class="ea-t-value">Classic Romance</span>
                   </div>
                 </div>
               </div>
@@ -1815,14 +1887,14 @@
                     </svg>
                     EVERAFTER
                   </div>
-                  <div <h1="ea-t-type">Kandyan Blessings</h1class></div>
+                  <div class="ea-t-type">Kandyan Blessings</div>
                 </div>
                 <div class="ea-t-title">Kasun &amp; Dilini</div>
-                <div class="ea-t-subtitle">සාම්ප්‍රදායික උඩරට චාරිත්‍ර, නැකත් වේලාවන් සහ <div></div>විවාහ ඡායාරූප සමඟ අලංකාර ආරාධනාව.</div>
+                <div class="ea-t-subtitle">සාම්ප්‍රදායික උඩරට චාරිත්‍ර, නැකත් වේලාවන් සහ විවාහ ඡායාරූප සමඟ අලංකාර ආරාධනාව.</div>
                 <div class="ea-t-details">
                   <div class="ea-t-detail-item">
-                  </div>
-                  <div class="ea-t-detail-item">
+                    <span class="ea-t-label">Style</span>
+                    <span class="ea-t-value">Kandyan Blessings</span>
                   </div>
                 </div>
               </div>
@@ -1836,7 +1908,7 @@
             <div class="ea-t-stub">
               <div class="ea-t-barcode-container">
                 <div class="ea-t-barcode"></div>
-                <div class="ea-t-barcode-id">EA-KANDYAN-750</div>
+                <div class="ea-t-barcode-id">EA-KANDYAN-500</div>
               </div>
               <div class="ea-t-admit">
                 <div class="ea-t-admit-text">මිල</div>
@@ -1867,15 +1939,14 @@
                     </svg>
                     EVERAFTER
                   </div>
-                  <div <h1="ea-t-type">Watercolor Film</h1class></div>
+                  <div class="ea-t-type">Watercolor Film</div>
                 </div>
                 <div class="ea-t-title">Arun &amp; Sanduni</div>
-                <div class="ea-t-subtitle">Scroll කරද්දී ගලා යන සිනමාත්මක watercolor <div></div>motion, dress code වර්ණ සහ chapters සමඟ.</div>
+                <div class="ea-t-subtitle">Scroll කරද්දී ගලා යන සිනමාත්මක watercolor motion, dress code වර්ණ සහ chapters සමඟ.</div>
                 <div class="ea-t-details">
                   <div class="ea-t-detail-item">
-                  </div>
-                  <div class="ea-t-detail-item">
-
+                    <span class="ea-t-label">Style</span>
+                    <span class="ea-t-value">Watercolor Film</span>
                   </div>
                 </div>
               </div>
@@ -1889,7 +1960,7 @@
             <div class="ea-t-stub">
               <div class="ea-t-barcode-container">
                 <div class="ea-t-barcode"></div>
-                <div class="ea-t-barcode-id">EA-WATERCOLOR-750</div>
+                <div class="ea-t-barcode-id">EA-WATERCOLOR-1000</div>
               </div>
               <div class="ea-t-admit">
                 <div class="ea-t-admit-text">මිල</div>
@@ -2048,6 +2119,48 @@
 
   <script>
     (function () {
+      // Full-screen fast-cobra-20 loader controller (lag-free show, smooth hide)
+      const cobraOverlay = document.getElementById("eaCobraOverlay");
+      let cobraHideTimer = null;
+      let cobraNavTimer = null;
+
+      function showCobraOverlay() {
+        if (!cobraOverlay) return;
+        clearTimeout(cobraHideTimer);
+        cobraOverlay.classList.add("is-active");
+        cobraOverlay.setAttribute("aria-hidden", "false");
+        void cobraOverlay.offsetWidth;
+      }
+
+      function hideCobraOverlay(delay = 140) {
+        if (!cobraOverlay) return;
+        clearTimeout(cobraHideTimer);
+        cobraHideTimer = setTimeout(() => {
+          cobraOverlay.classList.remove("is-active");
+          cobraOverlay.setAttribute("aria-hidden", "true");
+        }, delay);
+      }
+
+      window.runWithCobraLoader = function (callbackOrUrl, delayMs = 80) {
+        clearTimeout(cobraNavTimer);
+        showCobraOverlay();
+        requestAnimationFrame(() => {
+          cobraNavTimer = setTimeout(() => {
+            if (typeof callbackOrUrl === "function") {
+              callbackOrUrl();
+              hideCobraOverlay(180);
+            } else if (typeof callbackOrUrl === "string" && callbackOrUrl.length > 0) {
+              window.location.href = callbackOrUrl;
+            }
+          }, delayMs);
+        });
+      };
+
+      window.addEventListener("load", () => hideCobraOverlay(140));
+      window.addEventListener("pageshow", (event) => {
+        hideCobraOverlay(event.persisted ? 0 : 90);
+      });
+
       const snowContainer = document.querySelector(".snowfall");
       for (let index = 0; index < 28; index += 1) {
         const snowflake = document.createElement("span");
@@ -2236,9 +2349,7 @@
                 '</div>' +
                 '<div class="ea-t-title">' + (tpl.previewNames || tpl.title) + '</div>' +
                 '<div class="ea-t-subtitle">' + (tpl.description || "Custom digital invitation template.") + '</div>' +
-                '<div class="ea-t-details">' +
-                  
-                '</div>' +
+                '<div class="ea-t-details"></div>' +
               '</div>' +
               '<div class="ea-t-perforation" style="position:absolute; bottom:0; left:0; width:100%; transform:translateY(50%);"><div class="ea-t-perf-line"></div></div>' +
             '</div>' +
@@ -2269,7 +2380,7 @@
           const idx = parentCounters.get(parent) || 0;
           parentCounters.set(parent, idx + 1);
           box.dataset.staggerIndex = String(idx);
-          box.style.transitionDelay = (idx * 140) + "ms";
+          box.style.transitionDelay = (idx * 120) + "ms";
           box.classList.remove("is-revealed");
         });
 
@@ -2292,7 +2403,7 @@
           });
         }, {
           threshold: 0.14,
-          rootMargin: "0px 0px -40px 0px"
+          rootMargin: "0px 0px -30px 0px"
         });
 
         boxes.forEach(function (box) {
@@ -2766,10 +2877,27 @@
         card.addEventListener("click", function (event) {
           event.preventDefault();
           const design = card.dataset.design;
-          selectedDesign = design;
-          latestCopyRecord = null;
-          applyDesignDefaults(design);
-          continueButton.disabled = false;
+          window.runWithCobraLoader(function () {
+            selectedDesign = design;
+            latestCopyRecord = null;
+            applyDesignDefaults(design);
+            continueButton.disabled = false;
+            document.getElementById("chosen-design").textContent = "Selected design: " + (designNames[selectedDesign] || selectedDesign);
+            applyDesignFieldLabels();
+            designStep.classList.remove("active");
+            customizeStep.classList.add("active");
+            if (navInvitationRadio) navInvitationRadio.checked = true;
+            syncHomeSectionsVisibility();
+            window.scrollTo(0, 0);
+            updatePreview();
+          });
+        });
+      });
+      continueButton.disabled = false;
+
+      continueButton.addEventListener("click", function () {
+        if (!selectedDesign) return;
+        window.runWithCobraLoader(function () {
           document.getElementById("chosen-design").textContent = "Selected design: " + (designNames[selectedDesign] || selectedDesign);
           applyDesignFieldLabels();
           designStep.classList.remove("active");
@@ -2780,30 +2908,19 @@
           updatePreview();
         });
       });
-      continueButton.disabled = false;
-
-      continueButton.addEventListener("click", function () {
-        if (!selectedDesign) return;
-        document.getElementById("chosen-design").textContent = "Selected design: " + (designNames[selectedDesign] || selectedDesign);
-        applyDesignFieldLabels();
-        designStep.classList.remove("active");
-        customizeStep.classList.add("active");
-        if (navInvitationRadio) navInvitationRadio.checked = true;
-        syncHomeSectionsVisibility();
-        window.scrollTo(0, 0);
-        updatePreview();
-      });
 
       function showDesignStep(scrollToGrid) {
-        customizeStep.classList.remove("active");
-        designStep.classList.add("active");
-        result.hidden = true;
-        syncHomeSectionsVisibility();
-        if (scrollToGrid) {
-          designStep.scrollIntoView({ behavior: "smooth", block: "start" });
-        } else {
-          window.scrollTo(0, 0);
-        }
+        window.runWithCobraLoader(function () {
+          customizeStep.classList.remove("active");
+          designStep.classList.add("active");
+          result.hidden = true;
+          syncHomeSectionsVisibility();
+          if (scrollToGrid) {
+            designStep.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            window.scrollTo(0, 0);
+          }
+        });
       }
 
       if (navHomeRadio) {
@@ -2821,27 +2938,27 @@
 
       if (navAboutRadio) {
         navAboutRadio.addEventListener("change", function () {
-          if (navAboutRadio.checked) window.location.href = "./about.html";
+          if (navAboutRadio.checked) window.runWithCobraLoader("./about.html");
         });
       }
       if (aboutNavLink) {
         aboutNavLink.addEventListener("click", function (e) {
           e.preventDefault();
           if (navAboutRadio) navAboutRadio.checked = true;
-          window.location.href = "./about.html";
+          window.runWithCobraLoader("./about.html");
         });
       }
 
       if (navContactRadio) {
         navContactRadio.addEventListener("change", function () {
-          if (navContactRadio.checked) window.location.href = "./contact.html";
+          if (navContactRadio.checked) window.runWithCobraLoader("./contact.html");
         });
       }
       if (contactNavLink) {
         contactNavLink.addEventListener("click", function (e) {
           e.preventDefault();
           if (navContactRadio) navContactRadio.checked = true;
-          window.location.href = "./contact.html";
+          window.runWithCobraLoader("./contact.html");
         });
       }
 

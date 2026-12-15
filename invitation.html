@@ -1,31 +1,476 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Invitation &amp; Item Showcase</title>
+  <title>Invitation &amp; Item Showcase — everafter.</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("everafter-theme");
+        document.documentElement.dataset.theme = (saved === "light" || saved === "dark") ? saved : "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    }());
+  </script>
   <style>
+    :root {
+      --bg: #141218;
+      --header-bg: rgba(20, 18, 24, 0.9);
+      --line: rgba(255, 255, 255, 0.12);
+      --ink: #ffffff;
+      --muted: #b7b3c4;
+      --accent: #5cd6ff;
+      --wine: #bd7587;
+      --gold: #d5b16b;
+      --track-bg: #23202a;
+      --thumb-bg: #c5d1dc;
+      --arrow-bg: rgba(255, 255, 255, 0.95);
+      --arrow-ink: #333333;
+      --glass-bg: rgba(255, 255, 255, 0.08);
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f8f5f0;
+      --header-bg: rgba(248, 245, 240, 0.92);
+      --line: rgba(41, 38, 33, 0.12);
+      --ink: #222222;
+      --muted: #6b645c;
+      --accent: #1d6f8a;
+      --wine: #6e1f32;
+      --gold: #a47831;
+      --track-bg: #e5dfd5;
+      --thumb-bg: #9b9286;
+      --arrow-bg: rgba(255, 255, 255, 0.96);
+      --arrow-ink: #292621;
+      --glass-bg: rgba(41, 38, 33, 0.06);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: "Segoe UI", Arial, sans-serif;
-      background: #141218;
-      color: #222222;
-      padding: 28px 16px 56px;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 0 16px 56px;
+      overflow-x: clip;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    .back-link {
-      display: inline-block;
-      color: #ffffff;
+    /* Top Bar */
+    .ea-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      max-width: 1320px;
+      margin: 0 auto 24px;
+      padding: 12px 16px;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ea-top-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand {
+      color: var(--wine);
+      font: 600 24px/1 Georgia, serif;
+      letter-spacing: 0.02em;
       text-decoration: none;
-      margin-bottom: 14px;
-      font-size: 14px;
+      white-space: nowrap;
     }
 
+    .brand span {
+      color: var(--gold);
+    }
+
+    /*
+     * From Uiverse.io by FColombati - https://uiverse.io/FColombati/spotty-snake-82
+     * MIT License, Copyright (c) FColombati (Francesco Colombati)
+     */
+    .ea-back-btn.button {
+      all: unset;
+      cursor: pointer;
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+      position: relative;
+      border-radius: 100em;
+      background-color: rgba(0, 0, 0, 0.75);
+      font-size: 13px;
+      box-shadow:
+        -0.15em -0.15em 0.15em -0.075em rgba(5, 5, 5, 0.25),
+        0.0375em 0.0375em 0.0675em 0 rgba(5, 5, 5, 0.1);
+    }
+
+    .ea-back-btn.button::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      width: calc(100% + 0.3em);
+      height: calc(100% + 0.3em);
+      top: -0.15em;
+      left: -0.15em;
+      border-radius: inherit;
+      background: linear-gradient(
+        -135deg,
+        rgba(5, 5, 5, 0.5),
+        transparent 20%,
+        transparent 100%
+      );
+      filter: blur(0.0125em);
+      opacity: 0.25;
+      mix-blend-mode: multiply;
+    }
+
+    .ea-back-btn.button .button-outer {
+      position: relative;
+      z-index: 1;
+      border-radius: inherit;
+      transition: box-shadow 300ms ease;
+      will-change: box-shadow;
+      box-shadow:
+        0 0.05em 0.05em -0.01em rgba(5, 5, 5, 1),
+        0 0.01em 0.01em -0.01em rgba(5, 5, 5, 0.5),
+        0.15em 0.3em 0.1em -0.01em rgba(5, 5, 5, 0.25);
+    }
+
+    .ea-back-btn.button:hover .button-outer {
+      box-shadow: 0 0 0 0 rgba(5, 5, 5, 0);
+    }
+
+    .ea-back-btn .button-inner {
+      position: relative;
+      z-index: 1;
+      border-radius: inherit;
+      padding: 0.65em 1.25em;
+      background-image: linear-gradient(
+        135deg,
+        rgba(230, 230, 230, 1),
+        rgba(180, 180, 180, 1)
+      );
+      transition:
+        box-shadow 300ms ease,
+        clip-path 250ms ease,
+        background-image 250ms ease,
+        transform 250ms ease;
+      will-change: box-shadow, clip-path, background-image, transform;
+      overflow: clip;
+      clip-path: inset(0 0 0 0 round 100em);
+      box-shadow:
+        0 0 0 0 inset rgba(5, 5, 5, 0.1),
+        -0.05em -0.05em 0.05em 0 inset rgba(5, 5, 5, 0.25),
+        0.025em 0.05em 0.1em 0 inset rgba(255, 255, 255, 1),
+        -0.075em -0.25em 0.25em 0.1em inset rgba(5, 5, 5, 0.25);
+    }
+
+    .ea-back-btn.button:hover .button-inner {
+      clip-path: inset(
+        clamp(1px, 0.0625em, 2px) clamp(1px, 0.0625em, 2px)
+        clamp(1px, 0.0625em, 2px) clamp(1px, 0.0625em, 2px) round 100em
+      );
+      box-shadow:
+        0.1em 0.15em 0.05em 0 inset rgba(5, 5, 5, 0.75),
+        0.25em 0.25em 0.2em 0 inset rgba(5, 5, 5, 0.5),
+        0 0 0.05em 0.5em inset rgba(255, 255, 255, 0.15);
+    }
+
+    .ea-back-btn.button .button-inner span {
+      position: relative;
+      z-index: 4;
+      font-family: "Inter", "Segoe UI", sans-serif;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      color: transparent;
+      background-image: linear-gradient(135deg, #191919, #4b4b4b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      transition: transform 250ms ease;
+      display: block;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .ea-back-btn.button:hover .button-inner span {
+      transform: scale(0.975);
+    }
+
+    .ea-back-btn.button:active .button-inner {
+      transform: scale(0.975);
+    }
+
+    /*
+     * From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/slimy-chipmunk-97
+     * MIT License, Copyright (c) chase2k25 (chandu.exe)
+     */
+    .ea-glass-radio-group {
+      --bg: var(--glass-bg);
+      --text: var(--ink);
+
+      display: flex;
+      position: relative;
+      background: var(--bg);
+      border-radius: 1rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow:
+        inset 1px 1px 4px rgba(255, 255, 255, 0.18),
+        inset -1px -1px 6px rgba(0, 0, 0, 0.25),
+        0 4px 12px rgba(0, 0, 0, 0.14);
+      overflow: hidden;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .ea-glass-radio-group input {
+      display: none;
+    }
+
+    .ea-glass-radio-group label {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 78px;
+      font-size: 13px;
+      padding: 0.65rem 1.05rem;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.25px;
+      color: var(--text);
+      position: relative;
+      z-index: 2;
+      transition: color 0.3s ease-in-out;
+      white-space: nowrap;
+    }
+
+    .ea-glass-radio-group label:hover {
+      color: var(--gold);
+    }
+
+    .ea-glass-radio-group input:checked + label {
+      color: #141218;
+    }
+
+    .ea-glass-glider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: calc(100% / 3);
+      border-radius: 1rem;
+      z-index: 1;
+      transition:
+        transform 0.5s cubic-bezier(0.37, 1.95, 0.66, 0.56),
+        background 0.4s ease-in-out,
+        box-shadow 0.4s ease-in-out;
+    }
+
+    #ea-tab-best:checked ~ .ea-glass-glider {
+      transform: translateX(0%);
+      background: linear-gradient(135deg, #c0c0c055, #e0e0e0);
+      box-shadow:
+        0 0 18px rgba(192, 192, 192, 0.5),
+        0 0 10px rgba(255, 255, 255, 0.4) inset;
+    }
+
+    #ea-tab-featured:checked ~ .ea-glass-glider {
+      transform: translateX(100%);
+      background: linear-gradient(135deg, #ffd70055, #ffcc00);
+      box-shadow:
+        0 0 18px rgba(255, 215, 0, 0.5),
+        0 0 10px rgba(255, 235, 150, 0.4) inset;
+    }
+
+    #ea-tab-templates:checked ~ .ea-glass-glider {
+      transform: translateX(200%);
+      background: linear-gradient(135deg, #d0e7ff55, #a0d8ff);
+      box-shadow:
+        0 0 18px rgba(160, 216, 255, 0.5),
+        0 0 10px rgba(200, 240, 255, 0.4) inset;
+    }
+
+    /*
+     * From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82
+     * MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad)
+     */
+    .ea-theme-switch {
+      --ea-toggle-size: 12px;
+      --container-width: 5.625em;
+      --container-height: 2.5em;
+      --container-radius: 6.25em;
+      --container-light-bg: #3D7EAE;
+      --container-night-bg: #1D1F2C;
+      --circle-container-diameter: 3.375em;
+      --sun-moon-diameter: 2.125em;
+      --sun-bg: #ECCA2F;
+      --moon-bg: #C4C9D1;
+      --spot-color: #959DB1;
+      --circle-container-offset: calc((var(--circle-container-diameter) - var(--container-height)) / 2 * -1);
+      --stars-color: #fff;
+      --clouds-color: #F3FDFF;
+      --back-clouds-color: #AACADF;
+      --transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
+      --circle-transition: 0.3s cubic-bezier(0, -0.02, 0.35, 1.17);
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .ea-theme-switch,
+    .ea-theme-switch *,
+    .ea-theme-switch *::before,
+    .ea-theme-switch *::after {
+      box-sizing: border-box;
+      font-size: var(--ea-toggle-size);
+    }
+
+    .ea-theme-switch__checkbox {
+      display: none;
+    }
+
+    .ea-theme-switch__container {
+      width: var(--container-width);
+      height: var(--container-height);
+      background-color: var(--container-light-bg);
+      border-radius: var(--container-radius);
+      overflow: hidden;
+      box-shadow: 0em -0.062em 0.062em rgba(0, 0, 0, 0.25), 0em 0.062em 0.125em rgba(255, 255, 255, 0.94);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .ea-theme-switch__container::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      box-shadow: 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset;
+      border-radius: var(--container-radius);
+    }
+
+    .ea-theme-switch__circle-container {
+      width: var(--circle-container-diameter);
+      height: var(--circle-container-diameter);
+      background-color: rgba(255, 255, 255, 0.1);
+      position: absolute;
+      left: var(--circle-container-offset);
+      top: var(--circle-container-offset);
+      border-radius: var(--container-radius);
+      box-shadow: inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), 0 0 0 0.625em rgba(255, 255, 255, 0.1);
+      display: flex;
+      transition: var(--circle-transition);
+      pointer-events: none;
+    }
+
+    .ea-theme-switch__sun-moon-container {
+      pointer-events: auto;
+      position: relative;
+      z-index: 2;
+      width: var(--sun-moon-diameter);
+      height: var(--sun-moon-diameter);
+      margin: auto;
+      border-radius: var(--container-radius);
+      background-color: var(--sun-bg);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .ea-theme-switch__moon {
+      transform: translateX(100%);
+      width: 100%;
+      height: 100%;
+      background-color: var(--moon-bg);
+      border-radius: inherit;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .ea-theme-switch__spot {
+      position: absolute;
+      top: 0.75em;
+      left: 0.312em;
+      width: 0.75em;
+      height: 0.75em;
+      border-radius: var(--container-radius);
+      background-color: var(--spot-color);
+    }
+
+    .ea-theme-switch__spot:nth-of-type(2) {
+      width: 0.375em;
+      height: 0.375em;
+      top: 0.937em;
+      left: 1.375em;
+    }
+
+    .ea-theme-switch__spot:nth-last-of-type(3) {
+      width: 0.25em;
+      height: 0.25em;
+      top: 0.312em;
+      left: 0.812em;
+    }
+
+    .ea-theme-switch__clouds {
+      width: 1.25em;
+      height: 1.25em;
+      background-color: var(--clouds-color);
+      border-radius: var(--container-radius);
+      position: absolute;
+      bottom: -0.625em;
+      left: 0.312em;
+      box-shadow: 0.937em 0.312em var(--clouds-color), -0.312em -0.312em var(--back-clouds-color), 1.437em 0.375em var(--clouds-color), 2.187em 0 var(--clouds-color), 2.937em 0.312em var(--clouds-color);
+      transition: var(--transition);
+    }
+
+    .ea-theme-switch__stars-container {
+      position: absolute;
+      color: var(--stars-color);
+      top: -100%;
+      left: 0.312em;
+      width: 2.75em;
+      height: auto;
+      transition: var(--transition);
+    }
+
+    .ea-theme-switch__checkbox:checked + .ea-theme-switch__container {
+      background-color: var(--container-night-bg);
+    }
+
+    .ea-theme-switch__checkbox:checked + .ea-theme-switch__container .ea-theme-switch__circle-container {
+      left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter));
+    }
+
+    .ea-theme-switch__checkbox:checked + .ea-theme-switch__container .ea-theme-switch__moon {
+      transform: translate(0);
+    }
+
+    .ea-theme-switch__checkbox:checked + .ea-theme-switch__container .ea-theme-switch__clouds {
+      bottom: -4.062em;
+    }
+
+    .ea-theme-switch__checkbox:checked + .ea-theme-switch__container .ea-theme-switch__stars-container {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* Showcase Layout */
     .showcase-wrap {
       max-width: 1320px;
       margin: 0 auto;
@@ -35,7 +480,7 @@
       text-align: center;
       font-size: 22px;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--ink);
       margin-bottom: 18px;
     }
 
@@ -53,7 +498,8 @@
       scroll-snap-type: x mandatory;
       padding: 18px 8px 24px;
       scrollbar-width: thin;
-      scrollbar-color: #c5d1dc #23202a;
+      scrollbar-color: var(--thumb-bg) var(--track-bg);
+      -webkit-overflow-scrolling: touch;
     }
 
     .product-track::-webkit-scrollbar {
@@ -61,12 +507,12 @@
     }
 
     .product-track::-webkit-scrollbar-track {
-      background: #23202a;
+      background: var(--track-bg);
       border-radius: 999px;
     }
 
     .product-track::-webkit-scrollbar-thumb {
-      background: #c5d1dc;
+      background: var(--thumb-bg);
       border-radius: 999px;
     }
 
@@ -96,32 +542,21 @@
       display: grid;
       grid-template-rows: auto 1fr auto;
       gap: 0.75rem;
-      grid-template-areas:
-        "header"
-        "body"
-        "footer";
-
+      grid-template-areas: "header" "body" "footer";
       width: var(--width);
       height: var(--height);
       padding: var(--perforation-size) 0;
-
       font-family: "Inter", sans-serif;
       font-size: 0.9rem;
       user-select: none;
       overflow: hidden;
-
-      filter: drop-shadow(0 2px 1px #00000025) drop-shadow(0 4px 3px #00000025)
-        drop-shadow(0 10px 9px #00000025) drop-shadow(0 20px 20px #00000025)
-        drop-shadow(0 40px 40px #00000025);
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.28));
       animation: holo-hover 3s ease infinite;
       will-change: transform, filter;
     }
 
     @keyframes holo-hover {
       50% {
-        filter: drop-shadow(0 4px 3px #00000015) drop-shadow(0 6px 6px #00000015)
-          drop-shadow(0 16px 14px #00000015) drop-shadow(0 30px 28px #00000015)
-          drop-shadow(0 60px 60px #00000015);
         transform: translateY(-7px) scale(1.02);
       }
     }
@@ -139,59 +574,20 @@
       border-radius: inherit;
       background-color: #fff;
       mask:
-        radial-gradient(
-          circle at 50% 0,
-          #fff0 calc(var(--perforation-size) - 5px),
-          #000 calc(var(--perforation-size) - 4px)
-        ),
-        radial-gradient(
-          circle at 50% 100%,
-          #fff0 calc(var(--perforation-size) - 5px),
-          #000 calc(var(--perforation-size) - 4px)
-        ),
+        radial-gradient(circle at 50% 0, #fff0 calc(var(--perforation-size) - 5px), #000 calc(var(--perforation-size) - 4px)),
+        radial-gradient(circle at 50% 100%, #fff0 calc(var(--perforation-size) - 5px), #000 calc(var(--perforation-size) - 4px)),
         radial-gradient(circle 8px at left center, #000 98%, #0000 100%),
         radial-gradient(circle 8px at right center, #000 98%, #0000 100%),
-        repeating-linear-gradient(
-          90deg,
-          #000 10px,
-          #000 15px,
-          #0000 16px,
-          #0000 24px
-        );
+        repeating-linear-gradient(90deg, #000 10px, #000 15px, #0000 16px, #0000 24px);
       mask-repeat: repeat-x, repeat-x, no-repeat, no-repeat, repeat-x;
-      mask-size:
-        calc(var(--perforation-size) * 2) 100%,
-        calc(var(--perforation-size) * 2) 100%,
-        16px 16px,
-        16px 16px,
-        10px 2px;
-      mask-position:
-        calc(0.5 * var(--perforation-size)) top,
-        calc(0.5 * var(--perforation-size)) bottom,
-        left var(--cutouts-adjust),
-        right var(--cutouts-adjust),
-        0 calc(var(--cutouts-adjust) + 7px);
+      mask-size: calc(var(--perforation-size) * 2) 100%, calc(var(--perforation-size) * 2) 100%, 16px 16px, 16px 16px, 10px 2px;
+      mask-position: calc(0.5 * var(--perforation-size)) top, calc(0.5 * var(--perforation-size)) bottom, left var(--cutouts-adjust), right var(--cutouts-adjust), 0 calc(var(--cutouts-adjust) + 7px);
       mask-composite: intersect, exclude, add, add;
     }
 
     .holo-holographic {
       background-image: linear-gradient(to bottom, #fe58, 90%, #0002),
-        conic-gradient(
-          at 60% 50%,
-          #ccc,
-          #ff6bfe,
-          #00f9f8,
-          #ddd,
-          #0081fd,
-          #eef0bc,
-          #0081fd,
-          #ff6bfe,
-          #0002,
-          #0081fd,
-          #ddd,
-          #01fefb,
-          #ccc
-        );
+        conic-gradient(at 60% 50%, #ccc, #ff6bfe, #00f9f8, #ddd, #0081fd, #eef0bc, #0081fd, #ff6bfe, #0002, #0081fd, #ddd, #01fefb, #ccc);
     }
 
     .holo-holographic::before {
@@ -212,9 +608,7 @@
       background: linear-gradient(to bottom, #f205, #f00, #0f0, #f205);
       mix-blend-mode: difference;
       animation: holo-bg-pos 3s ease-in-out infinite alternate;
-      background-position: 0 0;
       background-size: 100% 300%;
-      background-repeat: repeat;
     }
 
     @keyframes holo-bg-pos {
@@ -233,7 +627,6 @@
       font-size: 2.1rem;
       letter-spacing: 2px;
       color: #ffffff9f;
-      text-shadow: 0 0 0 #000;
       -webkit-text-stroke: #fff 0.5px;
       mix-blend-mode: difference;
     }
@@ -243,7 +636,6 @@
       grid-area: body;
       margin: 0 0.9em;
       padding: 0.45em;
-      font-weight: 400;
       color: #111;
       z-index: 2;
       display: flex;
@@ -281,9 +673,7 @@
     .holo-number {
       margin-bottom: 0.5rem;
       text-align: center;
-      border-radius: 999px 0;
       color: #000;
-      font-weight: 300;
       font-size: 0.85rem;
     }
 
@@ -296,28 +686,12 @@
       width: 0;
       height: 26px;
       box-shadow:
-        0px 0 0 1px #000,
-        5px 0 0 1px #000,
-        7px 0 0 1px #000,
-        11px 0 0 1px #000,
-        15px 0 0 1px #000,
-        16px 0 0 1px #000,
-        22px 0 0 1px #000,
-        27px 0 0 1px #000,
-        30px 0 0 1px #000,
-        35px 0 0 1px #000,
-        36px 0 0 1px #000,
-        39px 0 0 1px #000,
-        43px 0 0 1px #000,
-        47px 0 0 1px #000,
-        50px 0 0 1px #000,
-        55px 0 0 1px #000,
-        59px 0 0 1px #000,
-        60px 0 0 1px #000,
-        64px 0 0 1px #000,
-        69px 0 0 1px #000,
-        70px 0 0 1px #000,
-        74px 0 0 1px #000;
+        0px 0 0 1px #000, 5px 0 0 1px #000, 7px 0 0 1px #000, 11px 0 0 1px #000,
+        15px 0 0 1px #000, 16px 0 0 1px #000, 22px 0 0 1px #000, 27px 0 0 1px #000,
+        30px 0 0 1px #000, 35px 0 0 1px #000, 36px 0 0 1px #000, 39px 0 0 1px #000,
+        43px 0 0 1px #000, 47px 0 0 1px #000, 50px 0 0 1px #000, 55px 0 0 1px #000,
+        59px 0 0 1px #000, 60px 0 0 1px #000, 64px 0 0 1px #000, 69px 0 0 1px #000,
+        70px 0 0 1px #000, 74px 0 0 1px #000;
       transform: translateX(37px);
     }
 
@@ -344,14 +718,6 @@
       pointer-events: none;
     }
 
-    .holo-notes:nth-child(2) {
-      transform: translateY(40%);
-    }
-
-    .holo-notes:nth-child(3) {
-      transform: translateY(60%);
-    }
-
     .corner-badge {
       position: absolute;
       top: 14px;
@@ -362,7 +728,6 @@
       font-weight: 700;
       padding: 3px 7px;
       border-radius: 4px;
-      line-height: 1.2;
       z-index: 4;
     }
 
@@ -381,7 +746,7 @@
     .card-meta {
       padding: 4px 4px 6px;
       text-align: center;
-      color: #ffffff;
+      color: var(--ink);
       width: 100%;
     }
 
@@ -390,7 +755,6 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.02em;
-      color: #ffffff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -400,13 +764,13 @@
     .card-price {
       font-size: 12px;
       font-weight: 700;
-      color: #5cd6ff;
+      color: var(--accent);
       margin-bottom: 3px;
     }
 
     .card-sub {
       font-size: 10.5px;
-      color: #b7b3c4;
+      color: var(--muted);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -424,29 +788,19 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid #dce3ea;
-      background: rgba(255, 255, 255, 0.95);
-      color: #333333;
+      border: 1px solid var(--line);
+      background: var(--arrow-bg);
+      color: var(--arrow-ink);
       font-size: 18px;
-      line-height: 1;
       cursor: pointer;
       display: grid;
       place-items: center;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
       z-index: 5;
     }
 
-    .nav-arrow:hover {
-      background: #f0f4f8;
-    }
-
-    .nav-arrow.prev {
-      left: 6px;
-    }
-
-    .nav-arrow.next {
-      right: 6px;
-    }
+    .nav-arrow.prev { left: 6px; }
+    .nav-arrow.next { right: 6px; }
 
     .section-divider {
       margin: 42px 0 18px;
@@ -458,38 +812,92 @@
       font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #5cd6ff;
+      color: var(--accent);
       margin-bottom: 4px;
     }
 
     .section-divider h2 {
       font-size: 22px;
       font-weight: 600;
-      color: #ffffff;
+      color: var(--ink);
+    }
+
+    @media (max-width: 720px) {
+      .ea-topbar {
+        padding: 10px 12px;
+        gap: 10px;
+      }
+      .ea-glass-radio-group {
+        order: 3;
+        width: 100%;
+      }
+      .ea-glass-radio-group label {
+        min-width: 0;
+        padding: 0.58rem 0.65rem;
+        font-size: 12px;
+      }
     }
 
     @media (max-width: 600px) {
-      .product-card {
-        flex: 0 0 166px;
-      }
-
-      .holo-ticket-card {
-        --width: 162px;
-        --height: 295px;
-      }
-
-      .nav-arrow {
-        width: 28px;
-        height: 28px;
-        font-size: 15px;
-      }
+      .product-card { flex: 0 0 166px; }
+      .holo-ticket-card { --width: 162px; --height: 295px; }
+      .nav-arrow { width: 28px; height: 28px; font-size: 15px; }
     }
   </style>
 </head>
 <body>
-  <a class="back-link" href="./index.html">← Back to Main Site</a>
+  <header class="ea-topbar">
+    <div class="ea-top-left">
+      <button type="button" class="button ea-back-btn" id="eaBackBtn" aria-label="Go back">
+        <div class="button-outer">
+          <div class="button-inner">
+            <span>← Back</span>
+          </div>
+        </div>
+      </button>
+      <a class="brand" href="./index.html">everafter<span>.</span></a>
+    </div>
+
+    <nav class="ea-glass-radio-group" aria-label="Showcase sections">
+      <input type="radio" name="ea-showcase-nav" id="ea-tab-best" checked />
+      <label for="ea-tab-best"></label>
+
+      <input type="radio" name="ea-showcase-nav" id="ea-tab-featured" />
+      <label for="ea-tab-featured">invitations</label>
+
+      <input type="radio" name="ea-showcase-nav" id="ea-tab-featured" />
+      <label for="ea-tab-featured"></label>
+
+      <input type="radio" name="ea-showcase-nav" id="ea-tab-templates" />
+      <label for="ea-tab-templates"></label>
+
+      <div class="ea-glass-glider"></div>
+    </nav>
+
+    <label class="ea-theme-switch" for="eaThemeToggle" title="Switch theme">
+      <input type="checkbox" class="ea-theme-switch__checkbox" id="eaThemeToggle" aria-label="Toggle dark or light theme" />
+      <div class="ea-theme-switch__container">
+        <div class="ea-theme-switch__clouds"></div>
+        <div class="ea-theme-switch__stars-container">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545Z" fill="currentColor"></path>
+          </svg>
+        </div>
+        <div class="ea-theme-switch__circle-container">
+          <div class="ea-theme-switch__sun-moon-container">
+            <div class="ea-theme-switch__moon">
+              <div class="ea-theme-switch__spot"></div>
+              <div class="ea-theme-switch__spot"></div>
+              <div class="ea-theme-switch__spot"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </label>
+  </header>
+
   <div class="showcase-wrap">
-    <h1 class="showcase-heading">Best Sellers</h1>
+    <h1 class="showcase-heading" id="best-sellers">Best Sellers</h1>
 
     <div class="carousel-box">
       <button type="button" class="nav-arrow prev" data-target="track-1" aria-label="Scroll left">‹</button>
@@ -497,7 +905,7 @@
       <button type="button" class="nav-arrow next" data-target="track-1" aria-label="Scroll right">›</button>
     </div>
 
-    <div class="section-divider">
+    <div class="section-divider" id="featured-section">
       <span>Explore Our Featured Arrivals</span>
       <h2>Featured</h2>
     </div>
@@ -510,71 +918,45 @@
   </div>
 
   <script>
-    const bestSellers = [
-      {
-        title: "Classic Romance",
-        price: "LKR 750.00",
-        oldPrice: "LKR 950.00",
-        badge: "Up to 20%",
-        img: "./Gemini_Generated_Image_nrmtsanrmtsanrmt.jpeg",
-        url: "./wedding invitation 1/index.html"
-      },
-      {
-        title: "Kandyan Blessings",
-        price: "LKR 500.00",
-        oldPrice: "LKR 650.00",
-        badge: "Up to 20%",
-        img: "./slide-2.jpg",
-        url: "./wedding invitation 2/index.HTML"
-      },
-      {
-        title: "Watercolor Film",
-        price: "LKR 1,000.00",
-        oldPrice: "LKR 1,250.00",
-        badge: "Up to 20%",
-        img: "./slide-3.jpg",
-        url: "./wedding invitation 3/index4.html"
-      },
-      {
-        title: "++++++++++++",
-        price: "LKR ++++++",
-        oldPrice: "LKR ++++++",
-        badge: "Up to 20%",
-        img: "./add the photohere",
-        url: "./add url here"
-      },
-      {
-        title: "++++++++++++++",
-        price: "LKR ++++++",
-        oldPrice: "LKR ++++++",
-        badge: "Up to 20%",
-        img: "./add the photohere",
-        url: "./add url here"
-      },
-      {
-        title: "Pastel Story",
-        price: "LKR 1,100.00",
-        oldPrice: "LKR 1,350.00",
-        badge: "Up to 20%",
-        img: "./add the photohere",
-        url: "./add url here"
-      },
-      {
-        title: "Timeless Rose",
-        price: "LKR 750.00",
-        oldPrice: "LKR 950.00",
-        badge: "Up to 20%",
-        img: "./add the photohere",
-        url: "./add url here"
-      },
-      {
-        title: "Nilame Ceremony",
-        price: "LKR 550.00",
-        oldPrice: "LKR 700.00",
-        badge: "Up to 20%",
-        img: "./slide-2.jpg",
-        url: "./add url here"
+    (function () {
+      const toggle = document.getElementById("eaThemeToggle");
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.documentElement.dataset.theme = isDark ? "dark" : "light";
+        toggle.checked = isDark;
+        try { localStorage.setItem("everafter-theme", isDark ? "dark" : "light"); } catch (e) {}
       }
+      applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+      toggle.addEventListener("change", () => applyTheme(toggle.checked ? "dark" : "light"));
+
+      document.getElementById("eaBackBtn").addEventListener("click", () => {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = "./index.html";
+        }
+      });
+
+      document.getElementById("ea-tab-best").addEventListener("change", (e) => {
+        if (e.target.checked) window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.getElementById("ea-tab-featured").addEventListener("change", (e) => {
+        if (e.target.checked) document.getElementById("featured-section").scrollIntoView({ behavior: "smooth" });
+      });
+      document.getElementById("ea-tab-templates").addEventListener("change", (e) => {
+        if (e.target.checked) window.location.href = "./index.html#design-step";
+      });
+    }());
+
+    const bestSellers = [
+      { title: "Classic Romance", price: "LKR 750.00", oldPrice: "LKR 950.00", badge: "Up to 20%", img: "./Gemini_Generated_Image_nrmtsanrmtsanrmt.jpeg", url: "./wedding invitation 1/index.html" },
+      { title: "Kandyan Blessings", price: "LKR 500.00", oldPrice: "LKR 650.00", badge: "Up to 20%", img: "./slide-2.jpg", url: "./wedding invitation 2/index.HTML" },
+      { title: "Watercolor Film", price: "LKR 1,000.00", oldPrice: "LKR 1,250.00", badge: "Up to 20%", img: "./slide-3.jpg", url: "./wedding invitation 3/index4.html" },
+      { title: "++++++++++++", price: "LKR ++++++", oldPrice: "LKR ++++++", badge: "Up to 20%", img: "./add the photohere", url: "./add url here" },
+      { title: "++++++++++++++", price: "LKR ++++++", oldPrice: "LKR ++++++", badge: "Up to 20%", img: "./add the photohere", url: "./add url here" },
+      { title: "Pastel Story", price: "LKR 1,100.00", oldPrice: "LKR 1,350.00", badge: "Up to 20%", img: "./add the photohere", url: "./add url here" },
+      { title: "Timeless Rose", price: "LKR 750.00", oldPrice: "LKR 950.00", badge: "Up to 20%", img: "./add the photohere", url: "./add url here" },
+      { title: "Nilame Ceremony", price: "LKR 550.00", oldPrice: "LKR 700.00", badge: "Up to 20%", img: "./slide-2.jpg", url: "./add url here" }
     ];
 
     const featuredItems = bestSellers.slice().reverse();
@@ -593,69 +975,36 @@
           ${item.badge ? `<span class="corner-badge">${item.badge}</span>` : ""}
           <div class="holo-ticket-card">
             <div class="holo-notes">♪♪♪♪♪</div>
-            <div class="holo-notes">♪♪♪♪</div>
-            <div class="holo-notes">♪♪♪♪♪</div>
-
-            <div class="holo-header">
-              TICKET
-              <div class="holo-symbol">✁</div>
-            </div>
+            <div class="holo-header">TICKET<div class="holo-symbol">✁</div></div>
             <div class="holo-body">
-              <div class="holo-thumb">
-                <img src="${item.img}" alt="${item.title}" loading="lazy" />
-              </div>
-              <div class="holo-copy">
-                <em>${item.title}</em><br />
-                <strong>${item.price}</strong>
-              </div>
+              <div class="holo-thumb"><img src="${item.img}" alt="${item.title}" loading="lazy" /></div>
+              <div class="holo-copy"><em>${item.title}</em><br /><strong>${item.price}</strong></div>
             </div>
             <div class="holo-footer">
               <div class="holo-number">Pass <span class="holo-bold">#${index + 1}</span></div>
               <div class="holo-barcode"></div>
             </div>
-
             <div class="holo-bg holo-holographic" style="filter: url(#${filterId});"></div>
             <svg class="holo-filter" aria-hidden="true">
               <filter id="${filterId}">
-                <feTurbulence
-                  result="noise"
-                  numOctaves="3"
-                  baseFrequency="0.7"
-                  type="fractalNoise"
-                ></feTurbulence>
-                <feSpecularLighting
-                  in="noise"
-                  result="specular"
-                  lighting-color="#fffffc"
-                  specularExponent="25"
-                  specularConstant="0.8"
-                  surfaceScale="0.15"
-                >
+                <feTurbulence result="noise" numOctaves="3" baseFrequency="0.7" type="fractalNoise"></feTurbulence>
+                <feSpecularLighting in="noise" result="specular" lighting-color="#fffffc" specularExponent="25" specularConstant="0.8" surfaceScale="0.15">
                   <fePointLight z="210" y="100" x="100"></fePointLight>
                 </feSpecularLighting>
-                <feComposite
-                  result="noise2"
-                  operator="in"
-                  in="specular"
-                  in2="SourceGraphic"
-                ></feComposite>
+                <feComposite result="noise2" operator="in" in="specular" in2="SourceGraphic"></feComposite>
                 <feBlend mode="screen" in2="noise2" in="SourceGraphic"></feBlend>
               </filter>
             </svg>
           </div>
-
           <div class="card-meta">
             <div class="card-title">${item.title}</div>
             <div class="card-price">${item.price}</div>
-            <div class="card-sub">
-              ${item.oldPrice ? `<span class="card-old-price">${item.oldPrice}</span>` : ""}
-            </div>
+            <div class="card-sub">${item.oldPrice ? `<span class="card-old-price">${item.oldPrice}</span>` : ""}</div>
           </div>
           <button type="button" class="quick-check-btn">Check Availability</button>
         `;
 
-        const quickBtn = card.querySelector(".quick-check-btn");
-        quickBtn.addEventListener("click", (e) => {
+        card.querySelector(".quick-check-btn").addEventListener("click", (e) => {
           e.preventDefault();
           e.stopPropagation();
           alert(`${item.title} — ${item.price} (Available)`);
@@ -673,10 +1022,7 @@
         const track = document.getElementById(btn.dataset.target);
         if (!track) return;
         const step = Math.max(260, track.clientWidth * 0.75);
-        track.scrollBy({
-          left: btn.classList.contains("next") ? step : -step,
-          behavior: "smooth"
-        });
+        track.scrollBy({ left: btn.classList.contains("next") ? step : -step, behavior: "smooth" });
       });
     });
   </script>

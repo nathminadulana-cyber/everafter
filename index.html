@@ -524,7 +524,43 @@
 
     @media (max-width: 520px) {
       .ea-steps-stack .ea-step-row:nth-child(odd) .scroll-reveal-box,
-      .design-grid .design-card:nth-child(odd) {
+      .design-grid .design-card:nth-child(odd)/* Horizontal row on both desktop and phone (scroll-snap, no clipping) */
+    .design-grid {
+      width: min(1160px, calc(100% - 32px));
+      margin: 14px auto 32px;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 20px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      padding: 12px 4px 28px;
+    }
+
+    .design-grid .design-card {
+      flex: 0 0 320px;
+      width: 320px;
+      margin: 0;
+      scroll-snap-align: start;
+    }
+
+    @media (max-width: 520px) {
+      .design-grid {
+        width: calc(100% - 20px);
+        gap: 14px;
+        padding: 10px 2px 24px;
+      }
+      .design-grid .design-card {
+        flex: 0 0 268px;
+        width: 268px;
+        font-size: 8.5px;
+      }
+      .design-card .ea-ticket { min-height: 420px; }
+      .design-card .ea-t-main { padding: 1.8em 1.7em 2.4em; }
+      .design-card .ea-t-stub { padding: 1.6em 1.7em; min-height: 82px; }
+    } {
         transform: translate3d(-36px, 14px, 0) scale(0.98);
       }
 

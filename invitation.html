@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitation &amp; Item Showcase</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #141218;
+      color: #222222;
+      padding: 28px 16px 56px;
+    }
+
+    .back-link {
+      display: inline-block;
+      color: #ffffff;
+      text-decoration: none;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .showcase-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .showcase-heading {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 18px;
+    }
+
+    .carousel-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .product-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      padding: 18px 8px 24px;
+      scrollbar-width: thin;
+      scrollbar-color: #c5d1dc #23202a;
+    }
+
+    .product-track::-webkit-scrollbar {
+      height: 7px;
+    }
+
+    .product-track::-webkit-scrollbar-track {
+      background: #23202a;
+      border-radius: 999px;
+    }
+
+    .product-track::-webkit-scrollbar-thumb {
+      background: #c5d1dc;
+      border-radius: 999px;
+    }
+
+    .product-card {
+      flex: 0 0 186px;
+      scroll-snap-align: start;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    /*
+     * From Uiverse.io by dexter-st - https://uiverse.io/dexter-st/slippery-bird-76
+     * MIT License, Copyright (c) dexter-st
+     */
+    .holo-ticket-card {
+      --width: 180px;
+      --height: 320px;
+      --perforation-size: 12px;
+      --cutouts-adjust: 70px;
+
+      position: relative;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 0.75rem;
+      grid-template-areas:
+        "header"
+        "body"
+        "footer";
+
+      width: var(--width);
+      height: var(--height);
+      padding: var(--perforation-size) 0;
+
+      font-family: "Inter", sans-serif;
+      font-size: 0.9rem;
+      user-select: none;
+      overflow: hidden;
+
+      filter: drop-shadow(0 2px 1px #00000025) drop-shadow(0 4px 3px #00000025)
+        drop-shadow(0 10px 9px #00000025) drop-shadow(0 20px 20px #00000025)
+        drop-shadow(0 40px 40px #00000025);
+      animation: holo-hover 3s ease infinite;
+      will-change: transform, filter;
+    }
+
+    @keyframes holo-hover {
+      50% {
+        filter: drop-shadow(0 4px 3px #00000015) drop-shadow(0 6px 6px #00000015)
+          drop-shadow(0 16px 14px #00000015) drop-shadow(0 30px 28px #00000015)
+          drop-shadow(0 60px 60px #00000015);
+        transform: translateY(-7px) scale(1.02);
+      }
+    }
+
+    .holo-filter {
+      position: absolute;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .holo-bg {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-color: #fff;
+      mask:
+        radial-gradient(
+          circle at 50% 0,
+          #fff0 calc(var(--perforation-size) - 5px),
+          #000 calc(var(--perforation-size) - 4px)
+        ),
+        radial-gradient(
+          circle at 50% 100%,
+          #fff0 calc(var(--perforation-size) - 5px),
+          #000 calc(var(--perforation-size) - 4px)
+        ),
+        radial-gradient(circle 8px at left center, #000 98%, #0000 100%),
+        radial-gradient(circle 8px at right center, #000 98%, #0000 100%),
+        repeating-linear-gradient(
+          90deg,
+          #000 10px,
+          #000 15px,
+          #0000 16px,
+          #0000 24px
+        );
+      mask-repeat: repeat-x, repeat-x, no-repeat, no-repeat, repeat-x;
+      mask-size:
+        calc(var(--perforation-size) * 2) 100%,
+        calc(var(--perforation-size) * 2) 100%,
+        16px 16px,
+        16px 16px,
+        10px 2px;
+      mask-position:
+        calc(0.5 * var(--perforation-size)) top,
+        calc(0.5 * var(--perforation-size)) bottom,
+        left var(--cutouts-adjust),
+        right var(--cutouts-adjust),
+        0 calc(var(--cutouts-adjust) + 7px);
+      mask-composite: intersect, exclude, add, add;
+    }
+
+    .holo-holographic {
+      background-image: linear-gradient(to bottom, #fe58, 90%, #0002),
+        conic-gradient(
+          at 60% 50%,
+          #ccc,
+          #ff6bfe,
+          #00f9f8,
+          #ddd,
+          #0081fd,
+          #eef0bc,
+          #0081fd,
+          #ff6bfe,
+          #0002,
+          #0081fd,
+          #ddd,
+          #01fefb,
+          #ccc
+        );
+    }
+
+    .holo-holographic::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at 70% 20%, #f0f, #0000),
+        repeating-radial-gradient(circle at 30% 80%, #fff, #f4a 48px, #eeeeee 150px);
+      mix-blend-mode: color-burn;
+    }
+
+    .holo-holographic::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(to bottom, #f205, #f00, #0f0, #f205);
+      mix-blend-mode: difference;
+      animation: holo-bg-pos 3s ease-in-out infinite alternate;
+      background-position: 0 0;
+      background-size: 100% 300%;
+      background-repeat: repeat;
+    }
+
+    @keyframes holo-bg-pos {
+      to {
+        background-position: 0 500px;
+      }
+    }
+
+    .holo-header {
+      position: relative;
+      grid-area: header;
+      margin: 0 8px;
+      text-align: center;
+      z-index: 2;
+      font-family: "Impact", sans-serif;
+      font-size: 2.1rem;
+      letter-spacing: 2px;
+      color: #ffffff9f;
+      text-shadow: 0 0 0 #000;
+      -webkit-text-stroke: #fff 0.5px;
+      mix-blend-mode: difference;
+    }
+
+    .holo-body {
+      position: relative;
+      grid-area: body;
+      margin: 0 0.9em;
+      padding: 0.45em;
+      font-weight: 400;
+      color: #111;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .holo-thumb {
+      width: 100%;
+      height: 82px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .holo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .holo-copy {
+      font-size: 0.78rem;
+      line-height: 1.3;
+    }
+
+    .holo-footer {
+      position: relative;
+      grid-area: footer;
+      z-index: 2;
+      margin: 0 1em 0.75em 1em;
+    }
+
+    .holo-number {
+      margin-bottom: 0.5rem;
+      text-align: center;
+      border-radius: 999px 0;
+      color: #000;
+      font-weight: 300;
+      font-size: 0.85rem;
+    }
+
+    .holo-number .holo-bold {
+      font-weight: 700;
+    }
+
+    .holo-barcode {
+      justify-self: center;
+      width: 0;
+      height: 26px;
+      box-shadow:
+        0px 0 0 1px #000,
+        5px 0 0 1px #000,
+        7px 0 0 1px #000,
+        11px 0 0 1px #000,
+        15px 0 0 1px #000,
+        16px 0 0 1px #000,
+        22px 0 0 1px #000,
+        27px 0 0 1px #000,
+        30px 0 0 1px #000,
+        35px 0 0 1px #000,
+        36px 0 0 1px #000,
+        39px 0 0 1px #000,
+        43px 0 0 1px #000,
+        47px 0 0 1px #000,
+        50px 0 0 1px #000,
+        55px 0 0 1px #000,
+        59px 0 0 1px #000,
+        60px 0 0 1px #000,
+        64px 0 0 1px #000,
+        69px 0 0 1px #000,
+        70px 0 0 1px #000,
+        74px 0 0 1px #000;
+      transform: translateX(37px);
+    }
+
+    .holo-symbol {
+      position: absolute;
+      top: 1.3em;
+      right: 0px;
+      rotate: 185deg;
+      font-size: 1.1em;
+      color: #fff;
+      line-height: 0.5;
+      opacity: 0.2;
+    }
+
+    .holo-notes {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-size: 4rem;
+      color: #e7e7e7;
+      mix-blend-mode: color-burn;
+      transform: translateY(20%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .holo-notes:nth-child(2) {
+      transform: translateY(40%);
+    }
+
+    .holo-notes:nth-child(3) {
+      transform: translateY(60%);
+    }
+
+    .corner-badge {
+      position: absolute;
+      top: 14px;
+      right: 4px;
+      background: #9e1b24;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 4px;
+      line-height: 1.2;
+      z-index: 4;
+    }
+
+    .quick-check-btn {
+      background: rgba(255, 255, 255, 0.94);
+      color: #222222;
+      border: 1px solid #d7dde3;
+      border-radius: 4px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .card-meta {
+      padding: 4px 4px 6px;
+      text-align: center;
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .card-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+
+    .card-price {
+      font-size: 12px;
+      font-weight: 700;
+      color: #5cd6ff;
+      margin-bottom: 3px;
+    }
+
+    .card-sub {
+      font-size: 10.5px;
+      color: #b7b3c4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .card-old-price {
+      text-decoration: line-through;
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 38%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid #dce3ea;
+      background: rgba(255, 255, 255, 0.95);
+      color: #333333;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+      z-index: 5;
+    }
+
+    .nav-arrow:hover {
+      background: #f0f4f8;
+    }
+
+    .nav-arrow.prev {
+      left: 6px;
+    }
+
+    .nav-arrow.next {
+      right: 6px;
+    }
+
+    .section-divider {
+      margin: 42px 0 18px;
+      text-align: center;
+    }
+
+    .section-divider span {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #5cd6ff;
+      margin-bottom: 4px;
+    }
+
+    .section-divider h2 {
+      font-size: 22px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    @media (max-width: 600px) {
+      .product-card {
+        flex: 0 0 166px;
+      }
+
+      .holo-ticket-card {
+        --width: 162px;
+        --height: 295px;
+      }
+
+      .nav-arrow {
+        width: 28px;
+        height: 28px;
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="back-link" href="./index.html">← Back to Main Site</a>
+  <div class="showcase-wrap">
+    <h1 class="showcase-heading">Best Sellers</h1>
+
+    <div class="carousel-box">
+      <button type="button" class="nav-arrow prev" data-target="track-1" aria-label="Scroll left">‹</button>
+      <div class="product-track" id="track-1"></div>
+      <button type="button" class="nav-arrow next" data-target="track-1" aria-label="Scroll right">›</button>
+    </div>
+
+    <div class="section-divider">
+      <span>Explore Our Featured Arrivals</span>
+      <h2>Featured</h2>
+    </div>
+
+    <div class="carousel-box">
+      <button type="button" class="nav-arrow prev" data-target="track-2" aria-label="Scroll left">‹</button>
+      <div class="product-track" id="track-2"></div>
+      <button type="button" class="nav-arrow next" data-target="track-2" aria-label="Scroll right">›</button>
+    </div>
+  </div>
+
+  <script>
+    const bestSellers = [
+      {
+        title: "Classic Romance",
+        price: "LKR 750.00",
+        oldPrice: "LKR 950.00",
+        badge: "Up to 20%",
+        img: "./Gemini_Generated_Image_nrmtsanrmtsanrmt.jpeg",
+        url: "./wedding invitation 1/index.html"
+      },
+      {
+        title: "Kandyan Blessings",
+        price: "LKR 500.00",
+        oldPrice: "LKR 650.00",
+        badge: "Up to 20%",
+        img: "./slide-2.jpg",
+        url: "./wedding invitation 2/index.HTML"
+      },
+      {
+        title: "Watercolor Film",
+        price: "LKR 1,000.00",
+        oldPrice: "LKR 1,250.00",
+        badge: "Up to 20%",
+        img: "./slide-3.jpg",
+        url: "./wedding invitation 3/index4.html"
+      },
+      {
+        title: "++++++++++++",
+        price: "LKR ++++++",
+        oldPrice: "LKR ++++++",
+        badge: "Up to 20%",
+        img: "./add the photohere",
+        url: "./add url here"
+      },
+      {
+        title: "++++++++++++++",
+        price: "LKR ++++++",
+        oldPrice: "LKR ++++++",
+        badge: "Up to 20%",
+        img: "./add the photohere",
+        url: "./add url here"
+      },
+      {
+        title: "Pastel Story",
+        price: "LKR 1,100.00",
+        oldPrice: "LKR 1,350.00",
+        badge: "Up to 20%",
+        img: "./add the photohere",
+        url: "./add url here"
+      },
+      {
+        title: "Timeless Rose",
+        price: "LKR 750.00",
+        oldPrice: "LKR 950.00",
+        badge: "Up to 20%",
+        img: "./add the photohere",
+        url: "./add url here"
+      },
+      {
+        title: "Nilame Ceremony",
+        price: "LKR 550.00",
+        oldPrice: "LKR 700.00",
+        badge: "Up to 20%",
+        img: "./slide-2.jpg",
+        url: "./add url here"
+      }
+    ];
+
+    const featuredItems = bestSellers.slice().reverse();
+
+    function renderTrack(trackId, list) {
+      const track = document.getElementById(trackId);
+      if (!track) return;
+
+      list.forEach((item, index) => {
+        const filterId = `ea-holo-bump-${trackId}-${index}`;
+        const card = document.createElement("a");
+        card.className = "product-card";
+        card.href = item.url;
+
+        card.innerHTML = `
+          ${item.badge ? `<span class="corner-badge">${item.badge}</span>` : ""}
+          <div class="holo-ticket-card">
+            <div class="holo-notes">♪♪♪♪♪</div>
+            <div class="holo-notes">♪♪♪♪</div>
+            <div class="holo-notes">♪♪♪♪♪</div>
+
+            <div class="holo-header">
+              TICKET
+              <div class="holo-symbol">✁</div>
+            </div>
+            <div class="holo-body">
+              <div class="holo-thumb">
+                <img src="${item.img}" alt="${item.title}" loading="lazy" />
+              </div>
+              <div class="holo-copy">
+                <em>${item.title}</em><br />
+                <strong>${item.price}</strong>
+              </div>
+            </div>
+            <div class="holo-footer">
+              <div class="holo-number">Pass <span class="holo-bold">#${index + 1}</span></div>
+              <div class="holo-barcode"></div>
+            </div>
+
+            <div class="holo-bg holo-holographic" style="filter: url(#${filterId});"></div>
+            <svg class="holo-filter" aria-hidden="true">
+              <filter id="${filterId}">
+                <feTurbulence
+                  result="noise"
+                  numOctaves="3"
+                  baseFrequency="0.7"
+                  type="fractalNoise"
+                ></feTurbulence>
+                <feSpecularLighting
+                  in="noise"
+                  result="specular"
+                  lighting-color="#fffffc"
+                  specularExponent="25"
+                  specularConstant="0.8"
+                  surfaceScale="0.15"
+                >
+                  <fePointLight z="210" y="100" x="100"></fePointLight>
+                </feSpecularLighting>
+                <feComposite
+                  result="noise2"
+                  operator="in"
+                  in="specular"
+                  in2="SourceGraphic"
+                ></feComposite>
+                <feBlend mode="screen" in2="noise2" in="SourceGraphic"></feBlend>
+              </filter>
+            </svg>
+          </div>
+
+          <div class="card-meta">
+            <div class="card-title">${item.title}</div>
+            <div class="card-price">${item.price}</div>
+            <div class="card-sub">
+              ${item.oldPrice ? `<span class="card-old-price">${item.oldPrice}</span>` : ""}
+            </div>
+          </div>
+          <button type="button" class="quick-check-btn">Check Availability</button>
+        `;
+
+        const quickBtn = card.querySelector(".quick-check-btn");
+        quickBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          alert(`${item.title} — ${item.price} (Available)`);
+        });
+
+        track.appendChild(card);
+      });
+    }
+
+    renderTrack("track-1", bestSellers);
+    renderTrack("track-2", featuredItems);
+
+    document.querySelectorAll(".nav-arrow").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const track = document.getElementById(btn.dataset.target);
+        if (!track) return;
+        const step = Math.max(260, track.clientWidth * 0.75);
+        track.scrollBy({
+          left: btn.classList.contains("next") ? step : -step,
+          behavior: "smooth"
+        });
+      });
+    });
+  </script>
+</body>
+</html>

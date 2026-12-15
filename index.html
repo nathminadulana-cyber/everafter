@@ -2966,6 +2966,29 @@
         navInvitationRadio.addEventListener("change", function () {
           if (navInvitationRadio.checked) showDesignStep(true);
         });
+        if (navInvitationRadio) {
+  navInvitationRadio.addEventListener("change", function () {
+    if (navInvitationRadio.checked) {
+      if (typeof window.runWithCobraLoader === "function") {
+        window.runWithCobraLoader("./invitation.html");
+      } else {
+        window.location.href = "./invitation.html";
+      }
+    }
+  });
+}
+
+if (templatesNavLink) {
+  templatesNavLink.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (navInvitationRadio) navInvitationRadio.checked = true;
+    if (typeof window.runWithCobraLoader === "function") {
+      window.runWithCobraLoader("./invitation.html");
+    } else {
+      window.location.href = "./invitation.html";
+    }
+  });
+}
       }
       if (templatesNavLink) {
         templatesNavLink.addEventListener("click", function (e) {

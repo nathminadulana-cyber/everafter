@@ -33,13 +33,15 @@
     .hero-slideshow {
       position: relative;
       width: 100%;
-      height: min(64vh, 540px);
-      min-height: 280px;
+      height: min(74vh, 660px);
+      min-height: 320px;
       border-radius: 0;
       overflow: hidden;
       border: 0;
       background: var(--surface);
       box-shadow: none;
+      transform: scale(1.06);
+      transform-origin: center center;
     }
 
     .hero-slide {
@@ -123,479 +125,281 @@
     }
 
     /*
-     * From Uiverse.io by NK2552003 - https://uiverse.io/NK2552003/chatty-eel-90
-     * MIT License, Copyright (c) Rafa - https://codepen.io/RAFA3L/pen/ZYbabEa, NK2552003 (Nitish)
+     * From Uiverse.io by om_5409 - https://uiverse.io/om_5409/tiny-vampirebat-64
+     * MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati), om_5409 (Om Vishwakarma)
      */
-    .ea-luminous-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-      align-items: stretch;
-    }
-
-    @media (max-width: 900px) {
-      .ea-luminous-grid {
-        grid-template-columns: 1fr;
-        justify-items: center;
-      }
-    }
-
-    .luminous-card-container {
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-      margin: 0;
-      padding: 28px 16px;
-      --sz: clamp(14px, 1.35vw, 18px);
-      font-size: var(--sz);
-      display: grid;
-      place-items: center;
-      width: 100%;
-      max-width: 360px;
-      background: #1e1e1e;
-      background: radial-gradient(circle at 50% 30%, #2a2a2a 0%, #131313 64%);
-      font-family: "Aeonik Pro Regular", sans-serif;
-      min-height: 90px;
-      overflow: hidden;
-      min-width: 0;
-      border-radius: 20px;
-    }
-
-    .luminous-card-container * {
-      box-sizing: border-box;
-    }
-
-    .luminous-card {
-      position: relative;
-      background: radial-gradient(circle at 50% 0%, #3a3a3a 0%, #1a1a1a 64%);
-      box-shadow:
-        inset 0 1.01rem 0.2rem -1rem #fff0,
-        inset 0 -1.01rem 0.2rem -1rem #0000,
-        0 -1.02rem 0.2rem -1rem #fff0,
-        0 1rem 0.2rem -1rem #0000,
-        0 0 0 1px #fff3,
-        0 4px 4px 0 #0004,
-        0 0 0 1px #333;
-      width: 18rem;
-      max-width: 100%;
-      height: 24rem;
-      border-radius: 1.8rem;
-      color: #fff;
-      padding: 1rem;
+    .ea-steps-stack {
       display: flex;
       flex-direction: column;
-      justify-content: end;
-      cursor: pointer;
-      transition:
-        all 0.4s ease-in-out,
-        translate 0.4s ease-out;
+      gap: 36px;
     }
 
-    .luminous-card::before {
-      content: "";
-      display: block;
-      --offset: 1rem;
-      width: calc(100% + 2 * var(--offset));
-      height: calc(100% + 2 * var(--offset));
-      position: absolute;
-      left: calc(-1 * var(--offset));
-      right: calc(-1 * var(--offset));
-      top: calc(-1 * var(--offset));
-      bottom: calc(-1 * var(--offset));
-      margin: auto;
-      box-shadow: inset 0 0 0px 0.06rem #fff2;
-      border-radius: 2.6rem;
-      --ax: 4rem;
-      clip-path: polygon(
-        var(--ax) 0,
-        0 0,
-        0 var(--ax),
-        var(--ax) var(--ax),
-        var(--ax) calc(100% - var(--ax)),
-        0 calc(100% - var(--ax)),
-        0 100%,
-        var(--ax) 100%,
-        var(--ax) calc(100% - var(--ax)),
-        calc(100% - var(--ax)) calc(100% - var(--ax)),
-        calc(100% - var(--ax)) 100%,
-        100% 100%,
-        100% calc(100% - var(--ax)),
-        calc(100% - var(--ax)) calc(100% - var(--ax)),
-        calc(100% - var(--ax)) var(--ax),
-        100% var(--ax),
-        100% 0,
-        calc(100% - var(--ax)) 0,
-        calc(100% - var(--ax)) var(--ax),
-        var(--ax) var(--ax)
-      );
-      transition: all 0.4s ease-in-out;
-    }
-
-    .luminous-card:hover {
-      translate: 0 -0.2rem;
-    }
-
-    .luminous-card:hover::before {
-      --offset: 0.5rem;
-      --ax: 8rem;
-      border-radius: 2.2rem;
-      box-shadow: inset 0 0 0 0.08rem #fff1;
-    }
-
-    .luminous-light-layer {
-      position: absolute;
-      left: 0;
-      top: 0;
-      height: 100%;
+    .ea-step-row {
+      display: flex;
       width: 100%;
+    }
+
+    .ea-step-row.is-left {
+      justify-content: flex-start;
+    }
+
+    .ea-step-row.is-right {
+      justify-content: flex-end;
+    }
+
+    .ea-vb-parent {
+      width: 290px;
+      height: 300px;
+      perspective: 1000px;
+      position: relative;
+    }
+
+    .ea-vb-card {
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #fc466b 0%, #3f5efb 100%);
+      transition: all 0.5s ease-in-out;
       transform-style: preserve-3d;
-      perspective: 400px;
-      pointer-events: none;
-    }
-
-    .luminous-slit {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      margin: auto;
-      width: 64%;
-      height: 1.2rem;
-      transform: rotateX(-76deg);
-      background: #121212;
-      box-shadow: 0 0 4px 0 #fff0;
-      transition: all 0.4s ease-in-out;
-    }
-
-    .luminous-lumen {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      margin: auto;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      perspective: 400px;
-      opacity: 0;
-      transition: opacity 0.4s ease-in-out;
-    }
-
-    .luminous-lumen .min {
-      width: 70%;
-      height: 3rem;
-      background: linear-gradient(#fff0, #fffa);
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      bottom: 2.5rem;
-      margin: auto;
-      transform: rotateX(-42deg);
-      opacity: 0.4;
-    }
-
-    .luminous-lumen .mid {
-      width: 74%;
-      height: 13rem;
-      background: linear-gradient(#fff0, #fffa);
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      bottom: 10em;
-      margin: auto;
-      transform: rotateX(-42deg);
-      filter: blur(1rem);
-      opacity: 0.8;
-      border-radius: 100% 100% 0 0;
-    }
-
-    .luminous-lumen .hi {
-      width: 50%;
-      height: 13rem;
-      background: linear-gradient(#fff0, #fffa);
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      bottom: 12em;
-      margin: auto;
-      transform: rotateX(22deg);
-      filter: blur(1rem);
-      opacity: 0.6;
-      border-radius: 100% 100% 0 0;
-    }
-
-    .luminous-darken {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      margin: auto;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      perspective: 400px;
-      transition: opacity 0.4s ease-in-out;
-      opacity: 0.5;
-    }
-
-    .luminous-darken > * {
-      transition: opacity 0.4s ease-in-out;
-    }
-
-    .luminous-darken .sl {
-      width: 64%;
-      height: 10rem;
-      background: linear-gradient(#000, #0000);
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 9.6em;
-      bottom: 0;
-      margin: auto;
-      filter: blur(0.2rem);
-      opacity: 0.1;
-      border-radius: 0 0 100% 100%;
-      transform: rotateX(-22deg);
-    }
-
-    .luminous-darken .ll {
-      width: 62%;
-      height: 10rem;
-      background: linear-gradient(#000a, #0000);
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 11em;
-      bottom: 0;
-      margin: auto;
-      filter: blur(0.8rem);
-      opacity: 0.4;
-      border-radius: 0 0 100% 100%;
-      transform: rotateX(22deg);
-    }
-
-    .luminous-darken .slt {
-      width: 0.5rem;
-      height: 4rem;
-      background: linear-gradient(#0005, #0000);
-      position: absolute;
-      left: 0;
-      right: 11.5rem;
-      top: 3.9em;
-      bottom: 0;
-      margin: auto;
-      opacity: 0.6;
-      border-radius: 0 0 100% 100%;
-      transform: skewY(42deg);
-    }
-
-    .luminous-darken .srt {
-      width: 0.5rem;
-      height: 4rem;
-      background: linear-gradient(#0005, #0000);
-      position: absolute;
-      right: 0;
-      left: 11.5rem;
-      top: 3.9em;
-      bottom: 0;
-      margin: auto;
-      opacity: 0.6;
-      border-radius: 0 0 100% 100%;
-      transform: skewY(-42deg);
-    }
-
-    .luminous-content {
+      box-shadow:
+        rgba(37, 5, 71, 0) 40px 50px 25px -40px,
+        rgba(34, 5, 71, 0.2) 0px 25px 25px -5px;
       position: relative;
       z-index: 1;
     }
 
-    .luminous-icon {
+    .ea-vb-glass {
+      transform-style: preserve-3d;
       position: absolute;
-      top: -13rem;
-      left: 0;
-      right: 0;
-      margin: auto;
-      width: fit-content;
-      filter: drop-shadow(0 -1.2rem 1px transparent);
-      transition: filter 0.4s ease-in-out;
+      inset: 8px;
+      border-radius: 55px;
+      border-top-right-radius: 100%;
+      background: linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.349) 0%,
+        rgba(255, 255, 255, 0.815) 100%
+      );
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      transform: translate3d(0px, 0px, 25px);
+      border-left: 1px solid white;
+      border-bottom: 1px solid white;
+      transition: all 0.5s ease-in-out;
     }
 
-    .luminous-bottom {
+    .ea-vb-content {
+      padding: 100px 60px 0px 30px;
+      transform: translate3d(0, 0, 26px);
       position: relative;
+      z-index: 10;
     }
 
-    .luminous-title {
-      margin: 0;
-      margin-bottom: 1rem;
-      font-size: 1.2rem;
+    .ea-vb-content .ea-vb-title {
+      display: block;
       color: #fff;
-      font-weight: normal;
+      font-weight: 900;
+      font-size: 20px;
     }
 
-    .luminous-description {
-      margin: 0;
-      padding-bottom: 0.6rem;
-      color: #aaa;
-      font-size: 0.72rem;
-      line-height: 1.45;
-      font-weight: 100;
-      border-bottom: 1px solid #fff1;
-      max-width: 62%;
+    .ea-vb-content .ea-vb-text {
+      display: block;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 15px;
+      margin-top: 20px;
     }
 
-    .luminous-toggle-input {
-      display: none;
+    .ea-vb-bottom {
+      padding: 10px 12px;
+      transform-style: preserve-3d;
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transform: translate3d(0, 0, 26px);
+      z-index: 10;
     }
 
-    .luminous-toggle {
+    .ea-vb-social-buttons-container {
+      display: flex;
+      gap: 10px;
+      transform-style: preserve-3d;
+    }
+
+    .ea-vb-social-buttons-container .ea-vb-social-button {
+      width: 30px;
+      aspect-ratio: 1;
+      padding: 5px;
+      background: rgb(255, 255, 255);
+      border-radius: 50%;
+      border: none;
+      display: grid;
+      place-content: center;
+      box-shadow: rgba(28, 5, 71, 0.5) 0px 7px 5px -5px;
+      cursor: pointer;
+      transition:
+        transform 0.2s ease-in-out,
+        box-shadow 0.2s ease-in-out,
+        background 0.2s ease-in-out;
+    }
+
+    .ea-vb-social-buttons-container .ea-vb-social-button:first-child {
+      transition-delay: 0.05s;
+    }
+
+    .ea-vb-social-buttons-container .ea-vb-social-button:nth-child(2) {
+      transition-delay: 0.1s;
+    }
+
+    .ea-vb-social-buttons-container .ea-vb-social-button:nth-child(3) {
+      transition-delay: 0.15s;
+    }
+
+    .ea-vb-social-buttons-container .ea-vb-social-button .ea-vb-svg {
+      width: 15px;
+      fill: #3f5efb;
+    }
+
+    .ea-vb-social-buttons-container .ea-vb-social-button:hover {
+      background: black;
+      transform: scale(1.1) translate3d(0, 0, 40px);
+      box-shadow: rgba(34, 5, 71, 0.4) -5px 15px 10px 0px;
+    }
+
+    .ea-vb-social-buttons-container .ea-vb-social-button:hover .ea-vb-svg {
+      fill: white;
+    }
+
+    .ea-vb-social-buttons-container .ea-vb-social-button:active {
+      background: rgb(136, 0, 255);
+      transform: scale(1.05) translate3d(0, 0, 30px);
+    }
+
+    .ea-vb-social-buttons-container .ea-vb-social-button:active .ea-vb-svg {
+      fill: black;
+    }
+
+    .ea-vb-logo {
       position: absolute;
       right: 0;
-      bottom: 0;
-      height: 2rem;
-      width: 4.8rem;
-      border-radius: 0.6rem;
-      background: #000;
-      box-shadow:
-        inset 0 -8px 8px 0.3rem #0004,
-        inset 0 0 1px 0.3rem #ddd,
-        inset 0 -2px 1px 0.3rem #fff,
-        inset 0 1px 2px 0.3rem #0006,
-        inset 0 0 1px 0.8rem #aaa;
-      cursor: pointer;
-      transition: all 0.4s ease-in-out;
+      top: 0;
+      transform-style: preserve-3d;
+      z-index: 5;
     }
 
-    .luminous-toggle::before {
-      content: "";
+    .ea-vb-logo .ea-vb-circle {
       display: block;
       position: absolute;
-      left: 0;
-      right: 0;
+      aspect-ratio: 1;
+      border-radius: 50%;
       top: 0;
-      bottom: 0;
-      margin: auto;
-      width: 3.4rem;
-      height: 0.68rem;
-      border-radius: 0.2rem;
-      background: #000;
-      transition: all 0.4s ease-in-out;
-    }
-
-    .luminous-handle {
-      position: absolute;
-      top: 0;
-      bottom: 0.04rem;
-      margin: auto;
-      left: 0.68rem;
-      width: 40%;
-      height: 30%;
-      background: #aaa;
-      border-radius: 0.2rem;
-      box-shadow:
-        inset 0 1px 4px 0 #fff,
-        inset 0 -1px 1px 0 #000a,
-        0 0 1px 1px #0003,
-        1px 3px 6px 1px #000a;
-      transition: all 0.4s ease-in-out;
-      pointer-events: none;
-    }
-
-    .luminous-toggle-input:checked
-      ~ .luminous-content
-      .luminous-toggle
-      .luminous-handle {
-      transform: translateX(1.58rem);
-    }
-
-    .luminous-toggle-label {
-      pointer-events: none;
-      text-align: center;
-      position: absolute;
-      left: 0;
       right: 0;
-      margin: auto;
-      bottom: calc(100% + 0.4rem);
-      font-size: 0.6rem;
-      font-weight: 100;
-      color: #999;
-      opacity: 0;
-      transition: opacity 0.4s ease-in-out;
+      box-shadow: rgba(100, 100, 111, 0.2) -10px 10px 20px 0px;
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      background: rgba(255, 255, 255, 0.233);
+      transition: all 0.5s ease-in-out;
     }
 
-    .luminous-toggle:hover .luminous-toggle-label {
-      opacity: 1;
+    .ea-vb-logo .ea-vb-circle1 {
+      width: 170px;
+      transform: translate3d(0, 0, 20px);
+      top: 8px;
+      right: 8px;
     }
 
-    .luminous-toggle:not(
-        .luminous-toggle-input:checked ~ .luminous-content .luminous-toggle
-      ):hover
-      .luminous-handle {
-      transform: translateX(0.2rem);
+    .ea-vb-logo .ea-vb-circle2 {
+      width: 140px;
+      transform: translate3d(0, 0, 40px);
+      top: 10px;
+      right: 10px;
+      -webkit-backdrop-filter: blur(1px);
+      backdrop-filter: blur(1px);
+      transition-delay: 0.1s;
     }
 
-    .luminous-toggle-input:checked ~ .luminous-card {
+    .ea-vb-logo .ea-vb-circle3 {
+      width: 110px;
+      transform: translate3d(0, 0, 60px);
+      top: 17px;
+      right: 17px;
+      transition-delay: 0.2s;
+    }
+
+    .ea-vb-logo .ea-vb-circle4 {
+      width: 80px;
+      transform: translate3d(0, 0, 80px);
+      top: 23px;
+      right: 23px;
+      transition-delay: 0.3s;
+    }
+
+    .ea-vb-logo .ea-vb-circle5 {
+      width: 50px;
+      transform: translate3d(0, 0, 100px);
+      top: 30px;
+      right: 30px;
+      display: grid;
+      place-content: center;
+      transition-delay: 0.4s;
+    }
+
+    .ea-vb-logo .ea-vb-circle5 .ea-vb-svg {
+      width: 20px;
+      fill: white;
+    }
+
+    .ea-vb-parent:hover .ea-vb-card {
+      transform: rotate3d(1, 1, 0, 30deg);
       box-shadow:
-        inset 0 1.01rem 0.1rem -1rem #fffa,
-        inset 0 -4rem 3rem -3rem #000a,
-        0 -1.02rem 0.2rem -1rem #fffa,
-        0 1rem 0.2rem -1rem #000,
-        0 0 0 1px #fff2,
-        0 4px 4px 0 #0004,
-        0 0 0 1px #333;
+        rgba(28, 5, 71, 0.3) 30px 50px 25px -40px,
+        rgba(28, 5, 71, 0.3) 0px 25px 30px 0px;
     }
 
-    .luminous-toggle-input:checked ~ .luminous-card .luminous-slit {
-      background: #fff;
-      box-shadow: 0 0 4px 0 #fff;
+    .ea-vb-parent:hover .ea-vb-card .ea-vb-bottom .ea-vb-social-buttons-container .ea-vb-social-button {
+      transform: translate3d(0, 0, 50px);
+      box-shadow: rgba(34, 5, 71, 0.2) -5px 20px 10px 0px;
     }
 
-    .luminous-toggle-input:checked ~ .luminous-card .luminous-lumen {
-      opacity: 0.5;
+    .ea-vb-parent:hover .ea-vb-card .ea-vb-logo .ea-vb-circle2 {
+      transform: translate3d(0, 0, 60px);
+      background: rgba(255, 255, 255, 0.3);
     }
 
-    .luminous-toggle-input:checked ~ .luminous-card .luminous-darken {
-      opacity: 0.8;
+    .ea-vb-parent:hover .ea-vb-card .ea-vb-logo .ea-vb-circle3 {
+      transform: translate3d(0, 0, 80px);
+      background: rgba(255, 255, 255, 0.4);
     }
 
-    .luminous-toggle-input:checked ~ .luminous-card .luminous-darken .sl {
-      opacity: 0.2;
+    .ea-vb-parent:hover .ea-vb-card .ea-vb-logo .ea-vb-circle4 {
+      transform: translate3d(0, 0, 100px);
+      background: rgba(255, 255, 255, 0.5);
     }
 
-    .luminous-toggle-input:checked ~ .luminous-card .luminous-darken .ll {
-      opacity: 1;
+    .ea-vb-parent:hover .ea-vb-card .ea-vb-logo .ea-vb-circle5 {
+      transform: translate3d(0, 0, 120px);
+      background: rgba(255, 255, 255, 0.6);
     }
 
-    .luminous-toggle-input:checked ~ .luminous-card .luminous-darken .slt {
-      opacity: 1;
+    @media (max-width: 600px) {
+      .ea-vb-parent {
+        width: 250px;
+        height: 280px;
+      }
+      .ea-vb-content {
+        padding: 80px 40px 0px 20px;
+      }
+      .ea-vb-content .ea-vb-title {
+        font-size: 18px;
+      }
+      .ea-vb-content .ea-vb-text {
+        font-size: 13px;
+        margin-top: 15px;
+      }
     }
 
-    .luminous-toggle-input:checked ~ .luminous-card .luminous-darken .srt {
-      opacity: 1;
-    }
-
-    .luminous-toggle-input:checked ~ .luminous-card .luminous-icon {
-      filter: drop-shadow(0 -1.2rem 2px #0003) brightness(1.64);
-    }
-
-    .luminous-toggle-input:checked ~ .luminous-card .luminous-toggle::before {
-      background: #fffc;
-      box-shadow: 0 0 0.3rem 0.2rem #fff7;
-    }
-
-    .luminous-toggle-input:checked ~ .luminous-card .luminous-handle {
-      box-shadow:
-        inset 0 1px 12px 0 #fff,
-        inset 0 -1px 1px 0 #fffa,
-        0 0 2px 1px #4443,
-        1px 3px 6px 1px #0004;
-    }
-
-    /* Scroll Reveal States for Boxes */
+    /* Scroll Reveal States for Boxes (enter & exit on scroll) */
     .scroll-reveal-box {
       opacity: 0;
       transform: translateY(34px) scale(0.97);
@@ -603,9 +407,17 @@
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .ea-step-row.is-left .scroll-reveal-box {
+      transform: translateX(-64px) scale(0.97);
+    }
+
+    .ea-step-row.is-right .scroll-reveal-box {
+      transform: translateX(64px) scale(0.97);
+    }
+
     .scroll-reveal-box.is-revealed {
       opacity: 1;
-      transform: translateY(0) scale(1);
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
     .live-preview-intro {
@@ -678,7 +490,6 @@
       background-attachment: scroll;
       background-repeat: no-repeat;
       font: 15px/1.5 "Segoe UI", Arial, sans-serif;
-      overflow-x: clip;
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
@@ -759,21 +570,103 @@
       border: 0;
       background: transparent;
     }
-    .nav-link {
-      min-width: 78px;
-      padding: 6px 14px;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      color: var(--ink);
-      background: var(--surface);
-      font-size: 13px;
-      font-weight: 600;
-      text-align: center;
-      text-decoration: none;
-      transition: color .2s ease, background .2s ease, border-color .2s ease;
+
+    /*
+     * From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/slimy-chipmunk-97
+     * MIT License, Copyright (c) chase2k25 (chandu.exe)
+     */
+    .ea-glass-radio-group {
+      --bg: rgba(255, 255, 255, 0.06);
+      --text: var(--ink);
+
+      display: flex;
+      position: relative;
+      background: var(--bg);
+      border-radius: 1rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow:
+        inset 1px 1px 4px rgba(255, 255, 255, 0.2),
+        inset -1px -1px 6px rgba(0, 0, 0, 0.3),
+        0 4px 12px rgba(0, 0, 0, 0.15);
+      overflow: hidden;
+      width: fit-content;
     }
-    .nav-link:hover { color: var(--wine); border-color: var(--wine); }
-    .nav-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+    .ea-glass-radio-group input {
+      display: none;
+    }
+
+    .ea-glass-radio-group label {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 80px;
+      font-size: 14px;
+      padding: 0.65rem 1.25rem;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: var(--text);
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      transition: color 0.3s ease-in-out;
+    }
+
+    .ea-glass-radio-group label:hover {
+      color: var(--wine);
+    }
+
+    .ea-glass-radio-group input:checked + label {
+      color: #fff;
+    }
+
+    .ea-glass-glider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: calc(100% / 4);
+      border-radius: 1rem;
+      z-index: 1;
+      transition:
+        transform 0.5s cubic-bezier(0.37, 1.95, 0.66, 0.56),
+        background 0.4s ease-in-out,
+        box-shadow 0.4s ease-in-out;
+    }
+
+    #ea-nav-home:checked ~ .ea-glass-glider {
+      transform: translateX(0%);
+      background: linear-gradient(135deg, #c0c0c055, #e0e0e0);
+      box-shadow:
+        0 0 18px rgba(192, 192, 192, 0.5),
+        0 0 10px rgba(255, 255, 255, 0.4) inset;
+    }
+
+    #ea-nav-about:checked ~ .ea-glass-glider {
+      transform: translateX(100%);
+      background: linear-gradient(135deg, #ffd70055, #ffcc00);
+      box-shadow:
+        0 0 18px rgba(255, 215, 0, 0.5),
+        0 0 10px rgba(255, 235, 150, 0.4) inset;
+    }
+
+    #ea-nav-contact:checked ~ .ea-glass-glider {
+      transform: translateX(200%);
+      background: linear-gradient(135deg, #d0e7ff55, #a0d8ff);
+      box-shadow:
+        0 0 18px rgba(160, 216, 255, 0.5),
+        0 0 10px rgba(200, 240, 255, 0.4) inset;
+    }
+
+    #ea-nav-invitation:checked ~ .ea-glass-glider {
+      transform: translateX(300%);
+      background: linear-gradient(135deg, #ffd70055, #ffcc00);
+      box-shadow:
+        0 0 18px rgba(255, 215, 0, 0.5),
+        0 0 10px rgba(255, 235, 150, 0.4) inset;
+    }
 
     .header-actions {
       display: flex;
@@ -1005,8 +898,8 @@
     h1 { margin: 0; font-size: clamp(36px, 5vw, 56px); letter-spacing: -.035em; }
     .intro-copy { margin: 13px auto 0; color: var(--muted); }
     .design-grid {
-      width: min(1000px, calc(100% - 40px));
-      max-width: 1000px;
+      width: min(1000px, calc(80% - 40px));
+      max-width: 800x;
       margin: 10px auto 30px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1086,7 +979,6 @@
       padding: 8px 0 64px;
       display: flex;
       justify-content: center;
-      text-align: center;
       gap: 12px;
     }
     .button {
@@ -1210,8 +1102,7 @@
     }
     @media (max-width: 520px) {
       .hero-slideshow { height: 220px; min-height: 210px; }
-      .site-header { min-height: 64px; padding: 10px 16px; }
-      .luminous-card-container { --sz: 15px; padding: 20px 12px; }
+      .site-header { min-height: 64px; padding: 10px 18px; }
       .intro { padding-top: 48px; }
       .action-row { padding-bottom: 44px; }
       .workspace { width: min(100% - 24px, 600px); padding-top: 32px; }
@@ -1236,12 +1127,31 @@
   <header class="site-header">
     <a class="brand" href="#" aria-label="Everafter home">everafter<span>.</span></a>
     <nav class="site-nav" aria-label="Main navigation">
-      <a class="nav-link" id="home-link" href="#design-step">Home</a>
-      <a class="nav-link" href="./about.html">About</a>
-      <a class="nav-link" href="./contact.html">Contact</a>
-      <a class="nav-link" id="templates-nav-link" href="#design-step">invitation</a>
+      <!--
+        From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/slimy-chipmunk-97
+        MIT License, Copyright (c) chase2k25 (chandu.exe)
+      -->
+      <div class="ea-glass-radio-group">
+        <input type="radio" name="ea-nav-plan" id="ea-nav-home" checked />
+        <label for="ea-nav-home" id="home-link">Home</label>
+
+        <input type="radio" name="ea-nav-plan" id="ea-nav-about" />
+        <label for="ea-nav-about" id="about-nav-link">About</label>
+
+        <input type="radio" name="ea-nav-plan" id="ea-nav-contact" />
+        <label for="ea-nav-contact" id="contact-nav-link">Contact</label>
+
+        <input type="radio" name="ea-nav-plan" id="ea-nav-invitation" />
+        <label for="ea-nav-invitation" id="templates-nav-link">invitation</label>
+
+        <div class="ea-glass-glider"></div>
+      </div>
     </nav>
     <div class="header-actions">
+      <!--
+        From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82
+        MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad)
+      -->
       <label class="ea-theme-switch" for="theme-toggle" title="Switch to dark mode">
         <input
           type="checkbox"
@@ -1304,155 +1214,141 @@
           <p>No design or coding skills needed — build, preview, and share in three easy steps.</p>
         </div>
 
-        <div class="ea-luminous-grid">
-          <div class="luminous-card-container scroll-reveal-box">
-            <input type="checkbox" class="luminous-toggle-input" id="luminousToggleStep1" />
-            <label for="luminousToggleStep1" class="luminous-card">
-              <div class="luminous-light-layer">
-                <div class="luminous-slit"></div>
-                <div class="luminous-lumen">
-                  <div class="min"></div>
-                  <div class="mid"></div>
-                  <div class="hi"></div>
+        <!--
+          From Uiverse.io by om_5409 - https://uiverse.io/om_5409/tiny-vampirebat-64
+          MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati), om_5409 (Om Vishwakarma)
+        -->
+        <div class="ea-steps-stack">
+          <div class="ea-step-row is-left">
+            <div class="ea-vb-parent scroll-reveal-box">
+              <div class="ea-vb-card">
+                <div class="ea-vb-logo">
+                  <span class="ea-vb-circle ea-vb-circle1"></span>
+                  <span class="ea-vb-circle ea-vb-circle2"></span>
+                  <span class="ea-vb-circle ea-vb-circle3"></span>
+                  <span class="ea-vb-circle ea-vb-circle4"></span>
+                  <span class="ea-vb-circle ea-vb-circle5">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29.667 31.69" class="ea-vb-svg" aria-hidden="true">
+                      <path id="Path_6" data-name="Path 6" d="M12.827,1.628A1.561,1.561,0,0,1,14.31,0h2.964a1.561,1.561,0,0,1,1.483,1.628v11.9a9.252,9.252,0,0,1-2.432,6.852q-2.432,2.409-6.963,2.409T2.4,20.452Q0,18.094,0,13.669V1.628A1.561,1.561,0,0,1,1.483,0h2.98A1.561,1.561,0,0,1,5.947,1.628V13.191a5.635,5.635,0,0,0,.85,3.451,3.153,3.153,0,0,0,2.632,1.094,3.032,3.032,0,0,0,2.582-1.076,5.836,5.836,0,0,0,.816-3.486Z" transform="translate(0 0)"></path>
+                      <path id="Path_7" data-name="Path 7" d="M75.207,20.857a1.561,1.561,0,0,1-1.483,1.628h-2.98a1.561,1.561,0,0,1-1.483-1.628V1.628A1.561,1.561,0,0,1,70.743,0h2.98a1.561,1.561,0,0,1,1.483,1.628Z" transform="translate(-45.91 0)"></path>
+                      <path id="Path_8" data-name="Path 8" d="M0,80.018A1.561,1.561,0,0,1,1.483,78.39h26.7a1.561,1.561,0,0,1,1.483,1.628v2.006a1.561,1.561,0,0,1-1.483,1.628H1.483A1.561,1.561,0,0,1,0,82.025Z" transform="translate(0 -51.963)"></path>
+                    </svg>
+                  </span>
                 </div>
-                <div class="luminous-darken">
-                  <div class="sl"></div>
-                  <div class="ll"></div>
-                  <div class="slt"></div>
-                  <div class="srt"></div>
+                <div class="ea-vb-glass"></div>
+                <div class="ea-vb-content">
+                  <span class="ea-vb-title">01 · Select &amp; Customize</span>
+                  <span class="ea-vb-text">Choose styles what you want and add your event details, map link, schedule, and photos.</span>
                 </div>
-              </div>
-              <div class="luminous-content">
-                <div class="luminous-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="3.2rem" height="3.2rem" viewBox="0 0 1024 1024" aria-hidden="true">
-                    <path fill="url(#iconGradientStep1)" d="M488.1 414.7V303.4L300.9 428l83.6 55.8zm254.1 137.7v-79.8l-59.8 39.9zM512 64C264.6 64 64 264.6 64 512s200.6 448 448 448s448-200.6 448-448S759.4 64 512 64m278 533c0 1.1-.1 2.1-.2 3.1c0 .4-.1.7-.2 1a14.2 14.2 0 0 1-.8 3.2c-.2.6-.4 1.2-.6 1.7c-.2.4-.4.8-.5 1.2c-.3.5-.5 1.1-.8 1.6c-.2.4-.4.7-.7 1.1c-.3.5-.7 1-1 1.5c-.3.4-.5.7-.8 1c-.4.4-.8.9-1.2 1.3c-.3.3-.6.6-1 .9c-.4.4-.9.8-1.4 1.1c-.4.3-.7.6-1.1.8c-.1.1-.3.2-.4.3L525.2 786c-4 2.7-8.6 4-13.2 4c-4.7 0-9.3-1.4-13.3-4L244.6 616.9c-.1-.1-.3-.2-.4-.3l-1.1-.8c-.5-.4-.9-.7-1.3-1.1c-.3-.3-.6-.6-1-.9c-.4-.4-.8-.8-1.2-1.3a7 7 0 0 1-.8-1c-.4-.5-.7-1-1-1.5c-.2-.4-.5-.7-.7-1.1c-.3-.5-.6-1.1-.8-1.6c-.2-.4-.4-.8-.5-1.2c-.2-.6-.4-1.2-.6-1.7c-.1-.4-.3-.8-.4-1.2c-.2-.7-.3-1.3-.4-2c-.1-.3-.1-.7-.2-1c-.1-1-.2-2.1-.2-3.1V427.9c0-1 .1-2.1.2-3.1c.1-.3.1-.7.2-1a14.2 14.2 0 0 1 .8-3.2c.2-.6.4-1.2.6-1.7c.2-.4.4-.8.5-1.2c.2-.5.5-1.1.8-1.6c.2-.4.4-.7.7-1.1c.6-.9 1.2-1.7 1.8-2.5c.4-.4.8-.9 1.2-1.3c.3-.3.6-.6 1-.9c.4-.4.9-.8 1.3-1.1s.7-.6 1.1-.8c.1-.1.3-.2.4-.3L498.7 239c8-5.3 18.5-5.3 26.5 0l254.1 169.1c.1.1.3.2.4.3l1.1.8l1.4 1.1c.3.3.6.6 1 .9c.4.4.8.8 1.2 1.3c.7.8 1.3 1.6 1.8 2.5c.2.4.5.7.7 1.1c.3.5.6 1 .8 1.6c.2.4.4.8.5 1.2c.2.6.4 1.2.6 1.7c.1.4.3.8.4 1.2c.2.7.3 1.3.4 2c.1.3.1.7.2 1c.1 1 .2 2.1.2 3.1zm-254.1 13.3v111.3L723.1 597l-83.6-55.8zM281.8 472.6v79.8l59.8-39.9zM512 456.1l-84.5 56.4l84.5 56.4l84.5-56.4zM723.1 428L535.9 303.4v111.3l103.6 69.1zM384.5 541.2L300.9 597l187.2 124.6V610.3z" filter="url(#strong-inner-step1)"></path>
-                    <defs>
-                      <linearGradient id="iconGradientStep1" x1="0" x2="0" y1="-1" y2="0.8">
-                        <stop offset="0%" stop-color="#bbb"></stop>
-                        <stop offset="100%" stop-color="#555"></stop>
-                      </linearGradient>
-                      <filter id="strong-inner-step1">
-                        <feFlood flood-color="#fff2"></feFlood>
-                        <feComposite operator="out" in2="SourceGraphic"></feComposite>
-                        <feMorphology operator="dilate" radius="8"></feMorphology>
-                        <feGaussianBlur stdDeviation="32"></feGaussianBlur>
-                        <feComposite operator="atop" in2="SourceGraphic"></feComposite>
-                      </filter>
-                    </defs>
-                  </svg>
-                </div>
-                <div class="luminous-bottom">
-                  <div class="luminous-title">01 · Select &amp; Customize</div>
-                  <p class="luminous-description">
-                    Choose styles what you want and add your event details, map link, schedule, and photos.
-                  </p>
-                  <div class="luminous-toggle">
-                    <div class="luminous-handle"></div>
-                    <span class="luminous-toggle-label">Activate Lumen</span>
+                <div class="ea-vb-bottom">
+                  <div class="ea-vb-social-buttons-container">
+                    <button type="button" class="ea-vb-social-button" aria-label="Step 1">
+                      <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" class="ea-vb-svg" aria-hidden="true">
+                        <path d="M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z M 22 7 C 22.552 7 23 7.448 23 8 C 23 8.552 22.552 9 22 9 C 21.448 9 21 8.552 21 8 C 21 7.448 21.448 7 22 7 z M 15 9 C 18.309 9 21 11.691 21 15 C 21 18.309 18.309 21 15 21 C 11.691 21 9 18.309 9 15 C 9 11.691 11.691 9 15 9 z M 15 11 A 4 4 0 0 0 11 15 A 4 4 0 0 0 15 19 A 4 4 0 0 0 19 15 A 4 4 0 0 0 15 11 z"></path>
+                      </svg>
+                    </button>
+                    <button type="button" class="ea-vb-social-button" aria-label="Step 1 share">
+                      <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" class="ea-vb-svg" aria-hidden="true">
+                        <path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"></path>
+                      </svg>
+                    </button>
+                    <button type="button" class="ea-vb-social-button" aria-label="Step 1 community">
+                      <svg viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg" class="ea-vb-svg" aria-hidden="true">
+                        <path d="M524.531,69.836a1.5,1.5,0,0,0-.764-.7A485.065,485.065,0,0,0,404.081,32.03a1.816,1.816,0,0,0-1.923.91,337.461,337.461,0,0,0-14.9,30.6,447.848,447.848,0,0,0-134.426,0,309.541,309.541,0,0,0-15.135-30.6,1.89,1.89,0,0,0-1.924-.91A483.689,483.689,0,0,0,116.085,69.137a1.712,1.712,0,0,0-.788.676C39.068,183.651,18.186,294.69,28.43,404.354a2.016,2.016,0,0,0,.765,1.375A487.666,487.666,0,0,0,176.02,479.918a1.9,1.9,0,0,0,2.063-.676A348.2,348.2,0,0,0,208.12,430.4a1.86,1.86,0,0,0-1.019-2.588,321.173,321.173,0,0,1-45.868-21.853,1.885,1.885,0,0,1-.185-3.126c3.082-2.309,6.166-4.711,9.109-7.137a1.819,1.819,0,0,1,1.9-.256c96.229,43.917,200.41,43.917,295.5,0a1.812,1.812,0,0,1,1.924.233c2.944,2.426,6.027,4.851,9.132,7.16a1.884,1.884,0,0,1-.162,3.126,301.407,301.407,0,0,1-45.89,21.83,1.875,1.875,0,0,0-1,2.611,391.055,391.055,0,0,0,30.014,48.815,1.864,1.864,0,0,0,2.063.7A486.048,486.048,0,0,0,610.7,405.729a1.882,1.882,0,0,0,.765-1.352C623.729,277.594,590.933,167.465,524.531,69.836ZM222.491,337.58c-28.972,0-52.844-26.587-52.844-59.239S193.056,219.1,222.491,219.1c29.665,0,53.306,26.82,52.843,59.239C275.334,310.993,251.924,337.58,222.491,337.58Zm195.38,0c-28.971,0-52.843-26.587-52.843-59.239S388.437,219.1,417.871,219.1c29.667,0,53.307,26.82,52.844,59.239C470.715,310.993,447.538,337.58,417.871,337.58Z"></path>
+                      </svg>
+                    </button>
                   </div>
                 </div>
               </div>
-            </label>
+            </div>
           </div>
 
-          <div class="luminous-card-container scroll-reveal-box">
-            <input type="checkbox" class="luminous-toggle-input" id="luminousToggleStep2" />
-            <label for="luminousToggleStep2" class="luminous-card">
-              <div class="luminous-light-layer">
-                <div class="luminous-slit"></div>
-                <div class="luminous-lumen">
-                  <div class="min"></div>
-                  <div class="mid"></div>
-                  <div class="hi"></div>
+          <div class="ea-step-row is-right">
+            <div class="ea-vb-parent scroll-reveal-box">
+              <div class="ea-vb-card">
+                <div class="ea-vb-logo">
+                  <span class="ea-vb-circle ea-vb-circle1"></span>
+                  <span class="ea-vb-circle ea-vb-circle2"></span>
+                  <span class="ea-vb-circle ea-vb-circle3"></span>
+                  <span class="ea-vb-circle ea-vb-circle4"></span>
+                  <span class="ea-vb-circle ea-vb-circle5">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29.667 31.69" class="ea-vb-svg" aria-hidden="true">
+                      <path d="M12.827,1.628A1.561,1.561,0,0,1,14.31,0h2.964a1.561,1.561,0,0,1,1.483,1.628v11.9a9.252,9.252,0,0,1-2.432,6.852q-2.432,2.409-6.963,2.409T2.4,20.452Q0,18.094,0,13.669V1.628A1.561,1.561,0,0,1,1.483,0h2.98A1.561,1.561,0,0,1,5.947,1.628V13.191a5.635,5.635,0,0,0,.85,3.451,3.153,3.153,0,0,0,2.632,1.094,3.032,3.032,0,0,0,2.582-1.076,5.836,5.836,0,0,0,.816-3.486Z" transform="translate(0 0)"></path>
+                      <path d="M75.207,20.857a1.561,1.561,0,0,1-1.483,1.628h-2.98a1.561,1.561,0,0,1-1.483-1.628V1.628A1.561,1.561,0,0,1,70.743,0h2.98a1.561,1.561,0,0,1,1.483,1.628Z" transform="translate(-45.91 0)"></path>
+                      <path d="M0,80.018A1.561,1.561,0,0,1,1.483,78.39h26.7a1.561,1.561,0,0,1,1.483,1.628v2.006a1.561,1.561,0,0,1-1.483,1.628H1.483A1.561,1.561,0,0,1,0,82.025Z" transform="translate(0 -51.963)"></path>
+                    </svg>
+                  </span>
                 </div>
-                <div class="luminous-darken">
-                  <div class="sl"></div>
-                  <div class="ll"></div>
-                  <div class="slt"></div>
-                  <div class="srt"></div>
+                <div class="ea-vb-glass"></div>
+                <div class="ea-vb-content">
+                  <span class="ea-vb-title">02 · Review Live Preview</span>
+                  <span class="ea-vb-text">Every edit updates immediately on screen so you can check names, dates, colours, and wording before finalizing.</span>
                 </div>
-              </div>
-              <div class="luminous-content">
-                <div class="luminous-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="3.2rem" height="3.2rem" viewBox="0 0 1024 1024" aria-hidden="true">
-                    <path fill="url(#iconGradientStep2)" d="M488.1 414.7V303.4L300.9 428l83.6 55.8zm254.1 137.7v-79.8l-59.8 39.9zM512 64C264.6 64 64 264.6 64 512s200.6 448 448 448s448-200.6 448-448S759.4 64 512 64m278 533c0 1.1-.1 2.1-.2 3.1c0 .4-.1.7-.2 1a14.2 14.2 0 0 1-.8 3.2c-.2.6-.4 1.2-.6 1.7c-.2.4-.4.8-.5 1.2c-.3.5-.5 1.1-.8 1.6c-.2.4-.4.7-.7 1.1c-.3.5-.7 1-1 1.5c-.3.4-.5.7-.8 1c-.4.4-.8.9-1.2 1.3c-.3.3-.6.6-1 .9c-.4.4-.9.8-1.4 1.1c-.4.3-.7.6-1.1.8c-.1.1-.3.2-.4.3L525.2 786c-4 2.7-8.6 4-13.2 4c-4.7 0-9.3-1.4-13.3-4L244.6 616.9c-.1-.1-.3-.2-.4-.3l-1.1-.8c-.5-.4-.9-.7-1.3-1.1c-.3-.3-.6-.6-1-.9c-.4-.4-.8-.8-1.2-1.3a7 7 0 0 1-.8-1c-.4-.5-.7-1-1-1.5c-.2-.4-.5-.7-.7-1.1c-.3-.5-.6-1.1-.8-1.6c-.2-.4-.4-.8-.5-1.2c-.2-.6-.4-1.2-.6-1.7c-.1-.4-.3-.8-.4-1.2c-.2-.7-.3-1.3-.4-2c-.1-.3-.1-.7-.2-1c-.1-1-.2-2.1-.2-3.1V427.9c0-1 .1-2.1.2-3.1c.1-.3.1-.7.2-1a14.2 14.2 0 0 1 .8-3.2c.2-.6.4-1.2.6-1.7c.2-.4.4-.8.5-1.2c.2-.5.5-1.1.8-1.6c.2-.4.4-.7.7-1.1c.6-.9 1.2-1.7 1.8-2.5c.4-.4.8-.9 1.2-1.3c.3-.3.6-.6 1-.9c.4-.4.9-.8 1.3-1.1s.7-.6 1.1-.8c.1-.1.3-.2.4-.3L498.7 239c8-5.3 18.5-5.3 26.5 0l254.1 169.1c.1.1.3.2.4.3l1.1.8l1.4 1.1c.3.3.6.6 1 .9c.4.4.8.8 1.2 1.3c.7.8 1.3 1.6 1.8 2.5c.2.4.5.7.7 1.1c.3.5.6 1 .8 1.6c.2.4.4.8.5 1.2c.2.6.4 1.2.6 1.7c.1.4.3.8.4 1.2c.2.7.3 1.3.4 2c.1.3.1.7.2 1c.1 1 .2 2.1.2 3.1zm-254.1 13.3v111.3L723.1 597l-83.6-55.8zM281.8 472.6v79.8l59.8-39.9zM512 456.1l-84.5 56.4l84.5 56.4l84.5-56.4zM723.1 428L535.9 303.4v111.3l103.6 69.1zM384.5 541.2L300.9 597l187.2 124.6V610.3z" filter="url(#strong-inner-step2)"></path>
-                    <defs>
-                      <linearGradient id="iconGradientStep2" x1="0" x2="0" y1="-1" y2="0.8">
-                        <stop offset="0%" stop-color="#bbb"></stop>
-                        <stop offset="100%" stop-color="#555"></stop>
-                      </linearGradient>
-                      <filter id="strong-inner-step2">
-                        <feFlood flood-color="#fff2"></feFlood>
-                        <feComposite operator="out" in2="SourceGraphic"></feComposite>
-                        <feMorphology operator="dilate" radius="8"></feMorphology>
-                        <feGaussianBlur stdDeviation="32"></feGaussianBlur>
-                        <feComposite operator="atop" in2="SourceGraphic"></feComposite>
-                      </filter>
-                    </defs>
-                  </svg>
-                </div>
-                <div class="luminous-bottom">
-                  <div class="luminous-title">02 · Review Live Preview</div>
-                  <p class="luminous-description">
-                    Every edit updates immediately on screen so you can check names, dates, colours, and wording before finalizing.
-                  </p>
-                  <div class="luminous-toggle">
-                    <div class="luminous-handle"></div>
-                    <span class="luminous-toggle-label">Activate Lumen</span>
+                <div class="ea-vb-bottom">
+                  <div class="ea-vb-social-buttons-container">
+                    <button type="button" class="ea-vb-social-button" aria-label="Step 2">
+                      <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" class="ea-vb-svg" aria-hidden="true">
+                        <path d="M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z M 22 7 C 22.552 7 23 7.448 23 8 C 23 8.552 22.552 9 22 9 C 21.448 9 21 8.552 21 8 C 21 7.448 21.448 7 22 7 z M 15 9 C 18.309 9 21 11.691 21 15 C 21 18.309 18.309 21 15 21 C 11.691 21 9 18.309 9 15 C 9 11.691 11.691 9 15 9 z M 15 11 A 4 4 0 0 0 11 15 A 4 4 0 0 0 15 19 A 4 4 0 0 0 19 15 A 4 4 0 0 0 15 11 z"></path>
+                      </svg>
+                    </button>
+                    <button type="button" class="ea-vb-social-button" aria-label="Step 2 share">
+                      <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" class="ea-vb-svg" aria-hidden="true">
+                        <path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"></path>
+                      </svg>
+                    </button>
+                    <button type="button" class="ea-vb-social-button" aria-label="Step 2 community">
+                      <svg viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg" class="ea-vb-svg" aria-hidden="true">
+                        <path d="M524.531,69.836a1.5,1.5,0,0,0-.764-.7A485.065,485.065,0,0,0,404.081,32.03a1.816,1.816,0,0,0-1.923.91,337.461,337.461,0,0,0-14.9,30.6,447.848,447.848,0,0,0-134.426,0,309.541,309.541,0,0,0-15.135-30.6,1.89,1.89,0,0,0-1.924-.91A483.689,483.689,0,0,0,116.085,69.137a1.712,1.712,0,0,0-.788.676C39.068,183.651,18.186,294.69,28.43,404.354a2.016,2.016,0,0,0,.765,1.375A487.666,487.666,0,0,0,176.02,479.918a1.9,1.9,0,0,0,2.063-.676A348.2,348.2,0,0,0,208.12,430.4a1.86,1.86,0,0,0-1.019-2.588,321.173,321.173,0,0,1-45.868-21.853,1.885,1.885,0,0,1-.185-3.126c3.082-2.309,6.166-4.711,9.109-7.137a1.819,1.819,0,0,1,1.9-.256c96.229,43.917,200.41,43.917,295.5,0a1.812,1.812,0,0,1,1.924.233c2.944,2.426,6.027,4.851,9.132,7.16a1.884,1.884,0,0,1-.162,3.126,301.407,301.407,0,0,1-45.89,21.83,1.875,1.875,0,0,0-1,2.611,391.055,391.055,0,0,0,30.014,48.815,1.864,1.864,0,0,0,2.063.7A486.048,486.048,0,0,0,610.7,405.729a1.882,1.882,0,0,0,.765-1.352C623.729,277.594,590.933,167.465,524.531,69.836ZM222.491,337.58c-28.972,0-52.844-26.587-52.844-59.239S193.056,219.1,222.491,219.1c29.665,0,53.306,26.82,52.843,59.239C275.334,310.993,251.924,337.58,222.491,337.58Zm195.38,0c-28.971,0-52.843-26.587-52.843-59.239S388.437,219.1,417.871,219.1c29.667,0,53.307,26.82,52.844,59.239C470.715,310.993,447.538,337.58,417.871,337.58Z"></path>
+                      </svg>
+                    </button>
                   </div>
                 </div>
               </div>
-            </label>
+            </div>
           </div>
 
-          <div class="luminous-card-container scroll-reveal-box">
-            <input type="checkbox" class="luminous-toggle-input" id="luminousToggleStep3" />
-            <label for="luminousToggleStep3" class="luminous-card">
-              <div class="luminous-light-layer">
-                <div class="luminous-slit"></div>
-                <div class="luminous-lumen">
-                  <div class="min"></div>
-                  <div class="mid"></div>
-                  <div class="hi"></div>
+          <div class="ea-step-row is-left">
+            <div class="ea-vb-parent scroll-reveal-box">
+              <div class="ea-vb-card">
+                <div class="ea-vb-logo">
+                  <span class="ea-vb-circle ea-vb-circle1"></span>
+                  <span class="ea-vb-circle ea-vb-circle2"></span>
+                  <span class="ea-vb-circle ea-vb-circle3"></span>
+                  <span class="ea-vb-circle ea-vb-circle4"></span>
+                  <span class="ea-vb-circle ea-vb-circle5">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29.667 31.69" class="ea-vb-svg" aria-hidden="true">
+                      <path d="M12.827,1.628A1.561,1.561,0,0,1,14.31,0h2.964a1.561,1.561,0,0,1,1.483,1.628v11.9a9.252,9.252,0,0,1-2.432,6.852q-2.432,2.409-6.963,2.409T2.4,20.452Q0,18.094,0,13.669V1.628A1.561,1.561,0,0,1,1.483,0h2.98A1.561,1.561,0,0,1,5.947,1.628V13.191a5.635,5.635,0,0,0,.85,3.451,3.153,3.153,0,0,0,2.632,1.094,3.032,3.032,0,0,0,2.582-1.076,5.836,5.836,0,0,0,.816-3.486Z" transform="translate(0 0)"></path>
+                      <path d="M75.207,20.857a1.561,1.561,0,0,1-1.483,1.628h-2.98a1.561,1.561,0,0,1-1.483-1.628V1.628A1.561,1.561,0,0,1,70.743,0h2.98a1.561,1.561,0,0,1,1.483,1.628Z" transform="translate(-45.91 0)"></path>
+                      <path d="M0,80.018A1.561,1.561,0,0,1,1.483,78.39h26.7a1.561,1.561,0,0,1,1.483,1.628v2.006a1.561,1.561,0,0,1-1.483,1.628H1.483A1.561,1.561,0,0,1,0,82.025Z" transform="translate(0 -51.963)"></path>
+                    </svg>
+                  </span>
                 </div>
-                <div class="luminous-darken">
-                  <div class="sl"></div>
-                  <div class="ll"></div>
-                  <div class="slt"></div>
-                  <div class="srt"></div>
+                <div class="ea-vb-glass"></div>
+                <div class="ea-vb-content">
+                  <span class="ea-vb-title">03 · Unlock &amp; Share Link</span>
+                  <span class="ea-vb-text">Confirm via WhatsApp to get your PIN, unlock your unique shareable invitation link and share it with your loved ones.</span>
                 </div>
-              </div>
-              <div class="luminous-content">
-                <div class="luminous-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="3.2rem" height="3.2rem" viewBox="0 0 1024 1024" aria-hidden="true">
-                    <path fill="url(#iconGradientStep3)" d="M488.1 414.7V303.4L300.9 428l83.6 55.8zm254.1 137.7v-79.8l-59.8 39.9zM512 64C264.6 64 64 264.6 64 512s200.6 448 448 448s448-200.6 448-448S759.4 64 512 64m278 533c0 1.1-.1 2.1-.2 3.1c0 .4-.1.7-.2 1a14.2 14.2 0 0 1-.8 3.2c-.2.6-.4 1.2-.6 1.7c-.2.4-.4.8-.5 1.2c-.3.5-.5 1.1-.8 1.6c-.2.4-.4.7-.7 1.1c-.3.5-.7 1-1 1.5c-.3.4-.5.7-.8 1c-.4.4-.8.9-1.2 1.3c-.3.3-.6.6-1 .9c-.4.4-.9.8-1.4 1.1c-.4.3-.7.6-1.1.8c-.1.1-.3.2-.4.3L525.2 786c-4 2.7-8.6 4-13.2 4c-4.7 0-9.3-1.4-13.3-4L244.6 616.9c-.1-.1-.3-.2-.4-.3l-1.1-.8c-.5-.4-.9-.7-1.3-1.1c-.3-.3-.6-.6-1-.9c-.4-.4-.8-.8-1.2-1.3a7 7 0 0 1-.8-1c-.4-.5-.7-1-1-1.5c-.2-.4-.5-.7-.7-1.1c-.3-.5-.6-1.1-.8-1.6c-.2-.4-.4-.8-.5-1.2c-.2-.6-.4-1.2-.6-1.7c-.1-.4-.3-.8-.4-1.2c-.2-.7-.3-1.3-.4-2c-.1-.3-.1-.7-.2-1c-.1-1-.2-2.1-.2-3.1V427.9c0-1 .1-2.1.2-3.1c.1-.3.1-.7.2-1a14.2 14.2 0 0 1 .8-3.2c.2-.6.4-1.2.6-1.7c.2-.4.4-.8.5-1.2c.2-.5.5-1.1.8-1.6c.2-.4.4-.7.7-1.1c.6-.9 1.2-1.7 1.8-2.5c.4-.4.8-.9 1.2-1.3c.3-.3.6-.6 1-.9c.4-.4.9-.8 1.3-1.1s.7-.6 1.1-.8c.1-.1.3-.2.4-.3L498.7 239c8-5.3 18.5-5.3 26.5 0l254.1 169.1c.1.1.3.2.4.3l1.1.8l1.4 1.1c.3.3.6.6 1 .9c.4.4.8.8 1.2 1.3c.7.8 1.3 1.6 1.8 2.5c.2.4.5.7.7 1.1c.3.5.6 1 .8 1.6c.2.4.4.8.5 1.2c.2.6.4 1.2.6 1.7c.1.4.3.8.4 1.2c.2.7.3 1.3.4 2c.1.3.1.7.2 1c.1 1 .2 2.1.2 3.1zm-254.1 13.3v111.3L723.1 597l-83.6-55.8zM281.8 472.6v79.8l59.8-39.9zM512 456.1l-84.5 56.4l84.5 56.4l84.5-56.4zM723.1 428L535.9 303.4v111.3l103.6 69.1zM384.5 541.2L300.9 597l187.2 124.6V610.3z" filter="url(#strong-inner-step3)"></path>
-                    <defs>
-                      <linearGradient id="iconGradientStep3" x1="0" x2="0" y1="-1" y2="0.8">
-                        <stop offset="0%" stop-color="#bbb"></stop>
-                        <stop offset="100%" stop-color="#555"></stop>
-                      </linearGradient>
-                      <filter id="strong-inner-step3">
-                        <feFlood flood-color="#fff2"></feFlood>
-                        <feComposite operator="out" in2="SourceGraphic"></feComposite>
-                        <feMorphology operator="dilate" radius="8"></feMorphology>
-                        <feGaussianBlur stdDeviation="32"></feGaussianBlur>
-                        <feComposite operator="atop" in2="SourceGraphic"></feComposite>
-                      </filter>
-                    </defs>
-                  </svg>
-                </div>
-                <div class="luminous-bottom">
-                  <div class="luminous-title">03 · Unlock &amp; Share Link</div>
-                  <p class="luminous-description">
-                    Confirm via WhatsApp to get your PIN, unlock your unique shareable invitation link and share it with your loved ones.
-                  </p>
-                  <div class="luminous-toggle">
-                    <div class="luminous-handle"></div>
-                    <span class="luminous-toggle-label">Activate Lumen</span>
+                <div class="ea-vb-bottom">
+                  <div class="ea-vb-social-buttons-container">
+                    <button type="button" class="ea-vb-social-button" aria-label="Step 3">
+                      <svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg" class="ea-vb-svg" aria-hidden="true">
+                        <path d="M 9.9980469 3 C 6.1390469 3 3 6.1419531 3 10.001953 L 3 20.001953 C 3 23.860953 6.1419531 27 10.001953 27 L 20.001953 27 C 23.860953 27 27 23.858047 27 19.998047 L 27 9.9980469 C 27 6.1390469 23.858047 3 19.998047 3 L 9.9980469 3 z M 22 7 C 22.552 7 23 7.448 23 8 C 23 8.552 22.552 9 22 9 C 21.448 9 21 8.552 21 8 C 21 7.448 21.448 7 22 7 z M 15 9 C 18.309 9 21 11.691 21 15 C 21 18.309 18.309 21 15 21 C 11.691 21 9 18.309 9 15 C 9 11.691 11.691 9 15 9 z M 15 11 A 4 4 0 0 0 11 15 A 4 4 0 0 0 15 19 A 4 4 0 0 0 19 15 A 4 4 0 0 0 15 11 z"></path>
+                      </svg>
+                    </button>
+                    <button type="button" class="ea-vb-social-button" aria-label="Step 3 share">
+                      <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" class="ea-vb-svg" aria-hidden="true">
+                        <path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"></path>
+                      </svg>
+                    </button>
+                    <button type="button" class="ea-vb-social-button" aria-label="Step 3 community">
+                      <svg viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg" class="ea-vb-svg" aria-hidden="true">
+                        <path d="M524.531,69.836a1.5,1.5,0,0,0-.764-.7A485.065,485.065,0,0,0,404.081,32.03a1.816,1.816,0,0,0-1.923.91,337.461,337.461,0,0,0-14.9,30.6,447.848,447.848,0,0,0-134.426,0,309.541,309.541,0,0,0-15.135-30.6,1.89,1.89,0,0,0-1.924-.91A483.689,483.689,0,0,0,116.085,69.137a1.712,1.712,0,0,0-.788.676C39.068,183.651,18.186,294.69,28.43,404.354a2.016,2.016,0,0,0,.765,1.375A487.666,487.666,0,0,0,176.02,479.918a1.9,1.9,0,0,0,2.063-.676A348.2,348.2,0,0,0,208.12,430.4a1.86,1.86,0,0,0-1.019-2.588,321.173,321.173,0,0,1-45.868-21.853,1.885,1.885,0,0,1-.185-3.126c3.082-2.309,6.166-4.711,9.109-7.137a1.819,1.819,0,0,1,1.9-.256c96.229,43.917,200.41,43.917,295.5,0a1.812,1.812,0,0,1,1.924.233c2.944,2.426,6.027,4.851,9.132,7.16a1.884,1.884,0,0,1-.162,3.126,301.407,301.407,0,0,1-45.89,21.83,1.875,1.875,0,0,0-1,2.611,391.055,391.055,0,0,0,30.014,48.815,1.864,1.864,0,0,0,2.063.7A486.048,486.048,0,0,0,610.7,405.729a1.882,1.882,0,0,0,.765-1.352C623.729,277.594,590.933,167.465,524.531,69.836ZM222.491,337.58c-28.972,0-52.844-26.587-52.844-59.239S193.056,219.1,222.491,219.1c29.665,0,53.306,26.82,52.843,59.239C275.334,310.993,251.924,337.58,222.491,337.58Zm195.38,0c-28.971,0-52.843-26.587-52.843-59.239S388.437,219.1,417.871,219.1c29.667,0,53.307,26.82,52.844,59.239C470.715,310.993,447.538,337.58,417.871,337.58Z"></path>
+                      </svg>
+                    </button>
                   </div>
                 </div>
               </div>
-            </label>
+            </div>
           </div>
         </div>
       </div>
@@ -1646,6 +1542,7 @@
         snowContainer.append(snowflake);
       }
 
+      // Front Hero Slideshow Logic (auto + dots, arrows නැතුව)
       (function initHeroSlideshow() {
         const slides = Array.from(document.querySelectorAll("#hero-slideshow .hero-slide"));
         const dots = Array.from(document.querySelectorAll("#hero-slideshow .hero-slide-dot"));
@@ -1855,12 +1752,15 @@
 
         revealObserver = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
+            const target = entry.target;
             if (entry.isIntersecting) {
-              const target = entry.target;
               window.requestAnimationFrame(function () {
                 target.classList.add("is-revealed");
               });
-              revealObserver.unobserve(target);
+            } else {
+              window.requestAnimationFrame(function () {
+                target.classList.remove("is-revealed");
+              });
             }
           });
         }, {
@@ -1879,7 +1779,13 @@
       const continueButton = document.getElementById("continue-button");
       const designStep = document.getElementById("design-step");
       const customizeStep = document.getElementById("customize-step");
+      const navHomeRadio = document.getElementById("ea-nav-home");
+      const navAboutRadio = document.getElementById("ea-nav-about");
+      const navContactRadio = document.getElementById("ea-nav-contact");
+      const navInvitationRadio = document.getElementById("ea-nav-invitation");
       const homeLink = document.getElementById("home-link");
+      const aboutNavLink = document.getElementById("about-nav-link");
+      const contactNavLink = document.getElementById("contact-nav-link");
       const templatesNavLink = document.getElementById("templates-nav-link");
       const homeOnlySections = document.querySelectorAll(".home-only");
       const form = document.getElementById("invitation-form");
@@ -2341,6 +2247,7 @@
           applyDesignFieldLabels();
           designStep.classList.remove("active");
           customizeStep.classList.add("active");
+          if (navInvitationRadio) navInvitationRadio.checked = true;
           syncHomeSectionsVisibility();
           window.scrollTo(0, 0);
           updatePreview();
@@ -2354,6 +2261,7 @@
         applyDesignFieldLabels();
         designStep.classList.remove("active");
         customizeStep.classList.add("active");
+        if (navInvitationRadio) navInvitationRadio.checked = true;
         syncHomeSectionsVisibility();
         window.scrollTo(0, 0);
         updatePreview();
@@ -2371,19 +2279,60 @@
         }
       }
 
-      homeLink.addEventListener("click", function (e) {
-        e.preventDefault();
-        showDesignStep(false);
-      });
+      if (navHomeRadio) {
+        navHomeRadio.addEventListener("change", function () {
+          if (navHomeRadio.checked) showDesignStep(false);
+        });
+      }
+      if (homeLink) {
+        homeLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (navHomeRadio) navHomeRadio.checked = true;
+          showDesignStep(false);
+        });
+      }
 
+      if (navAboutRadio) {
+        navAboutRadio.addEventListener("change", function () {
+          if (navAboutRadio.checked) window.location.href = "./about.html";
+        });
+      }
+      if (aboutNavLink) {
+        aboutNavLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (navAboutRadio) navAboutRadio.checked = true;
+          window.location.href = "./about.html";
+        });
+      }
+
+      if (navContactRadio) {
+        navContactRadio.addEventListener("change", function () {
+          if (navContactRadio.checked) window.location.href = "./contact.html";
+        });
+      }
+      if (contactNavLink) {
+        contactNavLink.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (navContactRadio) navContactRadio.checked = true;
+          window.location.href = "./contact.html";
+        });
+      }
+
+      if (navInvitationRadio) {
+        navInvitationRadio.addEventListener("change", function () {
+          if (navInvitationRadio.checked) showDesignStep(true);
+        });
+      }
       if (templatesNavLink) {
         templatesNavLink.addEventListener("click", function (e) {
           e.preventDefault();
+          if (navInvitationRadio) navInvitationRadio.checked = true;
           showDesignStep(true);
         });
       }
 
       document.getElementById("back-button").addEventListener("click", function () {
+        if (navHomeRadio) navHomeRadio.checked = true;
         showDesignStep(false);
       });
       previewFrame.addEventListener("load", sendPhotosToPreview);
@@ -2566,6 +2515,7 @@
           hasCustomized = true;
           designStep.classList.remove("active");
           customizeStep.classList.add("active");
+          if (navInvitationRadio) navInvitationRadio.checked = true;
           syncHomeSectionsVisibility();
           updatePreview(sharedCopy.data, "Copy ID: " + (sharedCopy.copyId || "shared"));
         } else {

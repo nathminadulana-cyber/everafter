@@ -315,7 +315,7 @@
       --venue-paper: #faf6f0;
       width: min(850px, 100%);
       padding: clamp(18px, 3.5vw, 30px);
-      border: 10px solid #fff;
+      border: 0;
       border-radius: 24px;
       color: #3d3d3d;
       background-color: rgba(250, 246, 240, .82);
@@ -593,6 +593,41 @@
       pointer-events: none;
     }
 
+    .film-play-button {
+      position: fixed;
+      z-index: 5;
+      right: 50%;
+      bottom: 42px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border: 1px solid var(--gold);
+      border-radius: 24px;
+      background: rgba(17, 16, 15, .86);
+      color: var(--letter-white);
+      font: 500 .85rem var(--sans);
+      transform: translateX(50%);
+      cursor: pointer;
+    }
+
+    .film-play-button[hidden] { display: none; }
+
+    .film-audio-button {
+      position: fixed;
+      z-index: 5;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: max(18px, env(safe-area-inset-left));
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid var(--gold);
+      border-radius: 24px;
+      background: rgba(17, 16, 15, .86);
+      color: var(--letter-white);
+      font: 500 .8rem var(--sans);
+      cursor: pointer;
+    }
+
+    .film-audio-button[hidden] { display: none; }
+
     #clip-5 .clip-frame {
       background:
         linear-gradient(rgba(17, 16, 15, .38), rgba(17, 16, 15, .38)),
@@ -632,7 +667,7 @@
       .countdown { width: min(440px, 90vw); }
       .countdown-unit { min-width: 0; padding-inline: 4px; }
       .countdown-value { font-size: clamp(22px, 8vw, 34px); }
-      .venue-map-card { padding: 16px; border-width: 8px; border-radius: 20px; }
+      .venue-map-card { padding: 16px; border-radius: 20px; }
       .venue-map-header { margin-bottom: 12px; }
       .venue-map-header h2 { font-size: clamp(32px, 9vw, 40px); }
       .venue-map-wrapper { height: clamp(180px, 42vw, 240px); border-radius: 14px; }
@@ -655,7 +690,7 @@
         transform: translateX(50%);
       }
       .clip-frame { padding-top: 60px; padding-bottom: 24px; }
-      .venue-map-card { padding: 14px; border-width: 6px; }
+      .venue-map-card { padding: 14px; }
       .venue-map-header { margin-bottom: 10px; }
       .venue-map-wrapper { height: 180px; }
       .venue-map-actions { margin-top: 10px; }
@@ -676,7 +711,7 @@
 </head>
 <body>
   <div class="film" aria-hidden="true">
-    <video id="filmVideo" autoplay muted playsinline preload="auto">
+    <video id="filmVideo" muted loop playsinline preload="metadata">
       <source src="Sri%20Lankan%20Watercolor%20Wedding.mp4" type="video/mp4">
     </video>
   </div>
@@ -811,13 +846,14 @@
   </nav>
   <p class="scroll-hint" id="scrollHint">Scroll to move through the film</p>
   <p class="film-status" id="filmStatus" role="status" aria-live="polite"></p>
+  <button class="film-play-button" id="filmPlayButton" type="button" hidden>Play video</button>
+  <button class="film-audio-button" id="filmAudioButton" type="button" aria-label="Turn sound on" aria-pressed="false">♪ Sound off</button>
 
   <script type="application/json" id="invitation-data"></script>
   <script>
     const video = document.getElementById("filmVideo");
-    if (window.frameElement && window.frameElement.classList.contains("card-live-frame")) {
-      video.loop = true;
-    }
+    video.loop = true;
+    video.muted = true;
     const film = document.querySelector(".film");
     const clips = Array.from(document.querySelectorAll(".clip"));
     const introLabel = clips[0].querySelector(".couple-intro");
@@ -825,6 +861,9 @@
     const buttons = Array.from(document.querySelectorAll(".clip-nav button"));
     const hint = document.getElementById("scrollHint");
     const status = document.getElementById("filmStatus");
+    const playButton = document.getElementById("filmPlayButton");
+    const audioButton = document.getElementById("filmAudioButton");
+    const isMiniPreview = Boolean(window.frameElement && window.frameElement.classList.contains("card-live-frame"));
     const weddingInfo = document.getElementById("weddingInfo");
     const weddingDate = document.getElementById("weddingDate");
     const weddingTime = document.getElementById("weddingTime");
@@ -839,6 +878,7 @@
       seconds: document.querySelector('[data-countdown="seconds"]')
     };
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isMiniPreview) audioButton.hidden = true;
     const cameras = [
       { x: -1.5, y: 1, zoom: 1 },
       { x: 2, y: -1.5, zoom: 1 },
@@ -852,6 +892,7 @@
     let duration = 0;
     let targetTime = 0;
     let scrollScrubbing = false;
+    let videoAutoplayBlocked = false;
     let lastScrollY = window.scrollY;
 
     function readInvitationData() {
@@ -1218,20 +1259,76 @@
       queueScrollUpdate();
     }
 
+    function attemptVideoPlayback() {
+      if (document.hidden || !video.paused) return;
+      if ((reducedMotion && !isMiniPreview) || scrollScrubbing) {
+        videoAutoplayBlocked = true;
+        if (!isMiniPreview) {
+          status.textContent = reducedMotion
+            ? "Tap Play video to watch, or scroll through the invitation."
+            : "Scroll to move through the film, or tap Play video to watch.";
+          playButton.hidden = false;
+        }
+        return;
+      }
+      video.play().catch(() => {
+        if (isMiniPreview) return;
+        videoAutoplayBlocked = true;
+        if (document.hidden) return;
+        status.textContent = "Video playback did not start. Tap Play video or scroll through the invitation.";
+        playButton.hidden = false;
+      });
+    }
+
+    audioButton.addEventListener("click", () => {
+      const soundEnabled = video.muted;
+      video.muted = !soundEnabled;
+      audioButton.textContent = soundEnabled ? "♫ Sound on" : "♪ Sound off";
+      audioButton.setAttribute("aria-label", soundEnabled ? "Turn sound off" : "Turn sound on");
+      audioButton.setAttribute("aria-pressed", String(soundEnabled));
+      if (!soundEnabled) return;
+
+      scrollScrubbing = false;
+      lastScrollY = window.scrollY;
+      video.play().catch(() => {
+        video.muted = true;
+        audioButton.textContent = "♪ Sound off";
+        audioButton.setAttribute("aria-label", "Turn sound on");
+        audioButton.setAttribute("aria-pressed", "false");
+        status.textContent = "Video audio could not start. Tap the sound button to try again.";
+      });
+    });
+
+    playButton.addEventListener("click", () => {
+      scrollScrubbing = false;
+      lastScrollY = window.scrollY;
+      videoAutoplayBlocked = false;
+      video.play().catch(() => {
+        videoAutoplayBlocked = true;
+        status.textContent = "The video still could not play. Scroll to move through the invitation.";
+        playButton.hidden = false;
+      });
+    });
+
+    video.addEventListener("play", () => {
+      playButton.hidden = true;
+      status.textContent = "";
+    });
+    video.addEventListener("canplay", attemptVideoPlayback);
+    window.addEventListener("pageshow", attemptVideoPlayback);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) attemptVideoPlayback();
+    });
     video.addEventListener("loadedmetadata", handleVideoMetadata);
     if (video.readyState >= 1) handleVideoMetadata();
     video.addEventListener("seeked", syncVideoTime);
     video.addEventListener("error", () => {
-      status.textContent = "The video could not be loaded. Serve this page over HTTP and keep the MP4 beside index4.html.";
+      if (!isMiniPreview) {
+        status.textContent = "The video could not be loaded. Serve this page over HTTP and keep the MP4 beside index4.html.";
+        playButton.hidden = true;
+      }
     });
-    video.addEventListener("loadeddata", () => {
-      status.textContent = "";
-    });
-    if (!reducedMotion) {
-      video.play().catch(() => {
-        status.textContent = "Scroll to move through the film.";
-      });
-    }
+    attemptVideoPlayback();
 
     function updateCountdown() {
       const weddingDateValue = weddingInfo.dataset.weddingDate;
@@ -1276,6 +1373,7 @@
         lastScrollY = currentScrollY;
         if (!scrollScrubbing) {
           scrollScrubbing = true;
+          if (!videoAutoplayBlocked) playButton.hidden = true;
           if (video.readyState >= 1) video.pause();
         }
       }

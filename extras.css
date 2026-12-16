@@ -44,11 +44,13 @@ MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad) */
 .hero{position:relative;overflow:hidden}
 .hero .wrap{position:relative;z-index:2}
 .hero-slides{position:absolute;inset:0;z-index:0}
-.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;background-size:cover;background-position:center;will-change:opacity}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease,transform 7s ease;background-size:cover;background-position:center;transform:scale(1);will-change:opacity,transform}
+.hero-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,15,8,.68),rgba(25,15,8,.22),rgba(25,15,8,.5));}
 .hero-slide.active{opacity:1}
-.hero-slide.s1{background:linear-gradient(rgba(30,18,10,.55),rgba(30,18,10,.55)),url('images/slide-1.jpg') center/cover,linear-gradient(135deg,#8a6428,#2b1d14)}
-.hero-slide.s2{background:linear-gradient(rgba(40,15,20,.55),rgba(40,15,20,.55)),url('images/slide-2.jpg') center/cover,linear-gradient(135deg,#b66d78,#3a1a22)}
-.hero-slide.s3{background:linear-gradient(rgba(10,30,20,.55),rgba(10,30,20,.55)),url('images/slide-3.jpg') center/cover,linear-gradient(135deg,#4f7a62,#12261c)}
+.hero-slide.s1{background:linear-gradient(rgba(30,18,10,.38),rgba(30,18,10,.62)),url('wedding invitation 1/chuttersnap-aEnH4hJ_Mrs-unsplash.jpg') center 55%/cover no-repeat,linear-gradient(135deg,#8a6428,#2b1d14)}
+.hero-slide.s2{background:linear-gradient(rgba(40,15,20,.32),rgba(40,15,20,.58)),url('wedding invitation 3/brianna-parks-j6vp8NJPHOI-unsplash.jpg') center 45%/cover no-repeat,linear-gradient(135deg,#b66d78,#3a1a22)}
+.hero-slide.s3{background:linear-gradient(rgba(10,30,20,.34),rgba(10,30,20,.60)),url('wedding invitation 2/265c2d904cd422239a50ec9c3dbd7eb6.jpg') center 38%/cover no-repeat,linear-gradient(135deg,#4f7a62,#12261c)}
+.hero-slide.active{transform:scale(1.035)}
 .hero-dots{position:absolute;left:0;right:0;bottom:26px;z-index:3;display:flex;justify-content:center;gap:10px}
 .hero-dots button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.5);cursor:pointer;padding:0;transition:transform .25s ease,background .25s ease}
 .hero-dots button.active{background:#fff;transform:scale(1.3)}
@@ -79,13 +81,16 @@ MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad) */
 .card-live-frame-wrap{
   position:absolute;inset:12px;z-index:3;border-radius:12px;overflow:hidden;
   box-shadow:0 10px 26px rgba(0,0,0,.25);background:#fffdf8;
+  display:grid;place-items:center;
   opacity:0;transform:scale(.98);transition:opacity .35s ease,transform .35s ease;
   pointer-events:none;
 }
 .card-live-frame-wrap.loaded{opacity:1;transform:scale(1)}
 .card-live-frame{
-  width:200%;height:200%;border:0;
-  transform:scale(.5);transform-origin:top left;
+  position:absolute;left:50%;top:50%;
+  width:390px;height:844px;border:0;border-radius:22px;
+  transform:translate(-50%,-50%) scale(var(--phone-preview-scale,.42));transform-origin:center;
+  box-shadow:0 0 0 5px #25211d,0 8px 20px rgba(0,0,0,.3);
   pointer-events:none;display:block;background:#fffdf8;
 }
 .tcard .card-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:auto}
@@ -354,11 +359,12 @@ MIT License, Copyright (c) marcelodolza (Marcelo Dolza) */
 .editor>*,.editor-layout>*{min-width:0}
 .preview-panel{position:sticky;top:84px;width:100%;min-width:0}
 .preview-panel iframe,#previewFrame,#preview-frame{
-  display:block;width:100%!important;height:calc(100vh - 190px)!important;min-height:620px;max-height:none;
-  margin-top:10px;border:1px solid var(--line);border-radius:16px;background:#fffdf8
+  display:block;width:min(100%,390px)!important;height:844px!important;min-height:0;max-height:none;
+  margin:16px auto 0;border:8px solid #25211d;border-radius:28px;background:#fffdf8;
+  box-shadow:0 12px 30px rgba(0,0,0,.2)
 }
 @media(max-width:900px){
   .editor,.editor-layout{grid-template-columns:1fr}
   .preview-panel{position:static}
-  .preview-panel iframe,#previewFrame,#preview-frame{height:640px!important;min-height:0}
+  .preview-panel iframe,#previewFrame,#preview-frame{height:844px!important;min-height:0}
 }

@@ -204,7 +204,7 @@
             <form id="pin-form" style="margin-top:20px">
               <label for="pin-code">2. ඔබට ලැබුණු PIN අංකය ඇතුළත් කරන්න</label>
               <div class="pin-entry">
-                <input id="pin-code" name="pin" type="password" autocomplete="one-time-code" placeholder="PIN අංකය (උදා: vip001)" required>
+                <input id="pin-code" name="pin" type="password" autocomplete="one-time-code" placeholder="PIN අංකය (උදා: 1234)" required>
                 <button class="btn" type="submit">Unlock කරන්න</button>
               </div>
               <p class="pin-err" id="pin-error" role="alert" hidden>PIN අංකය වැරදියි. කරුණාකර නැවත පරීක්ෂා කරන්න.</p>
@@ -213,10 +213,13 @@
             <div class="unlocked" id="unlocked-link" aria-live="polite" hidden>
               <h3>ඔබේ Live ආරාධනා Link එක සූදානම්! 🎉</h3>
               <p>පහත Link එක Copy කර WhatsApp හරහා ඥාති මිත්‍රාදීන්ට යවන්න, නැතහොත් HTML ගොනුව Download කරගන්න.</p>
+              <p>HTML Download කරන සෑම අවස්ථාවකම මෙම ආරාධනාවටම අනන්‍ය ගොනු නමක් ලැබේ. Save dialog එකක් පෙන්වුවහොත් ඔබේ project folder එක තෝරන්න.</p>
+              <p>උඩුගත කළ ඡායාරූප HTML පිටපතට ඇතුළත් වේ; share Link එකට ඒවා ඇතුළත් නොවේ.</p>
               <input id="invitation-link" aria-label="Personalized invitation link" readonly>
               <div>
                 <a class="btn" id="open-invitation" href="#" target="_blank" rel="noopener noreferrer">අලුත් Window එකකින් බලන්න</a>
                 <button class="btn outline" id="copy-invitation-link" type="button">Link එක Copy කරන්න</button>
+                <a class="btn" id="share-invitation-whatsapp" href="#" target="_blank" rel="noopener noreferrer">💌 WhatsApp හරහා බෙදාගන්න</a>
                 <button class="btn outline" id="download-invitation" type="button">HTML Download</button>
               </div>
               <p class="status" id="link-copy-status" role="status" aria-live="polite"></p>
@@ -343,7 +346,7 @@
   };
 
   var WA_NUMBER = "94767277319";
-  var VALID_PIN = "vip001";
+  var VALID_PIN = "1234";
   var MAX_EVENTS = 12;
   var MAX_PHOTOS = 4;
   var MAX_BYTES = 2 * 1024 * 1024;
@@ -366,6 +369,7 @@
   var unlockedLink = document.getElementById("unlocked-link");
   var invitationLink = document.getElementById("invitation-link");
   var openInvitation = document.getElementById("open-invitation");
+  var shareInvitationWhatsapp = document.getElementById("share-invitation-whatsapp");
   var copyInvitationLink = document.getElementById("copy-invitation-link");
   var downloadInvitationButton = document.getElementById("download-invitation");
   var linkCopyStatus = document.getElementById("link-copy-status");
@@ -425,6 +429,31 @@
     var encoded = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(copyRecord)))));
     var base = window.location.href.split("#")[0].split("?")[0];
     return base + "#invite=" + encoded;
+  }
+
+  function makeWhatsAppShareLink(copyRecord, url) {
+    var data = copyRecord.data;
+    var date = formatDateDisplay(data.date);
+    var when = [date.date, date.time].filter(Boolean).join(" · ");
+    var lines = [
+      "💌 *You’re Invited!* 💌",
+      "",
+      "With love, *" + (data.names || "the happy couple") + "* invite you to celebrate their " + (data.type || "special day") + "."
+    ];
+    if (when) lines.push("", "📅 *When:* " + when);
+    if (data.venue) lines.push("📍 *Where:* " + data.venue);
+    if (data.map) lines.push("🗺️ *Directions:* " + data.map);
+    if (data.msg) lines.push("", "_" + data.msg + "_");
+    lines.push("", "✨ Open your personal invitation:", url, "", "We’d love to celebrate with you! 🤍");
+    return "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function getInvitationFileName(copyRecord) {
+    var name = (copyRecord.data.names || "invitation")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "invitation";
+    return "Everafter-" + name + "-" + copyRecord.copyId + ".html";
   }
 
   function readCopyFromUrlHash() {
@@ -884,6 +913,7 @@
     pinError.hidden = true;
     invitationLink.value = invitationUrl;
     openInvitation.href = invitationUrl;
+    shareInvitationWhatsapp.href = makeWhatsAppShareLink(latestCopyRecord, invitationUrl);
     unlockedLink.hidden = false;
     try {
       await navigator.clipboard.writeText(invitationUrl);
@@ -903,27 +933,47 @@
     }
   });
 
-  downloadInvitationButton.addEventListener("click", function () {
+  downloadInvitationButton.addEventListener("click", async function () {
+    var fileName = getInvitationFileName(latestCopyRecord);
     var htmlOut = "";
     try {
       var previewDoc = previewFrame.contentDocument;
       if (previewDoc && previewDoc.documentElement && !templateLoadFailed) {
         var clone = previewDoc.documentElement.cloneNode(true);
         var dataEl = clone.querySelector("#invitation-data, #invitation-generated-data");
-        if (dataEl) dataEl.textContent = JSON.stringify(buildInvitationData()).replace(/</g, "\u003c");
+        if (dataEl) dataEl.textContent = JSON.stringify(buildInvitationData()).replace(/</g, "\\u003c");
         htmlOut = "<!DOCTYPE html>\n" + clone.outerHTML;
       }
     } catch (err) {}
     if (!htmlOut) htmlOut = buildFallbackHTML(buildInvitationData());
-
     var blob = new Blob([htmlOut], { type: "text/html;charset=utf-8" });
+
+    if (typeof window.showSaveFilePicker === "function") {
+      try {
+        var fileHandle = await window.showSaveFilePicker({
+          suggestedName: fileName,
+          types: [{ description: "HTML invitation", accept: { "text/html": [".html"] } }]
+        });
+        var writable = await fileHandle.createWritable();
+        await writable.write(blob);
+        await writable.close();
+        linkCopyStatus.textContent = "HTML copy saved: " + fileName;
+      } catch (error) {
+        linkCopyStatus.textContent = error.name === "AbortError"
+          ? "File save cancelled."
+          : "HTML copy could not be saved: " + error.message;
+      }
+      return;
+    }
+
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url;
-    a.download = "everafter-invitation.html";
+    a.download = fileName;
     document.body.appendChild(a);
     a.click();
     a.remove();
+    linkCopyStatus.textContent = "HTML copy downloaded: " + fileName;
     setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   });
 

@@ -60,39 +60,6 @@ MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad) */
 .reveal.in{opacity:1;transform:translate3d(0,0,0)}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-slide{transition:none}}
 
-/* Home & Templates Card Live Mini-Preview + Price Tag */
-.tcard .price-badge{
-  position:absolute;top:14px;right:14px;z-index:6;
-  background:rgba(28,20,14,.88);color:#f6df9e;
-  border:1px solid rgba(233,210,155,.55);
-  padding:5px 13px;border-radius:30px;
-  font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;letter-spacing:.4px;
-  box-shadow:0 6px 16px rgba(0,0,0,.22);backdrop-filter:blur(6px);
-}
-.tcard .preview-pill{
-  position:absolute;top:14px;left:14px;z-index:6;
-  background:rgba(255,255,255,.92);color:#2b2420;
-  padding:4px 10px;border-radius:20px;
-  font-size:.72rem;font-weight:600;letter-spacing:.3px;
-  box-shadow:0 4px 12px rgba(0,0,0,.15);
-  display:inline-flex;align-items:center;gap:5px;
-}
-.tcard .preview-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:#2f8f5b}
-.card-live-frame-wrap{
-  position:absolute;inset:12px;z-index:3;border-radius:12px;overflow:hidden;
-  box-shadow:0 10px 26px rgba(0,0,0,.25);background:#fffdf8;
-  display:grid;place-items:center;
-  opacity:0;transform:scale(.98);transition:opacity .35s ease,transform .35s ease;
-  pointer-events:none;
-}
-.card-live-frame-wrap.loaded{opacity:1;transform:scale(1)}
-.card-live-frame{
-  position:absolute;left:50%;top:50%;
-  width:390px;height:844px;border:0;border-radius:22px;
-  transform:translate(-50%,-50%) scale(var(--phone-preview-scale,.42));transform-origin:center;
-  box-shadow:0 0 0 5px #25211d,0 8px 20px rgba(0,0,0,.3);
-  pointer-events:none;display:block;background:#fffdf8;
-}
 .tcard .card-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:auto}
 .tcard .card-actions .btn{padding:11px 22px;font-size:.93rem}
 .tcard .card-actions .btn.outline{padding:10px 18px;font-size:.9rem}
@@ -354,14 +321,45 @@ MIT License, Copyright (c) marcelodolza (Marcelo Dolza) */
   .form-actions{flex-direction:column-reverse}
 }
 
+/* Full-card live previews without a phone/mockup frame */
+.card-live-frame-wrap{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  overflow:hidden;
+  border-radius:0;
+  background:#fffdf8;
+  display:grid;
+  place-items:center;
+  opacity:0;
+  transition:opacity .35s ease;
+  pointer-events:none;
+}
+.card-live-frame-wrap.loaded{opacity:1}
+.card-live-frame{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:390px;
+  height:844px;
+  border:0;
+  border-radius:0;
+  transform:translate(-50%,-50%) scale(var(--card-preview-scale,.42));
+  transform-origin:center;
+  box-shadow:none;
+  pointer-events:none;
+  background:#fffdf8;
+  display:block;
+}
+
 /* ===== BIG LIVE PREVIEW (override) – keep this block at the very bottom of the file ===== */
 .editor,.editor-layout{display:grid;grid-template-columns:minmax(300px,.8fr) minmax(0,1.2fr);gap:28px;align-items:start}
 .editor>*,.editor-layout>*{min-width:0}
 .preview-panel{position:sticky;top:84px;width:100%;min-width:0}
 .preview-panel iframe,#previewFrame,#preview-frame{
   display:block;width:min(100%,390px)!important;height:844px!important;min-height:0;max-height:none;
-  margin:16px auto 0;border:8px solid #25211d;border-radius:28px;background:#fffdf8;
-  box-shadow:0 12px 30px rgba(0,0,0,.2)
+  margin:16px auto 0;border:0;border-radius:12px;background:#fffdf8;
+  box-shadow:0 8px 24px rgba(60,40,20,.12)
 }
 @media(max-width:900px){
   .editor,.editor-layout{grid-template-columns:1fr}

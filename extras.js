@@ -154,42 +154,36 @@
     });
   }
 
-  // Lazy-load live mini-previews on home/templates/customize cards cleanly
+  // Fill template-card previews edge-to-edge with no phone/mockup frame
   var liveFrames = document.querySelectorAll('iframe.card-live-frame[data-src]');
   if (liveFrames.length) {
-    function fitPhonePreview(ifr) {
+    function fitCardPreview(ifr) {
       var wrap = ifr.closest('.card-live-frame-wrap');
       if (!wrap) return;
-      var scale = Math.min(wrap.clientWidth / 390, wrap.clientHeight / 844);
-      if (scale > 0) ifr.style.setProperty('--phone-preview-scale', String(scale));
-    }
-
-    function fitAllPhonePreviews() {
-      liveFrames.forEach(fitPhonePreview);
+      var scale = Math.max(wrap.clientWidth / 390, wrap.clientHeight / 844);
+      if (scale > 0) ifr.style.setProperty('--card-preview-scale', String(scale));
     }
 
     if ('ResizeObserver' in window) {
       var frameResizeObserver = new ResizeObserver(function (entries) {
         entries.forEach(function (entry) {
           var ifr = entry.target.querySelector('.card-live-frame');
-          if (ifr) fitPhonePreview(ifr);
+          if (ifr) fitCardPreview(ifr);
         });
       });
       liveFrames.forEach(function (ifr) {
         var wrap = ifr.closest('.card-live-frame-wrap');
         if (wrap) frameResizeObserver.observe(wrap);
       });
-    } else {
-      window.addEventListener('resize', fitAllPhonePreviews);
     }
 
     var loadCardFrames = function () {
       liveFrames.forEach(function (ifr) {
         if (ifr.src) return;
-        fitPhonePreview(ifr);
+        fitCardPreview(ifr);
         ifr.addEventListener('load', function () {
           var wrap = ifr.closest('.card-live-frame-wrap');
-          fitPhonePreview(ifr);
+          fitCardPreview(ifr);
           if (wrap) wrap.classList.add('loaded');
         }, { once: true });
         ifr.src = ifr.getAttribute('data-src');

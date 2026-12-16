@@ -1,633 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="si">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f5f0">
-  <title>Everafter — About</title>
-  <script>
-    (function () {
-      try {
-        var savedTheme = localStorage.getItem("everafter-theme");
-        if (savedTheme === "light" || savedTheme === "dark") {
-          document.documentElement.dataset.theme = savedTheme;
-        }
-      } catch (error) {
-        console.warn("Saved appearance preference could not be loaded:", error);
-      }
-    }());
-  </script>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #292621;
-      --muted: #777168;
-      --paper: #f8f5f0;
-      --surface: #fff;
-      --line: #e8e1d7;
-      --header-surface: rgba(248,245,240,.92);
-      --header-line: rgba(41,38,33,.08);
-      --page-overlay: rgba(248,245,240,.5);
-      --wine: #6e1f32;
-      --gold: #b58b45;
-      --nav-glass-bg: rgba(41, 38, 33, 0.06);
-      --nav-glass-text: #5a544c;
-      --nav-glass-hover: #292621;
-      --nav-glass-active: #292621;
-    }
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --ink: #f2ede5;
-      --muted: #b5ab9d;
-      --paper: #171512;
-      --surface: #211e1a;
-      --line: #3b342e;
-      --header-surface: rgba(23,21,18,.94);
-      --header-line: rgba(242,237,229,.1);
-      --page-overlay: rgba(23,21,18,.76);
-      --wine: #bd7587;
-      --gold: #d5b16b;
-      --nav-glass-bg: rgba(255, 255, 255, 0.06);
-      --nav-glass-text: #e5e5e5;
-      --nav-glass-hover: #ffffff;
-      --nav-glass-active: #ffffff;
-    }
-    * { box-sizing: border-box; }
-    body {
-      min-height: 100vh;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      color: var(--ink);
-      background: var(--paper);
-      background-image:
-        linear-gradient(var(--page-overlay), var(--page-overlay)),
-        url();
-      background-position: center;
-      background-size: cover;
-      background-attachment: fixed;
-      background-repeat: no-repeat;
-      font: 15px/1.5 "Segoe UI", Arial, sans-serif;
-    }
-    a, button { font: inherit; }
-    button { cursor: pointer; }
-    .site-header {
-      position: relative;
-      min-height: 74px;
-      padding: 12px max(24px, calc((100% - 1180px) / 2));
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 16px;
-      border-bottom: 1px solid var(--header-line);
-      background: var(--header-surface);
-    }
-    .site-header .brand {
-      justify-self: start;
-      text-align: left;
-      color: var(--wine);
-      font: 600 25px/1 Georgia, serif;
-      letter-spacing: .02em;
-      text-decoration: none;
-    }
-    .brand span { color: var(--gold); }
-    .site-header .ea-nav-radio-group {
-      justify-self: center;
-    }
-    .site-header .ea-theme-switch {
-      justify-self: end;
-    }
-
-    /*
-     * From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/slimy-chipmunk-97
-     * MIT License, Copyright (c) chase2k25 (chandu.exe)
-     */
-    .ea-nav-radio-group {
-      --bg: var(--nav-glass-bg);
-      --text: var(--nav-glass-text);
-
-      display: flex;
-      position: relative;
-      background: var(--bg);
-      border-radius: 1rem;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow:
-        inset 1px 1px 4px rgba(255, 255, 255, 0.2),
-        inset -1px -1px 6px rgba(0, 0, 0, 0.3),
-        0 4px 12px rgba(0, 0, 0, 0.15);
-      overflow: hidden;
-      width: fit-content;
-    }
-    .ea-nav-radio-group input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .ea-nav-radio-group label {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 84px;
-      font-size: 13px;
-      padding: 0.62rem 1.25rem;
-      cursor: pointer;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      color: var(--text);
-      position: relative;
-      z-index: 2;
-      transition: color 0.3s ease-in-out;
-      user-select: none;
-    }
-    .ea-nav-radio-group label:hover {
-      color: var(--nav-glass-hover);
-    }
-    .ea-nav-radio-group input:focus-visible + label {
-      outline: 2px solid var(--gold);
-      outline-offset: -3px;
-      border-radius: 1rem;
-    }
-    .ea-nav-radio-group input:checked + label {
-      color: var(--nav-glass-active);
-    }
-    .ea-nav-glider {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: calc(100% / 3);
-      border-radius: 1rem;
-      z-index: 1;
-      transition:
-        transform 0.5s cubic-bezier(0.37, 1.95, 0.66, 0.56),
-        background 0.4s ease-in-out,
-        box-shadow 0.4s ease-in-out;
-    }
-    #ea-nav-home:checked ~ .ea-nav-glider {
-      transform: translateX(0%);
-      background: linear-gradient(135deg, #c0c0c055, #e0e0e0);
-      box-shadow:
-        0 0 18px rgba(192, 192, 192, 0.5),
-        0 0 10px rgba(255, 255, 255, 0.4) inset;
-    }
-    #ea-nav-about:checked ~ .ea-nav-glider {
-      transform: translateX(100%);
-      background: linear-gradient(135deg, #ffd70055, #ffcc00);
-      box-shadow:
-        0 0 18px rgba(255, 215, 0, 0.5),
-        0 0 10px rgba(255, 235, 150, 0.4) inset;
-    }
-    #ea-nav-contact:checked ~ .ea-nav-glider {
-      transform: translateX(200%);
-      background: linear-gradient(135deg, #d0e7ff55, #a0d8ff);
-      box-shadow:
-        0 0 18px rgba(160, 216, 255, 0.5),
-        0 0 10px rgba(200, 240, 255, 0.4) inset;
-    }
-
-    /*
-     * From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82
-     * MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad)
-     */
-    .ea-theme-switch {
-      --toggle-size: 15px;
-
-      --container-width: 5.625em;
-      --container-height: 2.5em;
-      --container-radius: 6.25em;
-
-      --container-light-bg: #3D7EAE;
-      --container-night-bg: #1D1F2C;
-      --circle-container-diameter: 3.375em;
-      --sun-moon-diameter: 2.125em;
-      --sun-bg: #ECCA2F;
-      --moon-bg: #C4C9D1;
-      --spot-color: #959DB1;
-      --circle-container-offset: calc((var(--circle-container-diameter) - var(--container-height)) / 2 * -1);
-      --stars-color: #fff;
-      --clouds-color: #F3FDFF;
-      --back-clouds-color: #AACADF;
-      --transition: .5s cubic-bezier(0, -0.02, 0.4, 1.25);
-      --circle-transition: .3s cubic-bezier(0, -0.02, 0.35, 1.17);
-      display: inline-block;
-      flex-shrink: 0;
-    }
-    .ea-theme-switch,
-    .ea-theme-switch *,
-    .ea-theme-switch *::before,
-    .ea-theme-switch *::after {
-      -webkit-box-sizing: border-box;
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-size: var(--toggle-size);
-    }
-    .ea-theme-switch__container {
-      width: var(--container-width);
-      height: var(--container-height);
-      background-color: var(--container-light-bg);
-      border-radius: var(--container-radius);
-      overflow: hidden;
-      cursor: pointer;
-      -webkit-box-shadow: 0em -0.062em 0.062em rgba(0, 0, 0, 0.25), 0em 0.062em 0.125em rgba(255, 255, 255, 0.94);
-      box-shadow: 0em -0.062em 0.062em rgba(0, 0, 0, 0.25), 0em 0.062em 0.125em rgba(255, 255, 255, 0.94);
-      -webkit-transition: var(--transition);
-      -o-transition: var(--transition);
-      transition: var(--transition);
-      position: relative;
-    }
-    .ea-theme-switch__container::before {
-      content: "";
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      -webkit-box-shadow: 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset, 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset;
-      box-shadow: 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset, 0em 0.05em 0.187em rgba(0, 0, 0, 0.25) inset;
-      border-radius: var(--container-radius);
-    }
-    .ea-theme-switch__checkbox {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .ea-theme-switch__checkbox:focus-visible + .ea-theme-switch__container {
-      outline: 2px solid var(--gold);
-      outline-offset: 3px;
-    }
-    .ea-theme-switch__circle-container {
-      width: var(--circle-container-diameter);
-      height: var(--circle-container-diameter);
-      background-color: rgba(255, 255, 255, 0.1);
-      position: absolute;
-      left: var(--circle-container-offset);
-      top: var(--circle-container-offset);
-      border-radius: var(--container-radius);
-      -webkit-box-shadow: inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), 0 0 0 0.625em rgba(255, 255, 255, 0.1), 0 0 0 1.25em rgba(255, 255, 255, 0.1);
-      box-shadow: inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), inset 0 0 0 3.375em rgba(255, 255, 255, 0.1), 0 0 0 0.625em rgba(255, 255, 255, 0.1), 0 0 0 1.25em rgba(255, 255, 255, 0.1);
-      display: -webkit-box;
-      display: -ms-flexbox;
-      display: flex;
-      -webkit-transition: var(--circle-transition);
-      -o-transition: var(--circle-transition);
-      transition: var(--circle-transition);
-      pointer-events: none;
-    }
-    .ea-theme-switch__sun-moon-container {
-      pointer-events: auto;
-      position: relative;
-      z-index: 2;
-      width: var(--sun-moon-diameter);
-      height: var(--sun-moon-diameter);
-      margin: auto;
-      border-radius: var(--container-radius);
-      background-color: var(--sun-bg);
-      -webkit-box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
-      box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #a1872a inset;
-      -webkit-filter: drop-shadow(0.062em 0.125em 0.125em rgba(0, 0, 0, 0.25)) drop-shadow(0em 0.062em 0.125em rgba(0, 0, 0, 0.25));
-      filter: drop-shadow(0.062em 0.125em 0.125em rgba(0, 0, 0, 0.25)) drop-shadow(0em 0.062em 0.125em rgba(0, 0, 0, 0.25));
-      overflow: hidden;
-      -webkit-transition: var(--transition);
-      -o-transition: var(--transition);
-      transition: var(--transition);
-    }
-    .ea-theme-switch__moon {
-      -webkit-transform: translateX(100%);
-      -ms-transform: translateX(100%);
-      transform: translateX(100%);
-      width: 100%;
-      height: 100%;
-      background-color: var(--moon-bg);
-      border-radius: inherit;
-      -webkit-box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #969696 inset;
-      box-shadow: 0.062em 0.062em 0.062em 0em rgba(254, 255, 239, 0.61) inset, 0em -0.062em 0.062em 0em #969696 inset;
-      -webkit-transition: var(--transition);
-      -o-transition: var(--transition);
-      transition: var(--transition);
-      position: relative;
-    }
-    .ea-theme-switch__spot {
-      position: absolute;
-      top: 0.75em;
-      left: 0.312em;
-      width: 0.75em;
-      height: 0.75em;
-      border-radius: var(--container-radius);
-      background-color: var(--spot-color);
-      -webkit-box-shadow: 0em 0.0312em 0.062em rgba(0, 0, 0, 0.25) inset;
-      box-shadow: 0em 0.0312em 0.062em rgba(0, 0, 0, 0.25) inset;
-    }
-    .ea-theme-switch__spot:nth-of-type(2) {
-      width: 0.375em;
-      height: 0.375em;
-      top: 0.937em;
-      left: 1.375em;
-    }
-    .ea-theme-switch__spot:nth-last-of-type(3) {
-      width: 0.25em;
-      height: 0.25em;
-      top: 0.312em;
-      left: 0.812em;
-    }
-    .ea-theme-switch__clouds {
-      width: 1.25em;
-      height: 1.25em;
-      background-color: var(--clouds-color);
-      border-radius: var(--container-radius);
-      position: absolute;
-      bottom: -0.625em;
-      left: 0.312em;
-      -webkit-box-shadow: 0.937em 0.312em var(--clouds-color), -0.312em -0.312em var(--back-clouds-color), 1.437em 0.375em var(--clouds-color), 0.5em -0.125em var(--back-clouds-color), 2.187em 0 var(--clouds-color), 1.25em -0.062em var(--back-clouds-color), 2.937em 0.312em var(--clouds-color), 2em -0.312em var(--back-clouds-color), 3.625em -0.062em var(--clouds-color), 2.625em 0em var(--back-clouds-color), 4.5em -0.312em var(--clouds-color), 3.375em -0.437em var(--back-clouds-color), 4.625em -1.75em 0 0.437em var(--clouds-color), 4em -0.625em var(--back-clouds-color), 4.125em -2.125em 0 0.437em var(--back-clouds-color);
-      box-shadow: 0.937em 0.312em var(--clouds-color), -0.312em -0.312em var(--back-clouds-color), 1.437em 0.375em var(--clouds-color), 0.5em -0.125em var(--back-clouds-color), 2.187em 0 var(--clouds-color), 1.25em -0.062em var(--back-clouds-color), 2.937em 0.312em var(--clouds-color), 2em -0.312em var(--back-clouds-color), 3.625em -0.062em var(--clouds-color), 2.625em 0em var(--back-clouds-color), 4.5em -0.312em var(--clouds-color), 3.375em -0.437em var(--back-clouds-color), 4.625em -1.75em 0 0.437em var(--clouds-color), 4em -0.625em var(--back-clouds-color), 4.125em -2.125em 0 0.437em var(--back-clouds-color);
-      -webkit-transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
-      -o-transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
-      transition: 0.5s cubic-bezier(0, -0.02, 0.4, 1.25);
-    }
-    .ea-theme-switch__stars-container {
-      position: absolute;
-      color: var(--stars-color);
-      top: -100%;
-      left: 0.312em;
-      width: 2.75em;
-      height: auto;
-      -webkit-transition: var(--transition);
-      -o-transition: var(--transition);
-      transition: var(--transition);
-    }
-    .ea-theme-switch__checkbox:checked + .ea-theme-switch__container {
-      background-color: var(--container-night-bg);
-    }
-    .ea-theme-switch__checkbox:checked + .ea-theme-switch__container .ea-theme-switch__circle-container {
-      left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter));
-    }
-    .ea-theme-switch__checkbox:checked + .ea-theme-switch__container .ea-theme-switch__circle-container:hover {
-      left: calc(100% - var(--circle-container-offset) - var(--circle-container-diameter) - 0.187em);
-    }
-    .ea-theme-switch__circle-container:hover {
-      left: calc(var(--circle-container-offset) + 0.187em);
-    }
-    .ea-theme-switch__checkbox:checked + .ea-theme-switch__container .ea-theme-switch__moon {
-      -webkit-transform: translate(0);
-      -ms-transform: translate(0);
-      transform: translate(0);
-    }
-    .ea-theme-switch__checkbox:checked + .ea-theme-switch__container .ea-theme-switch__clouds {
-      bottom: -4.062em;
-    }
-    .ea-theme-switch__checkbox:checked + .ea-theme-switch__container .ea-theme-switch__stars-container {
-      top: 50%;
-      -webkit-transform: translateY(-50%);
-      -ms-transform: translateY(-50%);
-      transform: translateY(-50%);
-    }
-
-    .snowfall { position: fixed; z-index: 20; inset: 0; overflow: hidden; pointer-events: none; }
-    .snowflake {
-      position: absolute;
-      top: -8px;
-      left: var(--x);
-      width: var(--size);
-      height: var(--size);
-      border-radius: 50%;
-      background: rgba(255,255,255,.8);
-      box-shadow: 0 0 5px rgba(255,255,255,.35);
-      animation: snowfall var(--duration) linear var(--delay) infinite;
-    }
-    @keyframes snowfall {
-      to { transform: translate3d(var(--drift), calc(100vh + 16px), 0); }
-    }
-    main {
-      width: min(720px, calc(100% - 40px));
-      margin: auto;
-      padding: 64px 0;
-    }
-    .about-card {
-      padding: clamp(24px, 6vw, 52px);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--surface);
-      box-shadow: 0 12px 36px rgba(49,39,28,.08);
-      text-align: center;
-    }
-    .eyebrow {
-      margin: 0 0 12px;
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-    }
-    h1 { margin: 0; font: 400 clamp(36px, 6vw, 56px)/1.1 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
-    .about-copy { max-width: 520px; margin: 18px auto 0; color: var(--muted); }
-
-    /*
-     * From Uiverse.io by adeladel522 - https://uiverse.io/adeladel522/giant-earwig-69
-     * MIT License, Copyright (c) satyamchaudharydev, satyamchaudharydev (satyam), adeladel522
-     */
-    .ea-explore-btn {
-      position: relative;
-      transition: all 0.3s ease-in-out;
-      box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
-      padding-block: 0.75rem;
-      padding-inline: 1.6rem;
-      margin-top: 24px;
-      background-color: var(--wine);
-      border-radius: 9999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      color: #fff;
-      gap: 10px;
-      font-weight: 700;
-      border: 3px solid rgba(255, 255, 255, 0.3);
-      outline: none;
-      overflow: hidden;
-      font-size: 14px;
-      text-decoration: none;
-    }
-    .ea-explore-btn__icon {
-      width: 22px;
-      height: 22px;
-      flex-shrink: 0;
-      transition: all 0.3s ease-in-out;
-    }
-    .ea-explore-btn:hover {
-      transform: scale(1.05);
-      border-color: rgba(255, 255, 255, 0.6);
-    }
-    .ea-explore-btn:hover .ea-explore-btn__icon {
-      transform: translate(4px);
-    }
-    .ea-explore-btn:hover::before {
-      animation: ea-explore-shine 1.5s ease-out infinite;
-    }
-    .ea-explore-btn::before {
-      content: "";
-      position: absolute;
-      width: 100px;
-      height: 100%;
-      background-image: linear-gradient(
-        120deg,
-        rgba(255, 255, 255, 0) 30%,
-        rgba(255, 255, 255, 0.8),
-        rgba(255, 255, 255, 0) 70%
-      );
-      top: 0;
-      left: -100px;
-      opacity: 0.6;
-    }
-    .ea-explore-btn:focus-visible {
-      outline: 2px solid var(--gold);
-      outline-offset: 3px;
-    }
-    @keyframes ea-explore-shine {
-      0% { left: -100px; }
-      60% { left: 100%; }
-      to { left: 100%; }
-    }
-
-    footer { padding: 20px; color: var(--muted); text-align: center; border-top: 1px solid var(--header-line); font-size: 12px; }
-    @media (max-width: 780px) {
-      .site-header {
-        grid-template-columns: 1fr auto;
-        padding: 12px 18px;
-      }
-      .ea-nav-radio-group {
-        grid-column: 1 / -1;
-        justify-self: center;
-        order: 3;
-        width: 100%;
-      }
-      .ea-nav-radio-group label {
-        min-width: 0;
-        padding: 0.55rem 0.75rem;
-      }
-      main { padding: 40px 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .snowfall { display: none; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>අපි ගැන – Everafter</title>
+<script>try{if(localStorage.getItem('everafter-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extras.css">
 </head>
 <body>
-  <div class="snowfall" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="Everafter home">everafter<span>.</span></a>
+<div class="snowfall" aria-hidden="true"></div>
 
-    <!--
-      From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/slimy-chipmunk-97
-      MIT License, Copyright (c) chase2k25 (chandu.exe)
-    -->
-    <nav class="ea-nav-radio-group" aria-label="Main navigation">
-      <input type="radio" name="ea-main-nav" id="ea-nav-home" data-href="index.html" />
-      <label for="ea-nav-home">Home</label>
+<header class="nav"><div class="wrap">
+  <a href="index.html" class="logo brand">Everafter</a>
+  <button class="burger" aria-label="menu">☰</button>
+  <ul>
+    <li><a href="index.html">මුල් පිටුව</a></li>
+    <li><a href="about.html" class="active">අපි ගැන</a></li>
+    <li><a href="templates.html">ආකෘති</a></li>
+    <li><a href="invitation.html">ආරාධනා</a></li>
+    <li><a href="contact.html">සම්බන්ධ වන්න</a></li>
+    <li><a href="customize.html" class="cta">ඇණවුම් කරන්න</a></li>
+  </ul>
+</div></header>
 
-      <input type="radio" name="ea-main-nav" id="ea-nav-about" data-href="about.html" checked />
-      <label for="ea-nav-about" aria-current="page">About</label>
+<div class="page-hero"><div class="wrap">
+  <h1>අපි ගැන</h1>
+  <p>ඔබේ විශේෂ දිනයට සුදුසු ආරාධනාව</p>
+</div></div>
 
-      <input type="radio" name="ea-main-nav" id="ea-nav-contact" data-href="contact.html" />
-      <label for="ea-nav-contact">Contact</label>
+<section>
+  <div class="wrap split">
+    <div class="pic"></div>
+    <div>
+      <h2>Everafter කතාව</h2>
+      <p>Everafter යනු විවාහ ආරාධනා පත්‍ර සැලසුම් කරන සහ සකස් කර දෙන අපගේ සේවාවයි. හැම ආදර කතාවක්ම අද්විතීයයි. එම නිසා ඒ සෑම කතාවකටම ගැළපෙන අලංකාර ආරාධනාවක් නිර්මාණය කිරීම අපගේ අරමුණයි.</p>
+      <p>ඩිජිටල් ආරාධනා පත්‍ර මඟින් ඔබට වැය කරන කාලය සහ මුදල ඉතිරි කරගනිමින්, ඥාති මිත්‍රාදීන් වෙත එක් මොහොතකින් ඔබේ ආරාධනාව ළඟා කරවිය හැක.</p>
+      <a class="ea-explore-btn" href="templates.html">ආරාධනා ආකෘති බලන්න <svg fill="currentColor" viewBox="0 0 24 24" class="ea-explore-btn__icon" aria-hidden="true"><path clip-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z" fill-rule="evenodd"></path></svg></a>
+    </div>
+  </div>
+</section>
 
-      <div class="ea-nav-glider"></div>
-    </nav>
+<section class="alt">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow">Why Everafter</div><h2>අපගේ අගයන්</h2><div class="orn"></div></div>
+    <div class="values">
+      <div class="value"><h3>අලංකාර සැලසුම්</h3><p>සෑම ආකෘතියක්ම සූක්ෂ්මව සැලසුම් කරන ලද, වෘත්තීය පෙනුමකින් යුක්ත වේ.</p></div>
+      <div class="value"><h3>ඉක්මන් සේවාව</h3><p>ඔබේ විස්තර ලැබී ඉතා ඉක්මනින් ආරාධනාව සකස් කර බාර දෙමු.</p></div>
+      <div class="value"><h3>සාධාරණ මිල</h3><p>සෑම අයවැයකටම ගැළපෙන පහසු මිල ගණන්.</p></div>
+    </div>
+  </div>
+</section>
 
-    <!--
-      From Uiverse.io by Galahhad - https://uiverse.io/Galahhad/strong-squid-82
-      MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad)
-    -->
-    <label class="ea-theme-switch" id="theme-toggle" title="Switch to dark mode">
-      <input type="checkbox" class="ea-theme-switch__checkbox" id="theme-toggle-checkbox" aria-label="Switch to dark mode">
-      <div class="ea-theme-switch__container">
-        <div class="ea-theme-switch__clouds"></div>
-        <div class="ea-theme-switch__stars-container">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 55" fill="none" aria-hidden="true">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M135.831 3.00688C135.055 3.85027 134.111 4.29946 133 4.35447C134.111 4.40947 135.055 4.85867 135.831 5.71123C136.607 6.55462 136.996 7.56303 136.996 8.72727C136.996 7.95722 137.172 7.25134 137.525 6.59129C137.886 5.93124 138.372 5.39954 138.98 5.00535C139.598 4.60199 140.268 4.39114 141 4.35447C139.88 4.2903 138.936 3.85027 138.16 3.00688C137.384 2.16348 136.996 1.16425 136.996 0C136.996 1.16425 136.607 2.16348 135.831 3.00688ZM31 23.3545C32.1114 23.2995 33.0551 22.8503 33.8313 22.0069C34.6075 21.1635 34.9956 20.1642 34.9956 19C34.9956 20.1642 35.3837 21.1635 36.1599 22.0069C36.9361 22.8503 37.8798 23.2903 39 23.3545C38.2679 23.3911 37.5976 23.602 36.9802 24.0053C36.3716 24.3995 35.8864 24.9312 35.5248 25.5913C35.172 26.2513 34.9956 26.9572 34.9956 27.7273C34.9956 26.563 34.6075 25.5546 33.8313 24.7112C33.0551 23.8587 32.1114 23.4095 31 23.3545ZM0 36.3545C1.11136 36.2995 2.05513 35.8503 2.83131 35.0069C3.6075 34.1635 3.99559 33.1642 3.99559 32C3.99559 33.1642 4.38368 34.1635 5.15987 35.0069C5.93605 35.8503 6.87982 36.2903 8 36.3545C7.26792 36.3911 6.59757 36.602 5.98015 37.0053C5.37155 37.3995 4.88644 37.9312 4.52481 38.5913C4.172 39.2513 3.99559 39.9572 3.99559 40.7273C3.99559 39.563 3.6075 38.5546 2.83131 37.7112C2.05513 36.8587 1.11136 36.4095 0 36.3545ZM56.8313 24.0069C56.0551 24.8503 55.1114 25.2995 54 25.3545C55.1114 25.4095 56.0551 25.8587 56.8313 26.7112C57.6075 27.5546 57.9956 28.563 57.9956 29.7273C57.9956 28.9572 58.172 28.2513 58.5248 27.5913C58.8864 26.9312 59.3716 26.3995 59.9802 26.0053C60.5976 25.602 61.2679 25.3911 62 25.3545C60.8798 25.2903 59.9361 24.8503 59.1599 24.0069C58.3837 23.1635 57.9956 22.1642 57.9956 21C57.9956 22.1642 57.6075 23.1635 56.8313 24.0069ZM81 25.3545C82.1114 25.2995 83.0551 24.8503 83.8313 24.0069C84.6075 23.1635 84.9956 22.1642 84.9956 21C84.9956 22.1642 85.3837 23.1635 86.1599 24.0069C86.9361 24.8503 87.8798 25.2903 89 25.3545C88.2679 25.3911 87.5976 25.602 86.9802 26.0053C86.3716 26.3995 85.8864 26.9312 85.5248 27.5913C85.172 28.2513 84.9956 28.9572 84.9956 29.7273C84.9956 28.563 84.6075 27.5546 83.8313 26.7112C83.0551 25.8587 82.1114 25.4095 81 25.3545ZM136 36.3545C137.111 36.2995 138.055 35.8503 138.831 35.0069C139.607 34.1635 139.996 33.1642 139.996 32C139.996 33.1642 140.384 34.1635 141.16 35.0069C141.936 35.8503 142.88 36.2903 144 36.3545C143.268 36.3911 142.598 36.602 141.98 37.0053C141.372 37.3995 140.886 37.9312 140.525 38.5913C140.172 39.2513 139.996 39.9572 139.996 40.7273C139.996 39.563 139.607 38.5546 138.831 37.7112C138.055 36.8587 137.111 36.4095 136 36.3545ZM101.831 49.0069C101.055 49.8503 100.111 50.2995 99 50.3545C100.111 50.4095 101.055 50.8587 101.831 51.7112C102.607 52.5546 102.996 53.563 102.996 54.7273C102.996 53.9572 103.172 53.2513 103.525 52.5913C103.886 51.9312 104.372 51.3995 104.98 51.0053C105.598 50.602 106.268 50.3911 107 50.3545C105.88 50.2903 104.936 49.8503 104.16 49.0069C103.384 48.1635 102.996 47.1642 102.996 46C102.996 47.1642 102.607 48.1635 101.831 49.0069Z" fill="currentColor"></path>
-          </svg>
-        </div>
-        <div class="ea-theme-switch__circle-container">
-          <div class="ea-theme-switch__sun-moon-container">
-            <div class="ea-theme-switch__moon">
-              <div class="ea-theme-switch__spot"></div>
-              <div class="ea-theme-switch__spot"></div>
-              <div class="ea-theme-switch__spot"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </label>
-  </header>
-
-  <main>
-    <article class="about-card">
-      <p class="eyebrow">About Everafter</p>
-      <h1>Invitations made personal</h1>
-      <p class="about-copy">Choose a design, add your celebration details and photos, then preview your invitation before sharing it with the people you love.</p>
-      <!--
-        From Uiverse.io by adeladel522 - https://uiverse.io/adeladel522/giant-earwig-69
-        MIT License, Copyright (c) satyamchaudharydev, satyamchaudharydev (satyam), adeladel522
-      -->
-      <a class="ea-explore-btn" href="index.html">
-        Explore invitation designs
-        <svg fill="currentColor" viewBox="0 0 24 24" class="ea-explore-btn__icon" aria-hidden="true">
-          <path
-            clip-rule="evenodd"
-            d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm4.28 10.28a.75.75 0 000-1.06l-3-3a.75.75 0 10-1.06 1.06l1.72 1.72H8.25a.75.75 0 000 1.5h5.69l-1.72 1.72a.75.75 0 101.06 1.06l3-3z"
-            fill-rule="evenodd"
-          ></path>
-        </svg>
-      </a>
-    </article>
-  </main>
-  <footer>Made with Dulana Nethmina</footer>
-  <script>
-    (function () {
-      const snowContainer = document.querySelector(".snowfall");
-      for (let index = 0; index < 28; index += 1) {
-        const snowflake = document.createElement("span");
-        snowflake.className = "snowflake";
-        snowflake.style.setProperty("--x", Math.random() * 100 + "%");
-        snowflake.style.setProperty("--size", 2 + Math.random() * 3 + "px");
-        snowflake.style.setProperty("--duration", 9 + Math.random() * 12 + "s");
-        snowflake.style.setProperty("--delay", Math.random() * -20 + "s");
-        snowflake.style.setProperty("--drift", (Math.random() * 100 - 50) + "px");
-        snowContainer.append(snowflake);
-      }
-
-      const navRadios = document.querySelectorAll('input[name="ea-main-nav"]');
-      navRadios.forEach(function (radio) {
-        radio.addEventListener("change", function () {
-          const targetHref = radio.dataset.href;
-          if (targetHref && !window.location.pathname.endsWith(targetHref)) {
-            window.setTimeout(function () {
-              window.location.href = targetHref;
-            }, 320);
-          }
-        });
-      });
-
-      const themeToggle = document.getElementById("theme-toggle");
-      const themeCheckbox = document.getElementById("theme-toggle-checkbox");
-      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-      function applyTheme(theme) {
-        const isDark = theme === "dark";
-        document.documentElement.dataset.theme = isDark ? "dark" : "light";
-        themeCheckbox.checked = isDark;
-        const label = "Switch to " + (isDark ? "light" : "dark") + " mode";
-        themeCheckbox.setAttribute("aria-label", label);
-        themeToggle.title = label;
-        themeColorMeta.content = isDark ? "#171512" : "#f8f5f0";
-        try {
-          localStorage.setItem("everafter-theme", isDark ? "dark" : "light");
-        } catch (error) {
-          console.warn("Appearance preference could not be saved:", error);
-        }
-      }
-      applyTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
-      themeCheckbox.addEventListener("change", function () {
-        applyTheme(themeCheckbox.checked ? "dark" : "light");
-      });
-    }());
-  </script>
+<footer><div class="wrap">
+  <div class="logo brand">Everafter</div>
+  <ul>
+    <li><a href="index.html">මුල් පිටුව</a></li>
+    <li><a href="about.html">අපි ගැන</a></li>
+    <li><a href="templates.html">ආකෘති</a></li>
+    <li><a href="invitation.html">ආරාධනා</a></li>
+    <li><a href="contact.html">සම්බන්ධ වන්න</a></li>
+    <li><a href="customize.html">ඇණවුම් කරන්න</a></li>
+  </ul>
+  <small>© 2026 Everafter. සියලු හිමිකම් ඇවිරිණි. · Made by Dulana Nethmina</small>
+</div></footer>
+<script src="script.js"></script>
+<script src="extras.js"></script>
 </body>
 </html>

@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ආරාධනාව සකසන්න – Everafter</title>
+<script>try{if(localStorage.getItem('everafter-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extras.css">
+</head>
+<body>
+<div class="snowfall" aria-hidden="true"></div>
+
+<header class="nav"><div class="wrap">
+  <a href="index.html" class="logo brand">Everafter</a>
+  <button class="burger" aria-label="menu">☰</button>
+  <ul>
+    <li><a href="index.html">මුල් පිටුව</a></li>
+    <li><a href="about.html">අපි ගැන</a></li>
+    <li><a href="templates.html">ආකෘති</a></li>
+    <li><a href="invitation.html">ආරාධනා</a></li>
+    <li><a href="contact.html">සම්බන්ධ වන්න</a></li>
+    <li><a href="customize.html" class="cta active">ඇණවුම් කරන්න</a></li>
+  </ul>
+</div></header>
+
+<div class="page-hero"><div class="wrap">
+  <h1 id="page-main-title">ඔබේ ආරාධනාව සකසන්න</h1>
+  <p id="page-main-sub">ආකෘතියක් තෝරා ඔබේ විස්තර ඇතුළත් කර සජීවීව බලන්න</p>
+</div></div>
+
+<main>
+  <!-- STEP 1: Choose Invitation Card (Shown if no ?design= parameter is passed) -->
+  <section class="step-section active" id="design-step" aria-labelledby="design-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Step 1 · Choose Your Design</div>
+        <h2 id="design-title">ඔබ කැමති ආරාධනා ආකෘතිය තෝරන්න</h2>
+        <div class="orn"></div>
+      </div>
+
+      <div class="design-grid" id="design-grid">
+        <article class="design-select-card" data-design="classic">
+          <div class="dsc-thumb g1">
+            <span class="preview-pill">Live Preview</span>
+            <span class="price-badge">LKR 750</span>
+            <div class="mini"><span>WEDDING</span><div class="brand">Classic Romance</div><span>INVITATION</span></div>
+            <div class="card-live-frame-wrap" aria-hidden="true">
+              <iframe class="card-live-frame" data-src="./wedding invitation 1/index.html" title="Classic Romance Preview" loading="lazy" tabindex="-1"></iframe>
+            </div>
+          </div>
+          <div class="dsc-body">
+            <h3>රාජකීය රන්වන්</h3>
+            <div class="dsc-en">Classic Romance · Aarav &amp; Meera</div>
+            <p>රන්වන් සහ ඇත්දළ පැහැයෙන් යුත් සම්භාවනීය ආකෘතියක්.</p>
+            <div class="dsc-actions">
+              <button type="button" class="btn select-design-btn" data-design="classic">තෝරා Fill කරන්න →</button>
+              <a href="./wedding invitation 1/index.html" target="_blank" rel="noopener" class="btn outline" onclick="event.stopPropagation()">Preview</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="design-select-card" data-design="kandyan">
+          <div class="dsc-thumb g2">
+            <span class="preview-pill">Live Preview</span>
+            <span class="price-badge">LKR 500</span>
+            <div class="mini"><span>WEDDING</span><div class="brand">Kandyan Blessings</div><span>INVITATION</span></div>
+            <div class="card-live-frame-wrap" aria-hidden="true">
+              <iframe class="card-live-frame" data-src="./wedding invitation 2/index.HTML" title="Kandyan Blessings Preview" loading="lazy" tabindex="-1"></iframe>
+            </div>
+          </div>
+          <div class="dsc-body">
+            <h3>රෝස මල් ආදරය</h3>
+            <div class="dsc-en">Kandyan Blessings · Kasun &amp; Dilini</div>
+            <p>මෘදු රෝස වර්ණ සහ මල් සැරසිලි සහිත රමණීය ආකෘතියක්.</p>
+            <div class="dsc-actions">
+              <button type="button" class="btn select-design-btn" data-design="kandyan">තෝරා Fill කරන්න →</button>
+              <a href="./wedding invitation 2/index.HTML" target="_blank" rel="noopener" class="btn outline" onclick="event.stopPropagation()">Preview</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="design-select-card" data-design="watercolor">
+          <div class="dsc-thumb g3">
+            <span class="preview-pill">Live Preview</span>
+            <span class="price-badge">LKR 1,000</span>
+            <div class="mini"><span>WEDDING</span><div class="brand">Watercolor Film</div><span>INVITATION</span></div>
+            <div class="card-live-frame-wrap" aria-hidden="true">
+              <iframe class="card-live-frame" data-src="./wedding invitation 3/index4.html" title="Watercolor Film Preview" loading="lazy" tabindex="-1"></iframe>
+            </div>
+          </div>
+          <div class="dsc-body">
+            <h3>මරකත උයන</h3>
+            <div class="dsc-en">Watercolor Film · Arun &amp; Sanduni</div>
+            <p>හරිත පැහැති උද්‍යාන තේමාව සහ චිත්‍රපට ආකාරයේ නවීන ආකෘතියක්.</p>
+            <div class="dsc-actions">
+              <button type="button" class="btn select-design-btn" data-design="watercolor">තෝරා Fill කරන්න →</button>
+              <a href="./wedding invitation 3/index4.html" target="_blank" rel="noopener" class="btn outline" onclick="event.stopPropagation()">Preview</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 2: Live Editor & Live Preview -->
+  <section class="step-section" id="customize-step" aria-labelledby="details-title">
+    <div class="wrap">
+      <div class="pay-box">
+        <h3>ගෙවීම් සහ PIN ලබා ගැනීමේ විස්තර (<span id="pay-price-badge">LKR 750</span>)</h3>
+        <p>පහත විස්තර පුරවා <b>"ආරාධනාව සාදන්න"</b> ක්ලික් කරන්න. ඉන්පසු <strong id="pay-price-text">LKR 750</strong> ගෙවා receipt / screenshot එක WhatsApp මඟින් එවූ පසු ඔබට PIN අංකය ලැබේ.</p>
+        <div class="pay-details">
+          <div><b>තෝරාගත් ආකෘතිය</b><span id="pay-design-name">Classic Romance</span></div>
+          <div><b>ගෙවිය යුතු මුදල</b><span id="pay-price-box">LKR 750</span></div>
+          <div><b>WhatsApp අංකය</b>076 727 7319</div>
+        </div>
+      </div>
+
+      <div class="editor">
+        <!-- Left: Form -->
+        <div class="panel">
+          <div class="chosen-pill" id="chosen-design">ආකෘතිය: Classic Romance · LKR 750</div>
+          <h2 id="details-title">ආරාධනා විස්තර ඇතුළත් කරන්න</h2>
+          <p class="hint">ඔබ Type කරන විට දකුණු පස Live Preview එකේ ස්වයංක්‍රීයව වෙනස් වේ.</p>
+
+          <form id="invitation-form">
+            <div class="fields">
+              <div class="field wide">
+                <label for="type">උත්සව වර්ගය (Celebration)</label>
+                <select id="type" name="type">
+                  <option value="Wedding Invitation">Wedding Invitation (විවාහ මංගල්‍යය)</option>
+                  <option value="Homecoming Invitation">Homecoming Invitation (දෙවන ගමන)</option>
+                  <option value="Engagement Invitation">Engagement Invitation (විවාහ ගිවිසුම)</option>
+                  <option value="Birthday Invitation">Birthday Invitation (උපන්දින උත්සවය)</option>
+                  <option value="Other Celebration">Other Celebration (වෙනත් උත්සවයක්)</option>
+                </select>
+              </div>
+
+              <div class="field wide">
+                <label for="names">යුවළගේ නම් (Couple Names)</label>
+                <input id="names" name="names" type="text" value="Kasun &amp; Nimali" maxlength="80" required>
+              </div>
+
+              <div class="field">
+                <label for="date">දිනය සහ වේලාව (Date &amp; Time)</label>
+                <input id="date" name="date" type="datetime-local" value="2026-12-20T09:30" required>
+              </div>
+
+              <div class="field" id="theme-field">
+                <label for="theme">වර්ණ තේමාව (Colour Theme)</label>
+                <select id="theme" name="theme">
+                  <option value="gold">Royal Gold</option>
+                  <option value="rose">Blush Rose</option>
+                  <option value="emerald">Emerald Green</option>
+                </select>
+              </div>
+
+              <div class="field wide">
+                <label for="venue">උත්සව ශාලාව / ස්ථානය (Hotel / Hall)</label>
+                <input id="venue" name="venue" type="text" value="Grand Ballroom, Colombo" maxlength="120" required>
+              </div>
+
+              <div class="field wide" id="dress-code-field" hidden>
+                <label>ඇඳුම් වර්ණ (Dress-code colours)</label>
+                <div id="dress-color-rows"></div>
+                <button class="mini-btn" id="add-dress-color" type="button">+ වර්ණයක් එක් කරන්න</button>
+              </div>
+
+              <div class="field wide" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+                <label id="schedule-label">වැඩසටහන් පෙළගැස්ම (Wedding Program)</label>
+                <div id="schedule-rows"></div>
+                <button class="mini-btn" id="add-schedule-event" type="button">+ වැඩසටහනක් එක් කරන්න</button>
+              </div>
+
+              <div class="field wide">
+                <label for="map">Google Maps Link <span class="optional">(අත්‍යවශ්‍ය නොවේ)</span></label>
+                <input id="map" name="map" type="url" placeholder="https://maps.google.com/...">
+              </div>
+
+              <div class="field wide" id="photo-field">
+                <label for="photos">ඡායාරූප (Photos) <span class="optional">(උපරිම 4ක්; 2 MB බැගින්)</span></label>
+                <input id="photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+                <p class="status" id="photo-status" aria-live="polite">ඔබේ දුරකථනයෙන් හෝ පරිගණකයෙන් ඡායාරූප තෝරන්න.</p>
+              </div>
+
+              <div class="field wide">
+                <label for="msg" id="msg-label">ආරාධනා පණිවිඩය (Invitation Message)</label>
+                <textarea id="msg" name="msg" maxlength="300">With joyful hearts, we invite you to celebrate this special day with us.</textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn outline" id="back-button" type="button">← වෙනත් ආකෘතියක්</button>
+              <button class="btn" type="submit">ආරාධනාව සාදන්න →</button>
+            </div>
+          </form>
+
+          <!-- Step 3: WhatsApp & PIN Unlock -->
+          <section class="result" id="result" aria-live="polite" hidden>
+            <h3>1. ගෙවීම් Receipt එක WhatsApp එවන්න</h3>
+            <p>පහත බොත්තම ඔබා ඔබේ විස්තර සහ <strong id="wa-price-note">LKR 750</strong> ගෙවීම් receipt එක අපට එවන්න. අපි ඔබට PIN අංකය එවන්නෙමු.</p>
+            <a class="btn" id="payment-whatsapp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp හරහා යවන්න</a>
+
+            <form id="pin-form" style="margin-top:20px">
+              <label for="pin-code">2. ඔබට ලැබුණු PIN අංකය ඇතුළත් කරන්න</label>
+              <div class="pin-entry">
+                <input id="pin-code" name="pin" type="password" autocomplete="one-time-code" placeholder="PIN අංකය (උදා: vip001)" required>
+                <button class="btn" type="submit">Unlock කරන්න</button>
+              </div>
+              <p class="pin-err" id="pin-error" role="alert" hidden>PIN අංකය වැරදියි. කරුණාකර නැවත පරීක්ෂා කරන්න.</p>
+            </form>
+
+            <div class="unlocked" id="unlocked-link" aria-live="polite" hidden>
+              <h3>ඔබේ Live ආරාධනා Link එක සූදානම්! 🎉</h3>
+              <p>පහත Link එක Copy කර WhatsApp හරහා ඥාති මිත්‍රාදීන්ට යවන්න, නැතහොත් HTML ගොනුව Download කරගන්න.</p>
+              <input id="invitation-link" aria-label="Personalized invitation link" readonly>
+              <div>
+                <a class="btn" id="open-invitation" href="#" target="_blank" rel="noopener noreferrer">අලුත් Window එකකින් බලන්න</a>
+                <button class="btn outline" id="copy-invitation-link" type="button">Link එක Copy කරන්න</button>
+                <button class="btn outline" id="download-invitation" type="button">HTML Download</button>
+              </div>
+              <p class="status" id="link-copy-status" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right: Live Preview -->
+        <div class="panel preview-panel" aria-labelledby="preview-title">
+          <div class="pv-head">
+            <h2 id="preview-title">Live Preview</h2>
+            <span class="live">LIVE සජීවී පෙරදසුන</span>
+          </div>
+          <p class="hint">වම් පස Type කරන සෑම වෙනසක්ම මෙහි සජීවීව දිස්වේ.</p>
+          <iframe id="preview-frame" title="Live preview of your personalized invitation"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <div class="logo brand">Everafter</div>
+  <ul>
+    <li><a href="index.html">මුල් පිටුව</a></li>
+    <li><a href="about.html">අපි ගැන</a></li>
+    <li><a href="templates.html">ආකෘති</a></li>
+    <li><a href="invitation.html">ආරාධනා</a></li>
+    <li><a href="contact.html">සම්බන්ධ වන්න</a></li>
+    <li><a href="customize.html">ඇණවුම් කරන්න</a></li>
+  </ul>
+  <small>© 2026 Everafter. සියලු හිමිකම් ඇවිරිණි. · Made by Dulana Nethmina</small>
+</div></footer>
+
+<script src="script.js"></script>
+<script src="extras.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var DESIGN_META = {
+    classic: {
+      titleSi: "රාජකීය රන්වන්",
+      titleEn: "Classic Romance",
+      price: "LKR 750",
+      path: "./wedding invitation 1/index.html",
+      accent: "#b8924a",
+      accentDark: "#8f6d2e",
+      bg: "#fbf3e0"
+    },
+    kandyan: {
+      titleSi: "රෝස මල් ආදරය",
+      titleEn: "Kandyan Blessings",
+      price: "LKR 500",
+      path: "./wedding invitation 2/index.HTML",
+      accent: "#c0707c",
+      accentDark: "#a3525e",
+      bg: "#fdf0f0"
+    },
+    watercolor: {
+      titleSi: "මරකත උයන",
+      titleEn: "Watercolor Film",
+      price: "LKR 1,000",
+      path: "./wedding invitation 3/index4.html",
+      accent: "#4f7a62",
+      accentDark: "#2f4a3c",
+      bg: "#eef5ef"
+    }
+  };
+
+  var DESIGN_DEFAULTS = {
+    classic: {
+      fields: {
+        type: "Wedding Invitation",
+        names: "Aarav & Meera",
+        date: "2026-12-20T09:30",
+        venue: "Grand Ballroom, Colombo",
+        map: "",
+        theme: "gold",
+        msg: "With joyful hearts, we invite you to celebrate this special day with us."
+      },
+      dressColors: [],
+      schedule: [
+        { title: "Poruwa Ceremony", time: "09:30" },
+        { title: "Reception & Lunch", time: "12:30" },
+        { title: "First Dance", time: "14:30" }
+      ]
+    },
+    kandyan: {
+      fields: {
+        type: "Wedding Invitation",
+        names: "Kasun & Dilini",
+        date: "2027-02-14T08:30",
+        venue: "The Grand Kandyan Hotel, Kandy",
+        map: "",
+        theme: "rose",
+        msg: "Two hearts, one journey, and a lifetime of blessings."
+      },
+      dressColors: [],
+      schedule: [
+        { title: "Poruwa Ceremony", time: "09:05" },
+        { title: "Lunch & Reception", time: "12:30" }
+      ]
+    },
+    watercolor: {
+      fields: {
+        type: "Wedding Invitation",
+        names: "Arun & Sanduni",
+        date: "2026-12-20T09:30",
+        venue: "Mount Lavinia Hotel, Sri Lanka",
+        map: "",
+        theme: "emerald",
+        msg: "Join us as we begin our forever together."
+      },
+      dressColors: [
+        { name: "Navy", color: "#293b5a" },
+        { name: "Champagne", color: "#ead9b5" }
+      ],
+      schedule: [
+        { title: "Wedding Ceremony", time: "09:30" },
+        { title: "Reception & Dinner", time: "12:30" }
+      ]
+    }
+  };
+
+  var WA_NUMBER = "94767277319";
+  var VALID_PIN = "vip001";
+  var MAX_EVENTS = 12;
+  var MAX_PHOTOS = 4;
+  var MAX_BYTES = 2 * 1024 * 1024;
+
+  var designStep = document.getElementById("design-step");
+  var customizeStep = document.getElementById("customize-step");
+  var form = document.getElementById("invitation-form");
+  var previewFrame = document.getElementById("preview-frame");
+  var scheduleRows = document.getElementById("schedule-rows");
+  var addScheduleButton = document.getElementById("add-schedule-event");
+  var dressColorRows = document.getElementById("dress-color-rows");
+  var addDressColorButton = document.getElementById("add-dress-color");
+  var photoInput = document.getElementById("photos");
+  var photoStatus = document.getElementById("photo-status");
+  var result = document.getElementById("result");
+  var paymentWhatsapp = document.getElementById("payment-whatsapp");
+  var pinForm = document.getElementById("pin-form");
+  var pinInput = document.getElementById("pin-code");
+  var pinError = document.getElementById("pin-error");
+  var unlockedLink = document.getElementById("unlocked-link");
+  var invitationLink = document.getElementById("invitation-link");
+  var openInvitation = document.getElementById("open-invitation");
+  var copyInvitationLink = document.getElementById("copy-invitation-link");
+  var downloadInvitationButton = document.getElementById("download-invitation");
+  var linkCopyStatus = document.getElementById("link-copy-status");
+
+  var fields = ["type", "names", "date", "venue", "map", "theme", "msg"];
+  var selectedDesign = "classic";
+  var previewTimer = null;
+  var invitationUrl = "";
+  var invitationPhotos = [];
+  var latestCopyRecord = null;
+  var currentPreviewSrc = "";
+  var templateLoadFailed = false;
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function formatTime12(t) {
+    var p = String(t || "").split(":");
+    if (p.length < 2) return "";
+    var h = parseInt(p[0], 10);
+    var m = p[1];
+    if (isNaN(h)) return "";
+    var ampm = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12;
+    return h + ":" + m + " " + ampm;
+  }
+
+  function formatDateDisplay(val) {
+    if (!val) return { date: "", time: "" };
+    var d = new Date(val);
+    if (isNaN(d.getTime())) return { date: val, time: "" };
+    return {
+      date: d.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" }),
+      time: d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
+    };
+  }
+
+  function generateUniqueCopyId() {
+    return "inv-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+  }
+
+  function createCopySnapshot() {
+    var current = JSON.parse(JSON.stringify(buildInvitationData()));
+    delete current.photos;
+    return {
+      copyId: generateUniqueCopyId(),
+      template: selectedDesign,
+      createdAt: new Date().toISOString(),
+      data: current
+    };
+  }
+
+  function makeCopyLink(copyRecord) {
+    var encoded = encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(copyRecord)))));
+    var base = window.location.href.split("#")[0].split("?")[0];
+    return base + "#invite=" + encoded;
+  }
+
+  function readCopyFromUrlHash() {
+    var match = (window.location.hash || "").match(/#invite=([^&]+)/);
+    if (!match) return null;
+    try {
+      return JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(match[1])))));
+    } catch (err) {
+      return null;
+    }
+  }
+
+  // Fallback live HTML renderer if external template folder isn't reachable
+  function buildFallbackHTML(data) {
+    var meta = DESIGN_META[data.design] || DESIGN_META.classic;
+    var dt = formatDateDisplay(data.date);
+    var sched = (data.schedule || []).filter(function (s) { return s.title; });
+    var dress = (data.dressColors || []).filter(function (c) { return c.color; });
+    var photos = (data.photos || []).map(function (p) { return typeof p === "string" ? p : p.dataUrl; }).filter(Boolean);
+
+    var html =
+      '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Noto+Sans+Sinhala:wght@400;600&display=swap">' +
+      '<style>' +
+      '*{box-sizing:border-box;margin:0;padding:0}' +
+      'body{font-family:"Noto Sans Sinhala",sans-serif;background:' + meta.bg + ';color:#2b2420;padding:24px 14px;min-height:100vh;display:grid;place-items:center}' +
+      '.card{width:100%;max-width:460px;background:#fffdf8;border-radius:16px;padding:12px;box-shadow:0 16px 42px rgba(0,0,0,.12)}' +
+      '.inner{border:1.5px solid ' + meta.accent + ';border-radius:10px;padding:38px 24px;text-align:center}' +
+      '.eyebrow{font-size:.8rem;letter-spacing:2px;text-transform:uppercase;color:#6f645a}' +
+      'h1{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:2.4rem;color:' + meta.accentDark + ';margin:12px 0;line-height:1.25}' +
+      '.orn{width:76px;height:2px;background:linear-gradient(90deg,transparent,' + meta.accent + ',transparent);margin:12px auto 18px}' +
+      '.msg{color:#5e544b;font-style:italic;margin-bottom:18px;line-height:1.6}' +
+      '.date{font-weight:600;font-size:1.1rem;color:' + meta.accentDark + '}' +
+      '.time{color:#6f645a;font-size:.95rem;margin-bottom:8px}' +
+      '.venue{font-weight:600;margin-top:6px}' +
+      '.btn{display:inline-block;margin-top:14px;padding:9px 22px;border-radius:30px;background:' + meta.accent + ';color:#fff;text-decoration:none;font-size:.9rem}' +
+      'h2{font-family:"Cormorant Garamond",serif;font-size:1.45rem;color:' + meta.accentDark + ';margin:26px 0 10px}' +
+      '.prog{list-style:none;max-width:300px;margin:auto;text-align:left}' +
+      '.prog li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #e2d6c1;font-size:.92rem}' +
+      '.sw{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}' +
+      '.sw div{font-size:.82rem;color:#6f645a}.sw i{display:block;width:36px;height:36px;border-radius:50%;margin:0 auto 4px;border:2px solid #e2d6c1}' +
+      '.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}' +
+      '.brand{margin-top:28px;font-family:"Cormorant Garamond",serif;font-style:italic;color:' + meta.accent + ';font-size:1.35rem}' +
+      '</style></head><body><div class="card"><div class="inner">' +
+      '<div class="eyebrow">' + esc(data.type || "Wedding Invitation") + '</div>' +
+      '<h1>' + esc(data.names || "Your Names") + '</h1>' +
+      '<div class="orn"></div>' +
+      (data.msg ? '<p class="msg">' + esc(data.msg) + '</p>' : '') +
+      (dt.date ? '<div class="date">' + esc(dt.date) + '</div><div class="time">' + esc(dt.time) + '</div>' : '') +
+      (data.venue ? '<div class="venue">' + esc(data.venue) + '</div>' : '') +
+      (/^https?:\/\//i.test(data.map || "") ? '<a class="btn" href="' + esc(data.map) + '" target="_blank" rel="noopener">View on Google Maps</a>' : '') +
+      (sched.length ? '<h2>Program</h2><ul class="prog">' + sched.map(function (e) {
+        return '<li><span>' + esc(e.title) + '</span><b>' + esc(formatTime12(e.time)) + '</b></li>';
+      }).join('') + '</ul>' : '') +
+      (dress.length ? '<h2>Dress Code</h2><div class="sw">' + dress.map(function (c) {
+        return '<div><i style="background:' + esc(c.color) + '"></i>' + esc(c.name) + '</div>';
+      }).join('') + '</div>' : '') +
+      (photos.length ? '<h2>Moments of Love</h2><div class="gal">' + photos.map(function (src) {
+        return '<img src="' + src + '" alt="">';
+      }).join('') + '</div>' : '') +
+      '<div class="brand">Everafter</div>' +
+      '</div></div></body></html>';
+    return html;
+  }
+
+  function createScheduleRow(event) {
+    var row = document.createElement("div");
+    row.className = "row3";
+    row.innerHTML =
+      '<label>වැඩසටහන (Event)<input class="event-category" type="text" maxlength="40" value="' + esc(event && event.title ? event.title : "") + '"></label>' +
+      '<label>වේලාව (Time)<input class="event-time" type="time" value="' + esc(event && event.time ? event.time : "") + '"></label>' +
+      '<button class="x schedule-remove" type="button" aria-label="Remove">×</button>';
+    return row;
+  }
+
+  function createDressColorRow(color) {
+    var row = document.createElement("div");
+    row.className = "row3 dress";
+    row.innerHTML =
+      '<label>වර්ණයේ නම<input class="dress-color-name" type="text" maxlength="30" value="' + esc(color ? color.name : "Gold") + '"></label>' +
+      '<label>වර්ණය<input class="dress-color-input" type="color" value="' + esc(color ? color.color : "#b58b45") + '"></label>' +
+      '<button class="x dress-color-remove" type="button" aria-label="Remove">×</button>';
+    return row;
+  }
+
+  function readDressColors() {
+    return Array.from(dressColorRows.querySelectorAll(".row3")).map(function (row) {
+      return {
+        name: row.querySelector(".dress-color-name").value.trim() || row.querySelector(".dress-color-input").value.toUpperCase(),
+        color: row.querySelector(".dress-color-input").value
+      };
+    });
+  }
+
+  function readSchedule() {
+    return Array.from(scheduleRows.querySelectorAll(".row3")).map(function (row) {
+      return {
+        title: row.querySelector(".event-category").value.trim(),
+        time: row.querySelector(".event-time").value
+      };
+    }).filter(function (e) { return e.title; });
+  }
+
+  function updateScheduleControls() {
+    addScheduleButton.disabled = scheduleRows.querySelectorAll(".row3").length >= MAX_EVENTS;
+  }
+
+  function invalidateInvitation() {
+    result.hidden = true;
+    unlockedLink.hidden = true;
+    pinForm.reset();
+    pinError.hidden = true;
+    linkCopyStatus.textContent = "";
+    copyInvitationLink.textContent = "Link එක Copy කරන්න";
+    invitationUrl = "";
+  }
+
+  function updateUIForDesign(design) {
+    var meta = DESIGN_META[design] || DESIGN_META.classic;
+    document.getElementById("chosen-design").textContent = "ආකෘතිය: " + meta.titleSi + " (" + meta.titleEn + ") · " + meta.price;
+    document.getElementById("pay-price-badge").textContent = meta.price;
+    document.getElementById("pay-price-text").textContent = meta.price;
+    document.getElementById("pay-price-box").textContent = meta.price;
+    document.getElementById("pay-design-name").textContent = meta.titleSi + " (" + meta.titleEn + ")";
+    document.getElementById("wa-price-note").textContent = meta.price;
+
+    document.getElementById("dress-code-field").hidden = design !== "watercolor";
+    document.getElementById("photo-field").hidden = design === "watercolor";
+    document.getElementById("theme-field").hidden = design === "watercolor";
+  }
+
+  function applyDesignDefaults(design) {
+    var defaults = DESIGN_DEFAULTS[design] || DESIGN_DEFAULTS.classic;
+    fields.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && defaults.fields[id] !== undefined) el.value = defaults.fields[id];
+    });
+    scheduleRows.innerHTML = "";
+    defaults.schedule.forEach(function (ev) { scheduleRows.appendChild(createScheduleRow(ev)); });
+    dressColorRows.innerHTML = "";
+    (defaults.dressColors || []).forEach(function (c) { dressColorRows.appendChild(createDressColorRow(c)); });
+    photoInput.value = "";
+    invitationPhotos = [];
+    photoStatus.textContent = "ඔබේ දුරකථනයෙන් හෝ පරිගණකයෙන් ඡායාරූප තෝරන්න.";
+    updateScheduleControls();
+    invalidateInvitation();
+  }
+
+  function buildInvitationData(overrideData) {
+    if (overrideData) return overrideData;
+    var values = {};
+    fields.forEach(function (id) {
+      var el = document.getElementById(id);
+      values[id] = el ? el.value.trim() : "";
+    });
+    values.design = selectedDesign;
+    values.schedule = readSchedule();
+    values.dressColors = readDressColors();
+    values.photos = invitationPhotos;
+    return values;
+  }
+
+  // Live typing sync: sends structured postMessage + direct DOM hooks to the invitation iframe
+  function syncLiveContentToFrame(frame, data, copyLabel) {
+    if (!frame || !frame.contentWindow) return;
+
+    // 1. Standard postMessage protocol supported by custom wedding invitation templates
+    frame.contentWindow.postMessage({
+      type: "invitation-update",
+      data: data,
+      photos: Array.isArray(invitationPhotos) ? invitationPhotos : [],
+      copyLabel: copyLabel || (latestCopyRecord ? "Copy ID: " + latestCopyRecord.copyId : "Live Preview")
+    }, "*");
+
+    if (Array.isArray(invitationPhotos) && invitationPhotos.length) {
+      frame.contentWindow.postMessage({
+        type: "invitation-photos",
+        photos: invitationPhotos
+      }, "*");
+    }
+
+    // 2. Direct same-origin DOM fallback so any data-field / id hooks update instantaneously on keystroke
+    try {
+      var doc = frame.contentDocument;
+      if (!doc || !doc.body) return;
+
+      // If browser loaded a 404/error page, switch smoothly to built-in standalone invitation renderer
+      var bodyText = (doc.body.textContent || "").trim();
+      if (/404|Not Found|Cannot GET/i.test(doc.title) || (bodyText.length < 40 && /not found/i.test(bodyText))) {
+        templateLoadFailed = true;
+        frame.srcdoc = buildFallbackHTML(data);
+        return;
+      }
+
+      var dt = formatDateDisplay(data.date);
+      var mapSelectors = {
+        "[data-field='names'], #inv-names, .inv-names": data.names,
+        "[data-field='type'], #inv-type, .inv-type": data.type,
+        "[data-field='venue'], #inv-venue, .inv-venue": data.venue,
+        "[data-field='msg'], #inv-msg, .inv-msg": data.msg,
+        "[data-field='date'], #inv-date, .inv-date": dt.date,
+        "[data-field='time'], #inv-time, .inv-time": dt.time
+      };
+      Object.keys(mapSelectors).forEach(function (sel) {
+        var val = mapSelectors[sel];
+        if (!val) return;
+        doc.querySelectorAll(sel).forEach(function (node) {
+          if (node.textContent !== val) node.textContent = val;
+        });
+      });
+
+      var dataScript = doc.querySelector("#invitation-data, #invitation-generated-data");
+      if (dataScript) {
+        dataScript.textContent = JSON.stringify(data);
+      }
+    } catch (err) {
+      // Cross-origin or file:// sandbox handled safely via postMessage above
+    }
+  }
+
+  function updatePreview(overrideData, copyLabel) {
+    if (!selectedDesign) return;
+    window.clearTimeout(previewTimer);
+    previewTimer = window.setTimeout(function () {
+      var data = buildInvitationData(overrideData);
+      var meta = DESIGN_META[data.design || selectedDesign] || DESIGN_META.classic;
+      var targetSrc = meta.path;
+
+      if (templateLoadFailed) {
+        previewFrame.srcdoc = buildFallbackHTML(data);
+        return;
+      }
+
+      if (currentPreviewSrc !== targetSrc) {
+        currentPreviewSrc = targetSrc;
+        previewFrame.removeAttribute("srcdoc");
+        previewFrame.onload = function () {
+          syncLiveContentToFrame(previewFrame, data, copyLabel);
+        };
+        previewFrame.onerror = function () {
+          templateLoadFailed = true;
+          previewFrame.srcdoc = buildFallbackHTML(data);
+        };
+        previewFrame.src = targetSrc;
+      } else {
+        syncLiveContentToFrame(previewFrame, data, copyLabel);
+      }
+    }, 35);
+  }
+
+  function openEditorForDesign(design, skipScroll) {
+    if (!DESIGN_META[design]) design = "classic";
+    selectedDesign = design;
+    templateLoadFailed = false;
+    currentPreviewSrc = "";
+    latestCopyRecord = null;
+    applyDesignDefaults(design);
+    updateUIForDesign(design);
+
+    designStep.classList.remove("active");
+    customizeStep.classList.add("active");
+    document.getElementById("page-main-title").textContent = (DESIGN_META[design].titleSi) + " – සකසන්න";
+    document.getElementById("page-main-sub").textContent = "පහත විස්තර පුරවන විට දකුණු පස Live Preview එකේ සජීවීව වෙනස් වේ";
+
+    if (!skipScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+    updatePreview();
+  }
+
+  function showDesignSelector() {
+    customizeStep.classList.remove("active");
+    designStep.classList.add("active");
+    result.hidden = true;
+    document.getElementById("page-main-title").textContent = "ඔබේ ආරාධනාව සකසන්න";
+    document.getElementById("page-main-sub").textContent = "ආකෘතියක් තෝරා ඔබේ විස්තර ඇතුළත් කර සජීවීව බලන්න";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // Card click handlers on Step 1
+  document.querySelectorAll(".design-select-card").forEach(function (card) {
+    card.addEventListener("click", function () {
+      openEditorForDesign(card.getAttribute("data-design"));
+    });
+  });
+  document.querySelectorAll(".select-design-btn").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      openEditorForDesign(btn.getAttribute("data-design"));
+    });
+  });
+
+  document.getElementById("back-button").addEventListener("click", showDesignSelector);
+
+  // Live typing listeners on all inputs/selects/textareas
+  fields.forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", function () { invalidateInvitation(); updatePreview(); });
+    el.addEventListener("change", function () { invalidateInvitation(); updatePreview(); });
+  });
+
+  scheduleRows.addEventListener("input", function () { invalidateInvitation(); updatePreview(); });
+  scheduleRows.addEventListener("change", function () { invalidateInvitation(); updatePreview(); });
+  dressColorRows.addEventListener("input", function () { invalidateInvitation(); updatePreview(); });
+  dressColorRows.addEventListener("change", function () { invalidateInvitation(); updatePreview(); });
+
+  addScheduleButton.addEventListener("click", function () {
+    if (scheduleRows.querySelectorAll(".row3").length < MAX_EVENTS) {
+      scheduleRows.appendChild(createScheduleRow({ title: "", time: "" }));
+      updateScheduleControls();
+      invalidateInvitation();
+      updatePreview();
+    }
+  });
+
+  scheduleRows.addEventListener("click", function (e) {
+    var btn = e.target.closest(".schedule-remove");
+    if (!btn) return;
+    btn.closest(".row3").remove();
+    updateScheduleControls();
+    invalidateInvitation();
+    updatePreview();
+  });
+
+  addDressColorButton.addEventListener("click", function () {
+    dressColorRows.appendChild(createDressColorRow({ name: "Gold", color: "#b58b45" }));
+    invalidateInvitation();
+    updatePreview();
+  });
+
+  dressColorRows.addEventListener("click", function (e) {
+    var btn = e.target.closest(".dress-color-remove");
+    if (!btn) return;
+    btn.closest(".row3").remove();
+    invalidateInvitation();
+    updatePreview();
+  });
+
+  photoInput.addEventListener("change", function () {
+    var files = Array.from(photoInput.files || []);
+    if (files.length > MAX_PHOTOS) {
+      photoInput.value = "";
+      photoStatus.textContent = "උපරිම ඡායාරූප " + MAX_PHOTOS + "ක් පමණක් තෝරන්න.";
+      return;
+    }
+    var validFiles = files.filter(function (f) { return f.size <= MAX_BYTES; });
+    Promise.all(validFiles.map(function (file) {
+      return new Promise(function (resolve) {
+        var reader = new FileReader();
+        reader.onload = function () { resolve({ name: file.name, dataUrl: reader.result }); };
+        reader.onerror = function () { resolve(null); };
+        reader.readAsDataURL(file);
+      });
+    })).then(function (photos) {
+      invitationPhotos = photos.filter(Boolean);
+      photoStatus.textContent = invitationPhotos.length
+        ? "ඡායාරූප " + invitationPhotos.length + "ක් සූදානම්."
+        : "ඡායාරූප තෝරා නැත (2 MB ට අඩු විය යුතුය).";
+      updatePreview();
+    });
+  });
+
+  // Form submit -> Create snapshot + WhatsApp order link
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    latestCopyRecord = createCopySnapshot();
+    invitationUrl = makeCopyLink(latestCopyRecord);
+    updatePreview(latestCopyRecord.data, "Copy ID: " + latestCopyRecord.copyId);
+
+    var meta = DESIGN_META[selectedDesign] || DESIGN_META.classic;
+    var vals = buildInvitationData();
+    var waLines = [
+      "Everafter – විවාහ ආරාධනා ඇණවුමක් (" + meta.price + ")",
+      "ආකෘතිය: " + meta.titleSi + " (" + meta.titleEn + ")",
+      "උත්සවය: " + vals.type,
+      "නම්: " + vals.names,
+      "දිනය/වේලාව: " + vals.date,
+      "ස්ථානය: " + vals.venue,
+      "",
+      "ගෙවීම් receipt එක මේ සමඟ එවමි. කරුණාකර PIN අංකය ලබා දෙන්න."
+    ];
+    paymentWhatsapp.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(waLines.join("\n"));
+    result.hidden = false;
+    result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  // PIN unlock -> Show live link & download
+  pinForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    if (!invitationUrl || pinInput.value.trim().toLowerCase() !== VALID_PIN) {
+      pinError.hidden = false;
+      return;
+    }
+    pinError.hidden = true;
+    invitationLink.value = invitationUrl;
+    openInvitation.href = invitationUrl;
+    unlockedLink.hidden = false;
+    try {
+      await navigator.clipboard.writeText(invitationUrl);
+      copyInvitationLink.textContent = "Copied! ✓";
+      linkCopyStatus.textContent = "Live Link එක Clipboard එකට Copy විය!";
+    } catch (e) {}
+  });
+
+  copyInvitationLink.addEventListener("click", async function () {
+    try {
+      await navigator.clipboard.writeText(invitationUrl);
+      copyInvitationLink.textContent = "Copied! ✓";
+      linkCopyStatus.textContent = "Live Link එක Clipboard එකට Copy විය!";
+    } catch (e) {
+      invitationLink.select();
+      linkCopyStatus.textContent = "Link එක තෝරා Copy කරගන්න.";
+    }
+  });
+
+  downloadInvitationButton.addEventListener("click", function () {
+    var htmlOut = "";
+    try {
+      var previewDoc = previewFrame.contentDocument;
+      if (previewDoc && previewDoc.documentElement && !templateLoadFailed) {
+        var clone = previewDoc.documentElement.cloneNode(true);
+        var dataEl = clone.querySelector("#invitation-data, #invitation-generated-data");
+        if (dataEl) dataEl.textContent = JSON.stringify(buildInvitationData()).replace(/</g, "\u003c");
+        htmlOut = "<!DOCTYPE html>\n" + clone.outerHTML;
+      }
+    } catch (err) {}
+    if (!htmlOut) htmlOut = buildFallbackHTML(buildInvitationData());
+
+    var blob = new Blob([htmlOut], { type: "text/html;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "everafter-invitation.html";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+
+  // Guest view mode when someone opens the shared #invite=... link
+  function initGuestViewFromHash() {
+    var sharedCopy = readCopyFromUrlHash();
+    if (sharedCopy && sharedCopy.data) {
+      document.body.classList.add("guest-view-mode");
+      var guestFrame = document.getElementById("guest-frame");
+      if (!guestFrame) {
+        guestFrame = document.createElement("iframe");
+        guestFrame.id = "guest-frame";
+        guestFrame.title = "Wedding Invitation";
+        document.body.appendChild(guestFrame);
+      }
+      var design = sharedCopy.template || sharedCopy.data.design || "classic";
+      var meta = DESIGN_META[design] || DESIGN_META.classic;
+      guestFrame.onload = function () {
+        syncLiveContentToFrame(guestFrame, sharedCopy.data, "Copy ID: " + (sharedCopy.copyId || "shared"));
+      };
+      guestFrame.onerror = function () {
+        guestFrame.srcdoc = buildFallbackHTML(sharedCopy.data);
+      };
+      guestFrame.src = meta.path;
+      return true;
+    }
+    return false;
+  }
+
+  window.addEventListener("hashchange", initGuestViewFromHash);
+
+  if (!initGuestViewFromHash()) {
+    // Check if ?design=classic|kandyan|watercolor was passed from Home Page or Templates Page
+    var params = new URLSearchParams(window.location.search);
+    var requestedDesign = (params.get("design") || "").toLowerCase();
+    if (DESIGN_META[requestedDesign]) {
+      openEditorForDesign(requestedDesign, true);
+    }
+  }
+})();
+</script>
+</body>
+</html>

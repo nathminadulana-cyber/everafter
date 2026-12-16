@@ -676,7 +676,7 @@
 </head>
 <body>
   <div class="film" aria-hidden="true">
-    <video id="filmVideo" muted playsinline preload="auto">
+    <video id="filmVideo" autoplay muted playsinline preload="auto">
       <source src="Sri%20Lankan%20Watercolor%20Wedding.mp4" type="video/mp4">
     </video>
   </div>
@@ -815,6 +815,9 @@
   <script type="application/json" id="invitation-data"></script>
   <script>
     const video = document.getElementById("filmVideo");
+    if (window.frameElement && window.frameElement.classList.contains("card-live-frame")) {
+      video.loop = true;
+    }
     const film = document.querySelector(".film");
     const clips = Array.from(document.querySelectorAll(".clip"));
     const introLabel = clips[0].querySelector(".couple-intro");
@@ -1224,6 +1227,11 @@
     video.addEventListener("loadeddata", () => {
       status.textContent = "";
     });
+    if (!reducedMotion) {
+      video.play().catch(() => {
+        status.textContent = "Scroll to move through the film.";
+      });
+    }
 
     function updateCountdown() {
       const weddingDateValue = weddingInfo.dataset.weddingDate;

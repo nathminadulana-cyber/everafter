@@ -86,7 +86,7 @@
             <span class="price-badge">LKR 1,000</span>
             <div class="mini"><span>WEDDING</span><div class="brand">Watercolor Film</div><span>INVITATION</span></div>
             <div class="card-live-frame-wrap" aria-hidden="true">
-              <iframe class="card-live-frame" data-src="./wedding invitation 3/index4.html" title="Watercolor Film Preview" loading="lazy" tabindex="-1"></iframe>
+              <iframe class="card-live-frame" data-src="./wedding invitation 3/index4.html" title="Watercolor Film Preview" loading="eager" tabindex="-1"></iframe>
             </div>
           </div>
           <div class="dsc-body">
@@ -500,11 +500,65 @@
     return row;
   }
 
+  function getDressColorName(hex) {
+    var value = String(hex || "").toLowerCase();
+    var knownNames = {
+      "#293b5a": "Navy",
+      "#ead9b5": "Champagne",
+      "#15563c": "Emerald",
+      "#e6b9c4": "Blush Pink",
+      "#b58b45": "Gold"
+    };
+    if (knownNames[value]) return knownNames[value];
+
+    var match = value.match(/^#([0-9a-f]{6})$/);
+    if (!match) return value.toUpperCase();
+    var red = parseInt(match[1].slice(0, 2), 16) / 255;
+    var green = parseInt(match[1].slice(2, 4), 16) / 255;
+    var blue = parseInt(match[1].slice(4, 6), 16) / 255;
+    var max = Math.max(red, green, blue);
+    var min = Math.min(red, green, blue);
+    var delta = max - min;
+    var lightness = (max + min) / 2;
+    var saturation = delta === 0 ? 0 : delta / (1 - Math.abs(2 * lightness - 1));
+
+    if (saturation < .12) {
+      if (lightness < .12) return "Black";
+      if (lightness < .32) return "Charcoal";
+      if (lightness < .55) return "Gray";
+      if (lightness < .82) return "Silver";
+      return "White";
+    }
+
+    var hue;
+    if (delta === 0) hue = 0;
+    else if (max === red) hue = 60 * (((green - blue) / delta) % 6);
+    else if (max === green) hue = 60 * ((blue - red) / delta + 2);
+    else hue = 60 * ((red - green) / delta + 4);
+    if (hue < 0) hue += 360;
+
+    var colorName = hue < 15 || hue >= 345 ? "Red"
+      : hue < 45 ? "Orange"
+      : hue < 70 ? "Yellow"
+      : hue < 160 ? "Green"
+      : hue < 195 ? "Teal"
+      : hue < 255 ? "Blue"
+      : hue < 285 ? "Purple"
+      : hue < 330 ? "Pink"
+      : "Red";
+    var shade = lightness < .2 ? "Deep "
+      : lightness < .36 ? "Dark "
+      : lightness > .84 ? "Pale "
+      : lightness > .7 ? "Light "
+      : "";
+    return shade + colorName;
+  }
+
   function createDressColorRow(color) {
     var row = document.createElement("div");
     row.className = "row3 dress";
     row.innerHTML =
-      '<label>වර්ණයේ නම<input class="dress-color-name" type="text" maxlength="30" value="' + esc(color ? color.name : "Gold") + '"></label>' +
+      '<label>වර්ණයේ නම (ස්වයංක්‍රීය)<input class="dress-color-name" type="text" maxlength="30" value="' + esc(color ? color.name : "Gold") + '" readonly></label>' +
       '<label>වර්ණය<input class="dress-color-input" type="color" value="' + esc(color ? color.color : "#b58b45") + '"></label>' +
       '<button class="x dress-color-remove" type="button" aria-label="Remove">×</button>';
     return row;
@@ -727,8 +781,16 @@
 
   scheduleRows.addEventListener("input", function () { invalidateInvitation(); updatePreview(); });
   scheduleRows.addEventListener("change", function () { invalidateInvitation(); updatePreview(); });
-  dressColorRows.addEventListener("input", function () { invalidateInvitation(); updatePreview(); });
-  dressColorRows.addEventListener("change", function () { invalidateInvitation(); updatePreview(); });
+  function updateDressColorInput(event) {
+    if (event.target.classList.contains("dress-color-input")) {
+      var nameInput = event.target.closest(".row3").querySelector(".dress-color-name");
+      nameInput.value = getDressColorName(event.target.value);
+    }
+    invalidateInvitation();
+    updatePreview();
+  }
+  dressColorRows.addEventListener("input", updateDressColorInput);
+  dressColorRows.addEventListener("change", updateDressColorInput);
 
   addScheduleButton.addEventListener("click", function () {
     if (scheduleRows.querySelectorAll(".row3").length < MAX_EVENTS) {

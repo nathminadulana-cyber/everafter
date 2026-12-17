@@ -76,6 +76,7 @@ section{padding:90px 0}
 .g1{background:linear-gradient(160deg,#d8b872,#8a6428)}
 .g2{background:linear-gradient(160deg,#e7b4b4,#b66d78)}
 .g3{background:linear-gradient(160deg,#4f7a62,#1f3a2c)}
+.g4{background:linear-gradient(160deg,#e7d2ab,#8e6d9b)}
 
 /* ABOUT / CONTACT */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}

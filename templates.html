@@ -30,8 +30,12 @@
 
 <section>
   <div class="wrap">
-    <div class="cards">
-      <article class="tcard">
+    <div class="template-filters" role="group" aria-label="ආකෘති වර්ගය තෝරන්න">
+      <button class="template-filter is-active" type="button" data-template-filter="cards" aria-pressed="true">Cards</button>
+      <button class="template-filter" type="button" data-template-filter="cake-boxes" aria-pressed="false">Cake Boxes</button>
+    </div>
+    <div class="cards template-cards">
+      <article class="tcard" data-template-category="cards">
         <div class="thumb g1">
           <div class="mini"><span>WEDDING</span><div class="brand">Classic Romance</div><span>INVITATION</span></div>
           <div class="card-live-frame-wrap" aria-hidden="true">
@@ -49,7 +53,7 @@
         </div>
       </article>
 
-      <article class="tcard">
+      <article class="tcard" data-template-category="cards">
         <div class="thumb g2">
           <div class="mini"><span>WEDDING</span><div class="brand">Kandyan Blessings</div><span>INVITATION</span></div>
           <div class="card-live-frame-wrap" aria-hidden="true">
@@ -67,7 +71,7 @@
         </div>
       </article>
 
-      <article class="tcard">
+      <article class="tcard" data-template-category="cards">
         <div class="thumb g3">
           <div class="mini"><span>WEDDING</span><div class="brand">Watercolor Film</div><span>INVITATION</span></div>
           <div class="card-live-frame-wrap" aria-hidden="true">
@@ -84,7 +88,25 @@
           </div>
         </div>
       </article>
+
+      <article class="tcard" data-template-category="cake-boxes">
+        <div class="thumb g4">
+          <div class="mini"><span>WEDDING FAVOUR</span><div class="brand">Cake Box</div><span>PRINTABLE · 3D</span></div>
+          <div class="card-live-frame-wrap" aria-hidden="true">
+            <iframe class="card-live-frame" data-src="./box%20template%201/New%20Text%20Document.html?preview=1" title="Wedding Cake Box Template Preview" loading="lazy" tabindex="-1"></iframe>
+          </div>
+        </div>
+        <div class="body">
+          <h3>විවාහ කේක් පෙට්ටිය (Wedding Cake Box)</h3>
+          <p>නම්, වර්ණ, මුද්‍රණ රටා සහ ඡායාරූප සකසා 3D පෙරදසුනක් සමඟ බලන්න.</p>
+          <div class="card-actions">
+            <a href="cake-box-customize.html" class="btn">පෙට්ටිය සකසන්න</a>
+            <a href="./box%20template%201/New%20Text%20Document.html?preview=1" target="_blank" rel="noopener" class="btn outline">Preview</a>
+          </div>
+        </div>
+      </article>
     </div>
+    <p class="template-empty" data-template-empty hidden>මෙම වර්ගයේ ආකෘති ඉදිරියේදී එක් කරනු ලැබේ.</p>
   </div>
 </section>
 

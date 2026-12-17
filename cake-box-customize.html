@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>කේක් පෙට්ටිය සකසන්න – Everafter</title>
+<script>try{if(localStorage.getItem('everafter-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="extras.css">
+<style>
+.box-customizer{padding:34px 0 80px}
+.box-editor-layout{display:grid;grid-template-columns:minmax(300px,.78fr) minmax(0,1.22fr);gap:26px;align-items:start}
+.box-panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:var(--shadow)}
+.box-panel h2{font:600 1.28rem/1.35 'Noto Serif Sinhala',serif;margin:0 0 6px}
+.box-hint{margin:0 0 18px;color:var(--muted);font-size:.88rem}
+.box-customizer label{display:block;margin:13px 0 5px;color:var(--muted);font-size:.87rem;font-weight:600}
+.box-customizer input[type=text],.box-customizer input[type=number]{width:100%;min-height:43px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;color:var(--ink);font:inherit}
+.box-customizer input[type=color]{width:100%;height:43px;padding:4px;border:1px solid var(--line);border-radius:10px;background:#fffdf9}
+.box-customizer input[type=range]{width:100%;accent-color:var(--gold-d)}
+.png-designs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:9px 0 4px}
+.png-designs button{height:60px;padding:5px;border:1px solid var(--line);border-radius:9px;background:#fffdf9;cursor:pointer}
+.png-designs button:hover,.png-designs button:focus-visible{border-color:var(--gold);outline:2px solid #b8924a35}
+.png-designs img{width:100%;height:100%;object-fit:contain}
+.box-file-drop{display:block;position:relative;margin-top:8px;padding:15px 12px;border:1.5px dashed #c2ad80;border-radius:12px;background:#fffdf8;color:var(--gold-d);text-align:center;cursor:pointer;transition:background .2s,border-color .2s}
+.box-file-drop.is-over{border-color:var(--gold-d);background:var(--cream)}
+.box-file-drop strong,.box-file-drop small{display:block}
+.box-file-drop small{margin-top:3px;color:var(--muted);font-size:.78rem}
+.box-file-drop input{position:absolute;width:1px;height:1px;opacity:0}
+.box-art-list{display:grid;gap:7px;margin-top:10px}
+.box-art-item{display:flex;align-items:center;gap:9px;padding:7px;border:1px solid var(--line);border-radius:9px;background:#fffdf9;cursor:pointer}
+.box-art-item[aria-pressed=true]{border-color:var(--gold);background:#fbf4e7}
+.box-art-item img{width:38px;height:38px;object-fit:contain;border-radius:5px;background:#f4efe4}
+.box-art-item span{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.8rem}
+.box-art-item button{width:28px;height:28px;border:0;border-radius:50%;background:#f2e8d8;color:#654a2c;font-size:18px;line-height:1;cursor:pointer}
+.box-check{display:flex!important;align-items:center;gap:9px;margin:16px 0 0!important;cursor:pointer}
+.box-check input{width:auto;margin:0;accent-color:var(--gold-d)}
+.box-export{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.box-export .btn{width:100%;margin:0;padding:10px 11px;font-size:.83rem}
+.box-export .btn:last-child{grid-column:1/-1}
+.box-form-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.box-form-actions .btn{width:100%;margin:0;text-align:center}
+.box-status{min-height:24px;margin:9px 0 0;color:var(--muted);font-size:.8rem;line-height:1.4}
+.box-status.error{color:#9e3f36}
+.box-order-step{margin-top:24px;padding:24px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--shadow)}
+.box-order-step[hidden]{display:none}
+.box-order-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);gap:24px;align-items:start}
+.box-order-step h2{margin:0 0 7px;color:var(--gold-d);font:600 1.2rem/1.4 'Noto Serif Sinhala',serif}
+.box-order-step h3{margin:0 0 8px;color:var(--gold-d);font:600 1rem/1.4 'Noto Serif Sinhala',serif}
+.box-order-step p{margin:7px 0 13px;color:var(--muted);line-height:1.55}
+.box-order-kicker{margin:0 0 5px!important;color:var(--gold-d)!important;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.box-order-specs{padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--cream)}
+.print-details{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0;padding:0;list-style:none}
+.print-details li{padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.62);font-size:.86rem}
+.print-details strong{display:block;margin-bottom:3px;color:var(--gold-d)}
+.pin-payment-link{display:inline-flex;margin:5px 0 12px;text-align:center}
+.box-order-step form{max-width:560px;margin-top:18px}
+.box-order-step label{display:block;margin:13px 0 5px;color:var(--muted);font-size:.87rem;font-weight:600}
+.pin-entry{display:flex;gap:9px}
+.pin-entry input{flex:1;min-width:0;min-height:43px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;color:var(--ink);font:inherit}
+.pin-error{color:#9e3f36!important}
+.unlocked-print-options{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.unlocked-print-options h3{margin:0 0 5px;color:var(--gold-d);font:600 1rem 'Noto Serif Sinhala',serif}
+.unlocked-print-actions{display:flex;flex-wrap:wrap;gap:8px}
+.unlocked-print-actions .btn{width:100%;margin:0;padding:10px;font-size:.84rem}
+.unlocked-print-actions .btn{width:auto}
+.box-preview-panel{position:sticky;top:88px}
+.box-preview-title{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.box-live{display:inline-flex;align-items:center;gap:7px;color:#36724a;font-size:.78rem;font-weight:600;white-space:nowrap}
+.box-live:before{content:"";width:8px;height:8px;border-radius:50%;background:#39864f;box-shadow:0 0 0 4px #39864f1c}
+.artboard{padding:14px;border:1px solid var(--line);border-radius:14px;background-color:#f8fafc;background-image:linear-gradient(to right,rgba(37,99,235,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(37,99,235,.08) 1px,transparent 1px);background-size:22px 22px;box-shadow:inset 0 0 0 1px #fff}
+.artboard-caption{display:flex;justify-content:space-between;gap:10px;margin:0 2px 8px;color:var(--muted);font-size:.77rem}
+#boxDieline{display:block;width:100%;height:auto;overflow:visible;background:transparent;touch-action:none}
+#boxDieline .panel-surface{fill:#f4ead7;stroke:none}
+#boxDieline .art-image{cursor:move;touch-action:none;pointer-events:all}
+#boxDieline #nameLayer{pointer-events:none}
+#boxDieline .guide-layer{pointer-events:none}
+#boxDieline .transform-controls{pointer-events:none}
+#boxDieline .transform-outline{fill:none;stroke:#aa803e;stroke-width:2;stroke-dasharray:6 4}
+#boxDieline .transform-handle{fill:#fffdf8;stroke:#8b642a;stroke-width:3;pointer-events:all;touch-action:none}
+#boxDieline .scale-handle{cursor:nwse-resize}
+#boxDieline .rotate-handle{fill:#8b642a;cursor:grab}
+#boxDieline .rotate-glyph{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#boxDieline .cut-line{fill:none;stroke:#2563eb;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#boxDieline .fold-line{fill:none;stroke:#dc2626;stroke-width:1.25;stroke-dasharray:5 4}
+.guide-key{display:flex;gap:16px;flex-wrap:wrap;margin:11px 1px 0;color:var(--muted);font-size:.78rem}
+.guide-key span{display:inline-flex;align-items:center;gap:6px}
+.guide-key i{display:inline-block;width:25px;border-top:2px solid #2563eb}
+.guide-key .fold-key i{border-top:2px dashed #dc2626}
+.model-card{margin-top:19px;padding:15px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#fffdf9,#f2eadc)}
+.model-card h3{margin:0 0 9px;font:600 1rem 'Noto Serif Sinhala',serif}
+.model-stage{display:flex;align-items:center;justify-content:center;min-height:330px;overflow:hidden;border-radius:10px;background:radial-gradient(ellipse at 50% 70%,#dfd4bf,transparent 58%),linear-gradient(145deg,#fffdf9,#f4eddf);perspective:900px}
+.scene-3d{position:relative;display:flex;width:100%;height:300px;align-items:center;justify-content:center;perspective:900px}
+.floor-shadow{position:absolute;bottom:40px;width:190px;height:30px;border-radius:50%;background:radial-gradient(ellipse at center,#241a133d 0,rgba(36,26,19,.08) 55%,transparent 75%);transform:rotateX(72deg) translateZ(-10px);pointer-events:none}
+.box-3d{position:relative;width:132px;height:132px;transform-style:preserve-3d;transform:rotateX(-16deg) rotateY(-34deg);transition:transform .25s ease;--box-color:#f4ead7}
+.scene-3d:hover .box-3d{transform:rotateX(-14deg) rotateY(-22deg)}
+.face{position:absolute;left:0;top:0;border:1px solid rgba(37,99,235,.35);backface-visibility:visible}
+.front{display:flex;width:132px;height:132px;align-items:center;justify-content:center;overflow:hidden;background:var(--box-color);transform:translateZ(33px)}
+.front-window{position:absolute;z-index:4;left:50%;top:50%;width:86px;height:72px;border:1.5px solid rgba(37,99,235,.45);border-radius:7px;background:linear-gradient(145deg,#cbd5e1 0,#e2e8f0 55%,#f1f5f9 100%);box-shadow:inset 2px 3px 8px rgba(15,23,42,.14);transform:translate(-50%,-50%);pointer-events:none}
+.back{width:132px;height:132px;background:color-mix(in srgb,var(--box-color),#dce1e8 36%);transform:rotateY(180deg) translateZ(33px)}
+.right{left:33px;width:66px;height:132px;background:color-mix(in srgb,var(--box-color),#d8dee8 25%);transform:rotateY(90deg) translateZ(66px)}
+.left{left:33px;width:66px;height:132px;background:color-mix(in srgb,var(--box-color),#cbd5e1 35%);transform:rotateY(-90deg) translateZ(66px)}
+.bottom{top:33px;width:132px;height:66px;background:color-mix(in srgb,var(--box-color),#cbd5e1 30%);transform:rotateX(-90deg) translateZ(66px)}
+.gable-front,.gable-back{position:absolute;left:0;top:-54px;display:flex;width:132px;height:54px;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:6px;transform-origin:bottom center}
+.gable-front{background:var(--box-color);clip-path:polygon(0 100%,24% 24%,34% 24%,38% 0,62% 0,66% 24%,76% 24%,100% 100%);transform:translateZ(33px) rotateX(28deg)}
+.gable-back{background:color-mix(in srgb,var(--box-color),#dce1e8 36%);clip-path:polygon(0 100%,24% 24%,34% 24%,38% 0,62% 0,66% 24%,76% 24%,100% 100%);transform:translateZ(-33px) rotateY(180deg) rotateX(28deg)}
+.handle-slot{width:34px;height:10px;margin-top:12px;border:1.2px solid rgba(37,99,235,.45);border-radius:999px;background:#f8fafc}
+.side-gable-right,.side-gable-left{position:absolute;top:-46px;width:66px;height:46px;transform-origin:bottom center}
+.side-gable-right{left:33px;background:color-mix(in srgb,var(--box-color),#d8dee8 25%);clip-path:polygon(0 100%,50% 0,100% 100%);transform:rotateY(90deg) translateZ(66px) rotateX(-34deg)}
+.side-gable-left{left:33px;background:color-mix(in srgb,var(--box-color),#cbd5e1 35%);clip-path:polygon(0 100%,50% 0,100% 100%);transform:rotateY(-90deg) translateZ(66px) rotateX(-34deg)}
+.model-art{position:absolute;z-index:1;inset:0;overflow:hidden;pointer-events:none}
+.model-art canvas{display:block;width:100%;height:100%}
+.handle-slot{position:relative;z-index:2}
+.model-label{position:absolute;z-index:3;top:7px;left:6px;width:120px;overflow:hidden;color:#584630;text-align:center;text-overflow:ellipsis;white-space:nowrap;font:italic 12px 'Cormorant Garamond',serif;pointer-events:none}
+.model-dimension{margin:4px 0 0;color:var(--muted);font-size:.76rem;text-align:center}
+[data-theme=dark] .box-order-step,[data-theme=dark] .box-panel{background:#211e1a}
+[data-theme=dark] .box-order-specs{background:#2a2621}
+[data-theme=dark] .box-order-step p,[data-theme=dark] .box-hint,[data-theme=dark] .box-status{color:var(--muted)}
+[data-theme=dark] .box-customizer input[type=text],[data-theme=dark] .box-customizer input[type=number],[data-theme=dark] .box-customizer input[type=color]{background:#2a2621;color:var(--ink)}
+[data-theme=dark] .box-file-drop,[data-theme=dark] .box-art-item,[data-theme=dark] .png-designs button{background:#2a2621;color:var(--ink)}
+[data-theme=dark] .artboard{background-color:#28241e}
+@media(max-width:980px){.box-editor-layout{grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr);gap:16px}.box-panel{padding:20px}.box-preview-panel{top:80px}}
+@media(max-width:800px){.box-editor-layout{grid-template-columns:1fr}.box-order-grid{grid-template-columns:1fr}.box-preview-panel{position:static}.box-customizer{padding:22px 0 55px}}
+@media(max-width:520px){.box-panel{padding:17px}.box-control-row{gap:9px}.artboard{padding:8px}.box-export{grid-template-columns:1fr}.box-export .btn:last-child{grid-column:auto}.box-form-actions{grid-template-columns:1fr}.model-stage{min-height:310px}.scene-3d{height:285px}.box-order-step{padding:17px}.print-details{grid-template-columns:1fr}.pin-entry{flex-direction:column}.unlocked-print-actions{display:grid;grid-template-columns:1fr}.unlocked-print-actions .btn{width:100%}}
+@media print{
+  @page{margin:.25in}
+  body{background:#fff!important}
+  body *{visibility:hidden!important}
+  #artboard,#artboard *{visibility:visible!important}
+  #artboard{position:absolute!important;left:0!important;top:0!important;width:7in!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important}
+  #artboard .artboard-caption,#artboard .guide-key{display:none!important}
+  #boxDieline{width:7in!important;height:4.4in!important;min-width:0!important;border-radius:0!important;box-shadow:none!important}
+}
+</style>
+</head>
+<body>
+<div class="snowfall" aria-hidden="true"></div>
+<header class="nav"><div class="wrap">
+  <a href="index.html" class="logo brand">Everafter</a>
+  <button class="burger" aria-label="menu">☰</button>
+  <ul>
+    <li><a href="index.html">මුල් පිටුව</a></li>
+    <li><a href="about.html">අපි ගැන</a></li>
+    <li><a href="templates.html">ආකෘති</a></li>
+    <li><a href="contact.html">සම්බන්ධ වන්න</a></li>
+    <li><a href="customize.html" class="cta active">ඇණවුම් කරන්න</a></li>
+  </ul>
+</div></header>
+
+<div class="page-hero"><div class="wrap">
+  <h1 id="page-main-title">කේක් පෙට්ටිය සකසන්න</h1>
+  <p id="page-main-sub">2″ × 2″ × 1″ Gable Cake Box එකක් ඔබේම සැලසුමකින් සකසා සජීවීව බලන්න</p>
+</div></div>
+
+<main class="box-customizer">
+  <div class="wrap">
+    <div class="box-editor-layout">
+      <aside class="box-panel box-edit-panel" aria-labelledby="box-edit-title">
+        <h2 id="box-edit-title">Edit Panel</h2>
+        <p class="box-hint">වම් පස වෙනස්කම් දකුණු පස dieline සහ 3D පෙරදසුනේ සජීවීව දිස්වේ.</p>
+
+        <div class="box-control-row">
+          <div>
+            <label for="boxColor">Box fill color</label>
+            <input id="boxColor" type="color" value="#f4ead7">
+          </div>
+          <div>
+            <label for="boxLabel">Name printed on box</label>
+            <input id="boxLabel" type="text" maxlength="40" value="Everafter">
+          </div>
+        </div>
+
+        <label class="box-file-drop" id="uploadDrop" for="boxImages">
+          <strong>Drop PNGs or photos here, or browse</strong>
+          <small>PNG, JPG or WebP · up to 8 design layers · 8 MB each</small>
+          <input id="boxImages" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+        </label>
+        <label>Ready-to-use PNG designs</label>
+        <div class="png-designs" id="pngDesigns" aria-label="Built-in PNG designs"></div>
+        <div class="box-art-list" id="boxArtList" aria-label="Uploaded artwork"></div>
+        <p class="box-status" id="boxStatus" role="status" aria-live="polite"></p>
+
+        <label class="box-check">
+          <input id="showGuides" type="checkbox" checked>
+          Show cut &amp; fold lines
+        </label>
+        <div class="box-export">
+          <button class="btn outline" id="resetBox" type="button">Reset box</button>
+        </div>
+        <div class="box-form-actions">
+          <a class="btn outline" href="templates.html">← වෙනත් ආකෘතියක්</a>
+          <button class="btn" id="makeBox" type="button">කේක් පෙට්ටිය සාදන්න →</button>
+        </div>
+      </aside>
+
+      <section class="box-panel box-preview-panel" aria-labelledby="box-preview-title">
+        <div class="box-preview-title">
+          <h2 id="box-preview-title">Live Preview</h2>
+          <span class="box-live">LIVE</span>
+        </div>
+        <p class="box-hint">Drag artwork to move it. Touch a corner handle to resize, or the top handle to rotate. Artwork stays clipped to printable panels and maps to the matching faces in the 3D preview.</p>
+        <div class="artboard" id="artboard">
+          <div class="artboard-caption"><span>Flat printable dieline</span></div>
+          <svg id="boxDieline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" role="img" aria-label="2 by 2 by 1 inch cake box dieline with window and gable handles">
+            <defs>
+              <style>
+                .cut-line{fill:none;stroke:#2563eb;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+                .fold-line{fill:none;stroke:#dc2626;stroke-width:1.25;stroke-dasharray:5 4}
+              </style>
+              <clipPath id="printClip" clipPathUnits="userSpaceOnUse">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M70 140H270V340H70Z M270 140H370V340H270Z M370 140H570V340H370Z M570 140H670V340H570Z M70 140L105 65L112 42L135 42L142 26H198L205 42H228L235 65L270 140Z M370 140L405 65L412 42H435L442 26H498L505 42H528L535 65L570 140Z M270 140L320 42L370 140Z M570 140L620 42L670 140Z M70 340V400L88 415H252L270 400V340Z M270 340V395L300 410H340L370 395V340Z M370 340L425 405H450L455 420H485L490 405H515L570 340Z M570 340V395L600 410H640L670 395V340Z M70 140L30 152V328L70 340Z M147 42H193A9 9 0 0 1 202 51A9 9 0 0 1 193 60H147A9 9 0 0 1 138 51A9 9 0 0 1 147 42Z M447 42H493A9 9 0 0 1 502 51A9 9 0 0 1 493 60H447A9 9 0 0 1 438 51A9 9 0 0 1 447 42Z M415 185H525A10 10 0 0 1 535 195V285A10 10 0 0 1 525 295H415A10 10 0 0 1 405 285V195A10 10 0 0 1 415 185Z M319 68H321V108H319Z M619 68H621V108H619Z"/>
+              </clipPath>
+            </defs>
+            <g id="panelFills" clip-path="url(#printClip)">
+              <path class="panel-surface" transform="translate(30 0)" d="M40 140H240V340H40Z M240 140H340V340H240Z M340 140H540V340H340Z M540 140H640V340H540Z M40 140L75 65L82 42H105L112 26H168L175 42H198L205 65L240 140Z M340 140L375 65L382 42H405L412 26H468L475 42H498L505 65L540 140Z M240 140L290 42L340 140Z M540 140L590 42L640 140Z M40 340V400L58 415H222L240 400V340Z M240 340V395L270 410H310L340 395V340Z M340 340L395 405H420L425 420H455L460 405H485L540 340Z M540 340V395L570 410H610L640 395V340Z M40 140L0 152V328L40 340Z"/>
+            </g>
+            <g id="artLayer" clip-path="url(#printClip)"></g>
+            <g id="nameLayer" clip-path="url(#printClip)">
+              <text id="flatBoxName" x="470" y="177" text-anchor="middle" fill="#5b452d" font-family="Georgia,serif" font-size="18" font-style="italic">Everafter</text>
+            </g>
+            <g id="guideLayer" class="guide-layer" transform="translate(30 0)">
+              <path class="cut-line" d="M40 140L0 152V328L40 340 M40 140L75 65L82 42H105L112 26H168L175 42H198L205 65L240 140 M108 42H172V60H108Z M40 340V400L58 415H222L240 400V340 M240 140L290 42L340 140 M290 68V108 M240 340V395L270 410H310L340 395V340 M340 140L375 65L382 42H405L412 26H468L475 42H498L505 65L540 140 M408 42H472V60H408Z M375 185H505V295H375Z M340 340L395 405H420L425 420H455L460 405H485L540 340 M540 140L590 42L640 140 M590 68V108 M540 340V395L570 410H610L640 395V340 M640 140V340"/>
+              <path class="fold-line" d="M40 140V340 M240 140V340 M340 140V340 M540 140V340 M40 140H640 M40 340H640 M75 65H205 M375 65H505"/>
+            </g>
+            <g id="interactionLayer" class="transform-controls"></g>
+          </svg>
+          <div class="guide-key" aria-label="Line legend"><span><i></i>Blue solid: cut</span><span class="fold-key"><i></i>Red dashed: fold</span><span>Window and handle openings are non-printable</span></div>
+        </div>
+
+        <section class="model-card" aria-label="Folded box preview">
+          <h3>Folded 3D preview</h3>
+          <div class="model-stage">
+            <div class="scene-3d">
+              <div class="floor-shadow"></div>
+              <div class="box-3d" id="boxModel" style="--box-color:#f4ead7">
+                <div class="face front">
+                  <div class="model-art" id="modelArt"></div>
+                  <div class="model-label" id="modelLabel">Everafter</div>
+                  <div class="front-window"></div>
+                </div>
+                <div class="face back"><div class="model-art" id="modelBackArt"></div></div>
+                <div class="face right"><div class="model-art" id="modelRightArt"></div></div>
+                <div class="face left"><div class="model-art" id="modelLeftArt"></div></div>
+                <div class="face bottom"></div>
+                <div class="gable-front"><div class="model-art" id="modelGableFrontArt"></div><div class="handle-slot"></div></div>
+                <div class="gable-back"><div class="model-art" id="modelGableBackArt"></div><div class="handle-slot"></div></div>
+                <div class="side-gable-right"><div class="model-art" id="modelSideGableRightArt"></div></div>
+                <div class="side-gable-left"><div class="model-art" id="modelSideGableLeftArt"></div></div>
+              </div>
+            </div>
+          </div>
+          <p class="model-dimension">2″ × 2″ × 1″ Gable Cake Box · front window · top handle</p>
+        </section>
+      </section>
+    </div>
+  <section class="box-order-step" id="boxOrderStep" aria-labelledby="boxOrderTitle" hidden>
+    <div class="box-order-grid">
+      <div>
+        <p class="box-order-kicker">Order and print access</p>
+        <h2 id="boxOrderTitle">Send your receipt and unlock the box print</h2>
+        <p>Send the payment receipt to Everafter on WhatsApp. After it is checked, enter the PIN you receive to unlock the PNG download and print options.</p>
+        <a class="btn pin-payment-link" id="pinPaymentWhatsapp" href="https://wa.me/94767277319" target="_blank" rel="noopener noreferrer">Send receipt &amp; request PIN on WhatsApp</a>
+      </div>
+      <div class="box-order-specs">
+        <h3>Print details</h3>
+        <ul class="print-details">
+          <li><strong>Flat dieline</strong>7″ × 4.4″ · one cake box</li>
+          <li><strong>High-quality PNG</strong>300 DPI · 2100 × 1320 px</li>
+          <li><strong>Paper sheet</strong>One box per A4 or Letter sheet</li>
+          <li><strong>Print scale</strong>100% / Actual size · turn off “Fit to page”</li>
+        </ul>
+      </div>
+    </div>
+    <form id="pinUnlockForm">
+      <label for="printPin">Enter the PIN you received</label>
+      <div class="pin-entry">
+        <input id="printPin" name="pin" type="password" inputmode="numeric" autocomplete="one-time-code" placeholder="PIN" required>
+        <button class="btn" type="submit">Unlock</button>
+      </div>
+      <p class="pin-error" id="printPinError" role="alert" hidden>The PIN is incorrect. Please check and try again.</p>
+    </form>
+    <section class="unlocked-print-options" id="unlockedPrintOptions" aria-live="polite" hidden>
+      <h3>Print access unlocked</h3>
+      <p>Download or print the current design. The PNG contains one box dieline per file.</p>
+      <div class="unlocked-print-actions">
+        <button class="btn" id="unlockedDownloadPng" type="button">Download 300 DPI PNG</button>
+        <button class="btn outline" id="unlockedPrintBox" type="button">Print at 100%</button>
+        <button class="btn outline" id="unlockedMakeBox" type="button">Download &amp; open WhatsApp order</button>
+      </div>
+    </section>
+  </section>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <div class="logo brand">Everafter</div>
+  <ul>
+    <li><a href="index.html">මුල් පිටුව</a></li>
+    <li><a href="about.html">අපි ගැන</a></li>
+    <li><a href="templates.html">ආකෘති</a></li>
+    <li><a href="contact.html">සම්බන්ධ වන්න</a></li>
+    <li><a href="customize.html">ඇණවුම් කරන්න</a></li>
+  </ul>
+  <small>© 2026 Everafter. සියලු හිමිකම් ඇවිරිණි. · Made by Dulana Nethmina</small>
+</div></footer>
+
+<script src="script.js"></script>
+<script src="extras.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  const MAX_IMAGES = 8;
+  const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
+  const BOX_WIDTH_IN = 7;
+  const BOX_HEIGHT_IN = 4.4;
+  const BASE_IMAGE_SIZE = 90;
+  const MIN_IMAGE_SIZE = BASE_IMAGE_SIZE * 0.25;
+  const MAX_IMAGE_SIZE = BASE_IMAGE_SIZE * 2.5;
+  const DEFAULT_COLOR = "#f4ead7";
+  const VALID_PRINT_PIN = "1234";
+  const designAssets = Array.from({ length: 8 }, (_, index) => ({
+    name: "Leaf " + (index + 1),
+    src: "wedding%20invitation%203/falling-leaf-0" + (index + 1) + ".png"
+  }));
+  const box = { color: DEFAULT_COLOR, label: "Everafter", images: [] };
+  const modelTexturePanels = [
+    { id: "modelArt", x: 370, y: 140, width: 200, height: 200, canvasWidth: 264, canvasHeight: 264 },
+    { id: "modelBackArt", x: 70, y: 140, width: 200, height: 200, canvasWidth: 264, canvasHeight: 264 },
+    { id: "modelRightArt", x: 570, y: 140, width: 100, height: 200, canvasWidth: 132, canvasHeight: 264 },
+    { id: "modelLeftArt", x: 270, y: 140, width: 100, height: 200, canvasWidth: 132, canvasHeight: 264 },
+    { id: "modelGableFrontArt", x: 370, y: 26, width: 200, height: 114, canvasWidth: 264, canvasHeight: 108 },
+    { id: "modelGableBackArt", x: 70, y: 26, width: 200, height: 114, canvasWidth: 264, canvasHeight: 108 },
+    { id: "modelSideGableRightArt", x: 570, y: 42, width: 100, height: 98, canvasWidth: 132, canvasHeight: 92 },
+    { id: "modelSideGableLeftArt", x: 270, y: 42, width: 100, height: 98, canvasWidth: 132, canvasHeight: 92 }
+  ];
+  const modelImageCache = new Map();
+  let selectedIndex = -1;
+  let transformState = null;
+  let printUnlocked = false;
+
+  const svg = document.getElementById("boxDieline");
+  const artLayer = document.getElementById("artLayer");
+  const interactionLayer = document.getElementById("interactionLayer");
+  const modelArt = document.getElementById("modelArt");
+  const pngDesigns = document.getElementById("pngDesigns");
+  const artList = document.getElementById("boxArtList");
+  const fileInput = document.getElementById("boxImages");
+  const dropArea = document.getElementById("uploadDrop");
+  const status = document.getElementById("boxStatus");
+  const colorInput = document.getElementById("boxColor");
+  const labelInput = document.getElementById("boxLabel");
+
+  function announce(message, isError) {
+    status.textContent = message;
+    status.classList.toggle("error", Boolean(isError));
+  }
+
+  function renderArtList() {
+    artList.replaceChildren();
+    box.images.forEach((image, index) => {
+      const row = document.createElement("div");
+      row.className = "box-art-item";
+      row.setAttribute("aria-pressed", String(index === selectedIndex));
+      const thumb = document.createElement("img");
+      thumb.src = image.src;
+      thumb.alt = "";
+      const name = document.createElement("span");
+      name.textContent = image.name;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.setAttribute("aria-label", "Remove " + image.name);
+      remove.textContent = "×";
+      row.addEventListener("click", event => {
+        if (event.target === remove) return;
+        selectedIndex = index;
+        render();
+      });
+      remove.addEventListener("click", event => {
+        event.stopPropagation();
+        box.images.splice(index, 1);
+        selectedIndex = -1;
+        render();
+      });
+      row.append(thumb, name, remove);
+      artList.appendChild(row);
+    });
+  }
+
+  function makeSvgImage(image, index) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", "image");
+    node.setAttribute("href", image.src);
+    node.setAttribute("x", String(image.x - image.width / 2));
+    node.setAttribute("y", String(image.y - image.height / 2));
+    node.setAttribute("width", String(image.width));
+    node.setAttribute("height", String(image.height));
+    node.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    node.setAttribute("transform", "rotate(" + image.rotation + " " + image.x + " " + image.y + ")");
+    node.classList.add("art-image");
+    node.addEventListener("pointerdown", event => beginTransform(event, index, "move"));
+    node.addEventListener("click", event => {
+      event.stopPropagation();
+      selectedIndex = index;
+      render();
+    });
+    return node;
+  }
+
+  function renderDieline() {
+    artLayer.replaceChildren();
+    interactionLayer.replaceChildren();
+    document.querySelectorAll("#panelFills .panel-surface").forEach(panel => { panel.style.fill = box.color; });
+    document.getElementById("flatBoxName").textContent = box.label;
+    box.images.forEach((image, index) => {
+      artLayer.appendChild(makeSvgImage(image, index));
+      if (index === selectedIndex) {
+        renderTransformHandles(image, index);
+      }
+    });
+  }
+
+  function makeSvgElement(name, attributes) {
+    const element = document.createElementNS("http://www.w3.org/2000/svg", name);
+    Object.entries(attributes).forEach(([key, value]) => element.setAttribute(key, String(value)));
+    return element;
+  }
+
+  function renderTransformHandles(image, index) {
+    const group = makeSvgElement("g", {
+      transform: "translate(" + image.x + " " + image.y + ") rotate(" + image.rotation + ")"
+    });
+    const left = -image.width / 2;
+    const top = -image.height / 2;
+    const right = image.width / 2;
+    const bottom = image.height / 2;
+    group.appendChild(makeSvgElement("rect", {
+      x: left, y: top, width: image.width, height: image.height, class: "transform-outline"
+    }));
+
+    [[left, top], [right, top], [right, bottom], [left, bottom]].forEach(([x, y]) => {
+      const handle = makeSvgElement("circle", {
+        cx: x, cy: y, r: 13, class: "transform-handle scale-handle",
+        "aria-label": "Resize selected artwork"
+      });
+      handle.addEventListener("pointerdown", event => beginTransform(event, index, "scale"));
+      group.appendChild(handle);
+    });
+
+    group.appendChild(makeSvgElement("line", {
+      x1: 0, y1: top, x2: 0, y2: top - 31, stroke: "#8b642a", "stroke-width": 2
+    }));
+    const rotateHandle = makeSvgElement("circle", {
+      cx: 0, cy: top - 34, r: 15, class: "transform-handle rotate-handle",
+      "aria-label": "Rotate selected artwork"
+    });
+    rotateHandle.addEventListener("pointerdown", event => beginTransform(event, index, "rotate"));
+    group.appendChild(rotateHandle);
+    group.appendChild(makeSvgElement("path", {
+      d: "M -5 -5 A 8 8 0 1 1 -8 2 M -8 -2 L -8 2 L -4 2",
+      class: "rotate-glyph",
+      transform: "translate(0 " + (top - 34) + ")"
+    }));
+    interactionLayer.appendChild(group);
+  }
+
+  function renderModel() {
+    modelTexturePanels.forEach(panel => {
+      const container = document.getElementById(panel.id);
+      let canvas = container.querySelector("canvas");
+      if (!canvas) {
+        canvas = document.createElement("canvas");
+        canvas.setAttribute("aria-hidden", "true");
+        container.appendChild(canvas);
+      }
+      if (canvas.width !== panel.canvasWidth || canvas.height !== panel.canvasHeight) {
+        canvas.width = panel.canvasWidth;
+        canvas.height = panel.canvasHeight;
+      }
+      const context = canvas.getContext("2d");
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      const scaleX = panel.canvasWidth / panel.width;
+      const scaleY = panel.canvasHeight / panel.height;
+      context.setTransform(scaleX, 0, 0, scaleY, -panel.x * scaleX, -panel.y * scaleY);
+      context.beginPath();
+      context.rect(panel.x, panel.y, panel.width, panel.height);
+      context.clip();
+      box.images.forEach(artwork => {
+        let source = modelImageCache.get(artwork.src);
+        if (!source) {
+          source = new Image();
+          source.onload = renderModel;
+          source.onerror = () => announce("An artwork image could not be shown in the 3D preview.", true);
+          modelImageCache.set(artwork.src, source);
+          source.src = artwork.src;
+        }
+        if (!source.complete || !source.naturalWidth) return;
+        context.save();
+        context.translate(artwork.x, artwork.y);
+        context.rotate(artwork.rotation * Math.PI / 180);
+        context.drawImage(source, -artwork.width / 2, -artwork.height / 2, artwork.width, artwork.height);
+        context.restore();
+      });
+    });
+    document.getElementById("boxModel").style.setProperty("--box-color", box.color);
+    document.getElementById("modelLabel").textContent = box.label;
+  }
+
+  function renderControls() {
+    colorInput.value = box.color;
+    labelInput.value = box.label;
+    renderArtList();
+  }
+
+  function render() {
+    renderControls();
+    renderDieline();
+    renderModel();
+  }
+
+  function pointInSvg(event) {
+    const point = svg.createSVGPoint();
+    point.x = event.clientX;
+    point.y = event.clientY;
+    return point.matrixTransform(svg.getScreenCTM().inverse());
+  }
+
+  function beginTransform(event, index, mode) {
+    event.preventDefault();
+    event.stopPropagation();
+    selectedIndex = index;
+    const point = pointInSvg(event);
+    const image = box.images[index];
+    transformState = {
+      index,
+      mode,
+      startPoint: point,
+      startX: image.x,
+      startY: image.y,
+      startWidth: image.width,
+      startHeight: image.height,
+      startRotation: image.rotation,
+      startDistance: Math.hypot(point.x - image.x, point.y - image.y),
+      startAngle: Math.atan2(point.y - image.y, point.x - image.x)
+    };
+    svg.setPointerCapture(event.pointerId);
+    render();
+  }
+
+  svg.addEventListener("pointermove", event => {
+    if (!transformState) return;
+    const point = pointInSvg(event);
+    const image = box.images[transformState.index];
+    if (transformState.mode === "move") {
+      image.x = Math.max(0, Math.min(700, transformState.startX + point.x - transformState.startPoint.x));
+      image.y = Math.max(0, Math.min(440, transformState.startY + point.y - transformState.startPoint.y));
+    } else if (transformState.mode === "scale") {
+      const distance = Math.hypot(point.x - image.x, point.y - image.y);
+      const factor = distance / Math.max(transformState.startDistance, 1);
+      image.width = Math.max(MIN_IMAGE_SIZE, Math.min(MAX_IMAGE_SIZE, transformState.startWidth * factor));
+      image.height = Math.max(MIN_IMAGE_SIZE, Math.min(MAX_IMAGE_SIZE, transformState.startHeight * factor));
+    } else if (transformState.mode === "rotate") {
+      const angle = Math.atan2(point.y - image.y, point.x - image.x);
+      const delta = angle - transformState.startAngle;
+      image.rotation = ((transformState.startRotation + delta * 180 / Math.PI + 540) % 360) - 180;
+    }
+    renderDieline();
+    renderModel();
+  });
+  svg.addEventListener("pointerup", () => { transformState = null; });
+  svg.addEventListener("pointercancel", () => { transformState = null; });
+
+  function addImage(src, name, point) {
+    if (box.images.length >= MAX_IMAGES) {
+      announce("This template supports up to " + MAX_IMAGES + " design layers.", true);
+      return;
+    }
+    const offset = box.images.length % 4;
+    box.images.push({
+      src,
+      name: name || "Artwork " + (box.images.length + 1),
+      x: point ? point.x : 470 + offset * 14,
+      y: point ? point.y : 160 + offset * 12,
+      width: BASE_IMAGE_SIZE,
+      height: BASE_IMAGE_SIZE,
+      rotation: 0
+    });
+    selectedIndex = box.images.length - 1;
+    render();
+  }
+
+  function addDesignAsset(asset) {
+    const image = new Image();
+    image.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("Canvas is unavailable.");
+        context.drawImage(image, 0, 0);
+        addImage(canvas.toDataURL("image/png"), asset.name);
+        announce(asset.name + " PNG added to the template.");
+      } catch (error) {
+        announce("Could not add " + asset.name + ": " + error.message, true);
+      }
+    };
+    image.onerror = () => announce("Could not load " + asset.name + ".", true);
+    image.src = asset.src;
+  }
+
+  function renderDesignAssets() {
+    pngDesigns.replaceChildren();
+    designAssets.forEach(asset => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.title = "Add " + asset.name + " PNG";
+      button.setAttribute("aria-label", "Add " + asset.name + " PNG");
+      const image = document.createElement("img");
+      image.src = asset.src;
+      image.alt = "";
+      image.loading = "lazy";
+      button.appendChild(image);
+      button.addEventListener("click", () => addDesignAsset(asset));
+      pngDesigns.appendChild(button);
+    });
+  }
+
+  function readFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve({ src: String(reader.result), name: file.name });
+      reader.onerror = () => reject(new Error("Could not read " + file.name + "."));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function addFiles(fileList, point) {
+    const files = Array.from(fileList || []);
+    const capacity = MAX_IMAGES - box.images.length;
+    if (!files.length) return;
+    if (capacity <= 0) {
+      announce("This template supports up to " + MAX_IMAGES + " design layers.", true);
+      return;
+    }
+    const valid = files.filter(file => {
+      const supported = ["image/png", "image/jpeg", "image/webp"].includes(file.type);
+      if (!supported) announce("Use PNG, JPG or WebP images.", true);
+      else if (file.size > MAX_IMAGE_BYTES) announce(file.name + " is larger than 8 MB.", true);
+      return supported && file.size <= MAX_IMAGE_BYTES;
+    }).slice(0, capacity);
+    if (files.length > capacity) announce("Only " + capacity + " more design layer(s) fit in this template.", true);
+    if (!valid.length) return;
+    try {
+      const loaded = await Promise.all(valid.map(readFile));
+      loaded.forEach((file, index) => {
+        const offset = box.images.length % 4;
+        addImage(file.src, file.name, point ? { x: point.x + index * 12, y: point.y + index * 12 } : { x: 470 + offset * 14, y: 160 + offset * 12 });
+      });
+      announce(loaded.length + " image" + (loaded.length === 1 ? "" : "s") + " added to the template.");
+    } catch (error) {
+      announce(error.message, true);
+    }
+  }
+
+  fileInput.addEventListener("change", () => {
+    addFiles(fileInput.files);
+    fileInput.value = "";
+  });
+  ["dragenter", "dragover"].forEach(type => dropArea.addEventListener(type, event => {
+    event.preventDefault();
+    dropArea.classList.add("is-over");
+  }));
+  ["dragleave", "drop"].forEach(type => dropArea.addEventListener(type, event => {
+    event.preventDefault();
+    dropArea.classList.remove("is-over");
+  }));
+  dropArea.addEventListener("drop", event => addFiles(event.dataTransfer.files));
+  svg.addEventListener("dragover", event => {
+    if (event.dataTransfer && Array.from(event.dataTransfer.types).includes("Files")) event.preventDefault();
+  });
+  svg.addEventListener("drop", event => {
+    if (!event.dataTransfer || !event.dataTransfer.files.length) return;
+    event.preventDefault();
+    const point = pointInSvg(event);
+    addFiles(event.dataTransfer.files, point);
+  });
+
+  document.getElementById("resetBox").addEventListener("click", () => {
+    box.color = DEFAULT_COLOR;
+    box.label = "Everafter";
+    box.images.forEach((image, index) => {
+      image.x = 470 + (index % 4) * 14;
+      image.y = 160 + (index % 4) * 12;
+      image.width = BASE_IMAGE_SIZE;
+      image.height = BASE_IMAGE_SIZE;
+      image.rotation = 0;
+    });
+    selectedIndex = box.images.length ? 0 : -1;
+    announce("Box settings and artwork positions reset.");
+    render();
+  });
+  colorInput.addEventListener("input", () => {
+    box.color = colorInput.value;
+    renderDieline();
+    renderModel();
+  });
+  labelInput.addEventListener("input", () => {
+    box.label = labelInput.value;
+    document.getElementById("flatBoxName").textContent = box.label;
+    document.getElementById("modelLabel").textContent = box.label;
+  });
+  document.getElementById("showGuides").addEventListener("change", event => {
+    document.getElementById("guideLayer").style.display = event.target.checked ? "" : "none";
+  });
+  function createPrintableSvg() {
+    const clone = svg.cloneNode(true);
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    clone.setAttribute("width", BOX_WIDTH_IN + "in");
+    clone.setAttribute("height", BOX_HEIGHT_IN + "in");
+    clone.querySelector("#interactionLayer").remove();
+    if (!document.getElementById("showGuides").checked) clone.querySelector("#guideLayer").remove();
+    return new XMLSerializer().serializeToString(clone);
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function pngCrc32(bytes) {
+    let crc = 0xffffffff;
+    for (const byte of bytes) {
+      crc ^= byte;
+      for (let bit = 0; bit < 8; bit += 1) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  async function setPngResolution(blob, dpi) {
+    const source = new Uint8Array(await blob.arrayBuffer());
+    const signature = [137, 80, 78, 71, 13, 10, 26, 10];
+    if (!signature.every((byte, index) => source[index] === byte)) throw new Error("The generated image is not a valid PNG.");
+    const pixelsPerMeter = Math.round(dpi / 0.0254);
+    const chunk = new Uint8Array(21);
+    chunk.set([0, 0, 0, 9, 112, 72, 89, 115], 0);
+    const view = new DataView(chunk.buffer);
+    view.setUint32(8, pixelsPerMeter);
+    view.setUint32(12, pixelsPerMeter);
+    chunk[16] = 1;
+    view.setUint32(17, pngCrc32(chunk.subarray(4, 17)));
+    const chunks = [source.subarray(0, 8)];
+    let offset = 8;
+    let inserted = false;
+    while (offset + 12 <= source.length) {
+      const length = new DataView(source.buffer, source.byteOffset + offset, 4).getUint32(0);
+      const end = offset + 12 + length;
+      if (end > source.length) throw new Error("The generated PNG data is incomplete.");
+      const type = String.fromCharCode(source[offset + 4], source[offset + 5], source[offset + 6], source[offset + 7]);
+      if (type !== "pHYs") chunks.push(source.subarray(offset, end));
+      if (type === "IHDR" && !inserted) {
+        chunks.push(chunk);
+        inserted = true;
+      }
+      offset = end;
+      if (type === "IEND") break;
+    }
+    if (!inserted) throw new Error("The PNG header is missing.");
+    return new Blob(chunks, { type: "image/png" });
+  }
+
+  async function downloadPng() {
+    let url = "";
+    try {
+      const svgBlob = new Blob([createPrintableSvg()], { type: "image/svg+xml;charset=utf-8" });
+      url = URL.createObjectURL(svgBlob);
+      const image = new Image();
+      const loaded = new Promise((resolve, reject) => {
+        image.onload = resolve;
+        image.onerror = () => reject(new Error("Could not render the SVG for PNG export."));
+      });
+      image.src = url;
+      await loaded;
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(BOX_WIDTH_IN * 300);
+      canvas.height = Math.round(BOX_HEIGHT_IN * 300);
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("Canvas is unavailable in this browser.");
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      const canvasBlob = await new Promise((resolve, reject) => {
+        canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("The browser could not encode the PNG.")), "image/png");
+      });
+      const pngBlob = await setPngResolution(canvasBlob, 300);
+      downloadBlob(pngBlob, "Everafter-Gable-Box-300dpi.png");
+      announce("300 DPI PNG downloaded at " + canvas.width + " × " + canvas.height + " px.");
+      return true;
+    } catch (error) {
+      announce("PNG export failed: " + error.message, true);
+      return false;
+    } finally {
+      if (url) URL.revokeObjectURL(url);
+    }
+  }
+
+  const boxOrderStep = document.getElementById("boxOrderStep");
+  const pinUnlockForm = document.getElementById("pinUnlockForm");
+  const printPin = document.getElementById("printPin");
+  const printPinError = document.getElementById("printPinError");
+  const unlockedPrintOptions = document.getElementById("unlockedPrintOptions");
+
+  function showOrderStep() {
+    const message = [
+      "Hello Everafter, I am ordering a custom Gable Cake Box and will attach my payment receipt.",
+      "Design name: " + (box.label.trim() || "Not specified"),
+      "Box colour: " + box.color.toUpperCase(),
+      "Please verify the receipt and send me the print PIN."
+    ].join("\n");
+    document.getElementById("pinPaymentWhatsapp").href = "https://wa.me/94767277319?text=" + encodeURIComponent(message);
+    pinUnlockForm.hidden = printUnlocked;
+    unlockedPrintOptions.hidden = !printUnlocked;
+    printPinError.hidden = true;
+    printPin.value = "";
+    boxOrderStep.hidden = false;
+    boxOrderStep.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  pinUnlockForm.addEventListener("submit", event => {
+    event.preventDefault();
+    if (printPin.value.trim() !== VALID_PRINT_PIN) {
+      printPinError.hidden = false;
+      return;
+    }
+    printUnlocked = true;
+    pinUnlockForm.hidden = true;
+    printPinError.hidden = true;
+    unlockedPrintOptions.hidden = false;
+    announce("Print access unlocked for this page session.");
+    unlockedPrintOptions.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+
+  document.getElementById("makeBox").addEventListener("click", async () => {
+    if (!printUnlocked) {
+      showOrderStep();
+      return;
+    }
+    await orderBox();
+  });
+  document.getElementById("unlockedDownloadPng").addEventListener("click", async () => {
+    await downloadPng();
+  });
+  document.getElementById("unlockedPrintBox").addEventListener("click", () => window.print());
+
+  async function orderBox() {
+    const message = [
+      "Hello Everafter, I would like to order my custom 2 × 2 × 1 Gable Cake Box.",
+      "Name: " + (box.label.trim() || "Not specified"),
+      "Box colour: " + box.color.toUpperCase(),
+      "I will attach the downloaded 300-DPI PNG to this message."
+    ].join("\n");
+    const whatsappUrl = "https://wa.me/94767277319?text=" + encodeURIComponent(message);
+    const whatsappWindow = window.open("about:blank", "_blank");
+    if (whatsappWindow) whatsappWindow.opener = null;
+    const exported = await downloadPng();
+    if (!exported) {
+      if (whatsappWindow && !whatsappWindow.closed) whatsappWindow.close();
+      return;
+    }
+    if (whatsappWindow && !whatsappWindow.closed) {
+      whatsappWindow.location.replace(whatsappUrl);
+    } else {
+      window.location.assign(whatsappUrl);
+    }
+  }
+
+  document.getElementById("unlockedMakeBox").addEventListener("click", orderBox);
+
+  renderDesignAssets();
+  render();
+})();
+</script>
+</body>
+</html>

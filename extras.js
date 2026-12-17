@@ -195,4 +195,29 @@
       setTimeout(loadCardFrames, 200);
     }
   }
+
+  var templateFilters = document.querySelectorAll('[data-template-filter]');
+  var templateCards = document.querySelectorAll('[data-template-category]');
+  var templateGrid = document.querySelector('.template-cards');
+  var templateEmpty = document.querySelector('[data-template-empty]');
+  if (templateFilters.length && templateCards.length && templateGrid && templateEmpty) {
+    templateFilters.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var category = button.getAttribute('data-template-filter');
+        var visibleCount = 0;
+        templateFilters.forEach(function (filter) {
+          var isActive = filter === button;
+          filter.classList.toggle('is-active', isActive);
+          filter.setAttribute('aria-pressed', String(isActive));
+        });
+        templateCards.forEach(function (card) {
+          var isVisible = card.getAttribute('data-template-category') === category;
+          card.hidden = !isVisible;
+          if (isVisible) visibleCount += 1;
+        });
+        templateGrid.hidden = visibleCount === 0;
+        templateEmpty.hidden = visibleCount !== 0;
+      });
+    });
+  }
 })();

@@ -352,6 +352,40 @@ MIT License, Copyright (c) marcelodolza (Marcelo Dolza) */
   display:block;
 }
 
+.template-filters{
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  margin:0 0 34px;
+}
+.template-filter{
+  min-width:150px;
+  padding:11px 26px;
+  border:1.5px solid var(--gold);
+  border-radius:40px;
+  background:transparent;
+  color:var(--gold-d);
+  font:500 1rem 'Noto Sans Sinhala',sans-serif;
+  cursor:pointer;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.template-filter:hover{transform:translateY(-2px)}
+.template-filter:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.template-filter.is-active{background:linear-gradient(135deg,#c9a45c,#a67c33);color:#fff}
+.template-empty{
+  max-width:620px;
+  margin:0 auto;
+  padding:28px;
+  border:1px dashed var(--gold);
+  border-radius:16px;
+  color:var(--muted);
+  text-align:center;
+}
+@media(max-width:520px){
+  .template-filters{gap:10px}
+  .template-filter{min-width:0;flex:1;padding:11px 14px}
+}
+
 /* ===== BIG LIVE PREVIEW (override) – keep this block at the very bottom of the file ===== */
 .editor,.editor-layout{display:grid;grid-template-columns:minmax(300px,.8fr) minmax(0,1.2fr);gap:28px;align-items:start}
 .editor>*,.editor-layout>*{min-width:0}

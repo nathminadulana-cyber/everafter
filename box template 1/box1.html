@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2" × 2" × 1" Cake Box — Template Artboard & 3D Preview</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      /* Main page background (soft clean gradient, no grid) */
+      background: linear-gradient(135deg, #f5f3ff 0%, #eef2ff 45%, #f8fafc 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+
+    /* Main Card Container */
+    .showcase {
+      width: 100%;
+      max-width: 1120px;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow:
+        0 20px 50px rgba(15, 23, 42, 0.10),
+        0 2px 6px rgba(15, 23, 42, 0.04);
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    /* LEFT: Artboard Grid strictly for the Template */
+    .template-artboard {
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(37, 99, 235, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+      background-size: 22px 22px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 24px;
+      min-height: 430px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .dieline-svg {
+      width: 100%;
+      height: auto;
+      max-height: 410px;
+      display: block;
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      padding: 8px;
+    }
+
+    /* RIGHT: Clean 3D Box Preview Pane */
+    .preview-pane {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      min-height: 430px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scene-3d {
+      width: 100%;
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 900px;
+      position: relative;
+    }
+
+    .floor-shadow {
+      position: absolute;
+      bottom: 42px;
+      width: 170px;
+      height: 28px;
+      background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.24) 0%, rgba(15, 23, 42, 0.06) 55%, transparent 75%);
+      transform: rotateX(72deg) translateZ(-10px);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* Proportional 2" x 2" x 1" 3D Gable Box (1" = 66px -> W=132px, H=132px, D=66px) */
+    .box-3d {
+      position: relative;
+      width: 132px;
+      height: 132px;
+      transform-style: preserve-3d;
+      transform: rotateX(-16deg) rotateY(-34deg);
+      transition: transform 0.25s ease;
+    }
+    .scene-3d:hover .box-3d {
+      transform: rotateX(-14deg) rotateY(-22deg);
+    }
+
+    .face {
+      position: absolute;
+      left: 0;
+      top: 0;
+      backface-visibility: visible;
+      border: 1px solid rgba(37, 99, 235, 0.35);
+    }
+
+    /* Front Panel with Window */
+    .front {
+      width: 132px;
+      height: 132px;
+      background: #ffffff;
+      transform: translateZ(33px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .front-window {
+      width: 86px;
+      height: 72px;
+      border-radius: 7px;
+      background: linear-gradient(145deg, #cbd5e1 0%, #e2e8f0 55%, #f1f5f9 100%);
+      border: 1.5px solid rgba(37, 99, 235, 0.45);
+      box-shadow: inset 2px 3px 8px rgba(15, 23, 42, 0.14);
+    }
+
+    /* Back Panel */
+    .back {
+      width: 132px;
+      height: 132px;
+      background: #f8fafc;
+      transform: rotateY(180deg) translateZ(33px);
+    }
+
+    /* Right Side Panel (1" depth) */
+    .right {
+      width: 66px;
+      height: 132px;
+      left: 33px;
+      background: #f1f5f9;
+      transform: rotateY(90deg) translateZ(66px);
+    }
+
+    /* Left Side Panel (1" depth) */
+    .left {
+      width: 66px;
+      height: 132px;
+      left: 33px;
+      background: #eef2f6;
+      transform: rotateY(-90deg) translateZ(66px);
+    }
+
+    /* Bottom Panel */
+    .bottom {
+      width: 132px;
+      height: 66px;
+      top: 33px;
+      background: #e2e8f0;
+      transform: rotateX(-90deg) translateZ(66px);
+    }
+
+    /* Sloped Gable Roof Panels */
+    .gable-front, .gable-back {
+      position: absolute;
+      left: 0;
+      top: -54px;
+      width: 132px;
+      height: 54px;
+      transform-origin: bottom center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 6px;
+    }
+    .gable-front {
+      background: #ffffff;
+      clip-path: polygon(0% 100%, 24% 24%, 34% 24%, 38% 0%, 62% 0%, 66% 24%, 76% 24%, 100% 100%);
+      transform: translateZ(33px) rotateX(28deg);
+    }
+    .gable-back {
+      background: #f8fafc;
+      clip-path: polygon(0% 100%, 24% 24%, 34% 24%, 38% 0%, 62% 0%, 66% 24%, 76% 24%, 100% 100%);
+      transform: translateZ(-33px) rotateY(180deg) rotateX(28deg);
+    }
+    .handle-slot {
+      width: 34px;
+      height: 10px;
+      border-radius: 999px;
+      background: #f8fafc;
+      border: 1.2px solid rgba(37, 99, 235, 0.45);
+      margin-top: 12px;
+    }
+
+    /* Side Gable Triangles */
+    .side-gable-right, .side-gable-left {
+      position: absolute;
+      top: -46px;
+      width: 66px;
+      height: 46px;
+      transform-origin: bottom center;
+    }
+    .side-gable-right {
+      left: 33px;
+      background: #f1f5f9;
+      clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+      transform: rotateY(90deg) translateZ(66px) rotateX(-34deg);
+    }
+    .side-gable-left {
+      left: 33px;
+      background: #e2e8f0;
+      clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+      transform: rotateY(-90deg) translateZ(66px) rotateX(-34deg);
+    }
+
+    @media (max-width: 900px) {
+      .showcase {
+        grid-template-columns: 1fr;
+        padding: 16px;
+      }
+      .template-artboard, .preview-pane {
+        min-height: 330px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="showcase">
+    <!-- Left: Artboard with Clean Template Only -->
+    <div class="template-artboard">
+      <svg class="dieline-svg" viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <style>
+            .cut { fill: none; stroke: #2563eb; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+            .fold { fill: none; stroke: #dc2626; stroke-width: 1.25; stroke-dasharray: 5,4; }
+          </style>
+        </defs>
+
+        <g transform="translate(30, 0)">
+          <!-- Cut Lines (Blue) -->
+          <path class="cut" d="M 40,140 L 0,152 L 0,328 L 40,340" />
+
+          <!-- Back Panel -->
+          <path class="cut" d="M 40,140 L 75,65 L 82,42 L 105,42 L 112,26 L 168,26 L 175,42 L 198,42 L 205,65 L 240,140" />
+          <rect class="cut" x="108" y="42" width="64" height="18" rx="9" ry="9" />
+          <path class="cut" d="M 40,340 L 40,400 L 58,415 L 222,415 L 240,400 L 240,340" />
+
+          <!-- Side 1 -->
+          <path class="cut" d="M 240,140 L 290,42 L 340,140" />
+          <line class="cut" x1="290" y1="68" x2="290" y2="108" />
+          <path class="cut" d="M 240,340 L 240,395 L 270,410 L 310,410 L 340,395 L 340,340" />
+
+          <!-- Front Panel with Window -->
+          <path class="cut" d="M 340,140 L 375,65 L 382,42 L 405,42 L 412,26 L 468,26 L 475,42 L 498,42 L 505,65 L 540,140" />
+          <rect class="cut" x="408" y="42" width="64" height="18" rx="9" ry="9" />
+          <rect class="cut" x="375" y="185" width="130" height="110" rx="10" ry="10" />
+          <path class="cut" d="M 340,340 L 395,405 L 420,405 L 425,420 L 455,420 L 460,405 L 485,405 L 540,340" />
+
+          <!-- Side 2 -->
+          <path class="cut" d="M 540,140 L 590,42 L 640,140" />
+          <line class="cut" x1="590" y1="68" x2="590" y2="108" />
+          <path class="cut" d="M 540,340 L 540,395 L 570,410 L 610,410 L 640,395 L 640,340" />
+          <line class="cut" x1="640" y1="140" x2="640" y2="340" />
+
+          <!-- Fold Lines (Red Dashed) -->
+          <line class="fold" x1="40" y1="140" x2="40" y2="340" />
+          <line class="fold" x1="240" y1="140" x2="240" y2="340" />
+          <line class="fold" x1="340" y1="140" x2="340" y2="340" />
+          <line class="fold" x1="540" y1="140" x2="540" y2="340" />
+          <line class="fold" x1="40" y1="140" x2="640" y2="140" />
+          <line class="fold" x1="40" y1="340" x2="640" y2="340" />
+          <line class="fold" x1="75" y1="65" x2="205" y2="65" />
+          <line class="fold" x1="375" y1="65" x2="505" y2="65" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Right: 3D Box Preview -->
+    <div class="preview-pane">
+      <div class="scene-3d">
+        <div class="floor-shadow"></div>
+        <div class="box-3d">
+          <div class="face front">
+            <div class="front-window"></div>
+          </div>
+          <div class="face back"></div>
+          <div class="face right"></div>
+          <div class="face left"></div>
+          <div class="face bottom"></div>
+
+          <div class="gable-front">
+            <div class="handle-slot"></div>
+          </div>
+          <div class="gable-back">
+            <div class="handle-slot"></div>
+          </div>
+          <div class="side-gable-right"></div>
+          <div class="side-gable-left"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -59,6 +59,8 @@ section{padding:90px 0}
 .step .num{width:56px;height:56px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:#fff;background:linear-gradient(135deg,#c9a45c,#a67c33)}
 .step h3{font-size:1.1rem;margin-bottom:8px}
 .step p{color:var(--muted);font-size:.93rem}
+.save-safety-box{max-width:860px;margin:28px auto 0}
+.save-safety-box p{color:var(--muted);font-size:.93rem;margin-top:12px}
 
 /* TEMPLATE CARDS (vertical) */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
